@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>业务异常通知与处理 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav" open><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a aria-current="page" href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一如何使用">一、如何使用</a><a class="level-2" href="#二核心数据流">二、核心数据流</a><a class="level-2" href="#三发送重试与幂等">三、发送、重试与幂等</a><a class="level-2" href="#四部署配置与迁移">四、部署配置与迁移</a><a class="level-2" href="#五接口与通知正文">五、接口与通知正文</a><a class="level-2" href="#六三张表及存储边界">六、三张表及存储边界</a><a class="level-2" href="#七监控与问题处理">七、监控与问题处理</a><a class="level-2" href="#八代码入口与验证">八、代码入口与验证</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 部署与运维</div><p class="page-summary">场景订阅、窗口合并、Webhook投递、失败重试和处理状态。</p><h1 id="业务异常通知与处理">业务异常通知与处理</h1>
+<h2 id="一如何使用">一、如何使用</h2>
+<p>打开 <strong>Vue 管理平台 → 业务异常通知</strong>，填写应用和场景，读取已保存订阅及部署渠道。管理员创建订阅，选择事件、渠道和合并窗口，再开启新事件登记。应用所有者可以查询所属场景的订阅和投递记录。</p>
+<p>以现有 <code>trade-source / LIMIT_CHECK</code> 限额限次场景为例：开启 <code>DIFF、ERROR、UNCOMPARABLE、MISSING</code> 后，新产生的结果差异、执行错误、无法比对和超时缺数据会按窗口合并通知。<code>HANDLED</code> 表示人工处理结论变化；<code>RECOVERED</code> 表示<strong>同一实例</strong>从异常恢复为通过。修复后创建新 <code>runId</code> 的通过实例不会自动把旧实例标为恢复；在旧差异上关联通过的重验并标记 <code>FIXED</code>，产生的是 <code>HANDLED</code>。</p>
+<p>部署总开关默认关闭。订阅保存成功不代表开始发送；必须由运维配置目标、完成表迁移并打开总开关。关闭期间不登记事件，也不回补历史通知。<strong>暂停订阅只停止登记新事件，之前已经提交的批次仍会发送。</strong></p>
+<h2 id="二核心数据流">二、核心数据流</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-business-notifications-1-89b74eb869ab.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-business-notifications-1-89b74eb869ab.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+    A[平台规则报告或到期检查] --&gt; B[锁定实例并更新结果]
+    H[页面登记处理结论与重验实例] --&gt; B
+    B --&gt; C{场景订阅匹配事件}
+    C --&gt;|匹配| D[同一事务：事件索引、合并批次、持久通知任务]
+    C --&gt;|关闭或不匹配| E[仅提交原结果或处理记录]
+    D --&gt; F[独立租户通知线程按到期索引领取]
+    F --&gt; G[封存批次，冻结事件数与样例]
+    G --&gt; I[事务外调用部署渠道]
+    I --&gt;|渠道确认| J[同一事务：任务DONE和确认时间]
+    I --&gt;|失败| K[有限重试和退避]
+    K --&gt; F
+    K --&gt;|耗尽| L[DEAD及监控事件]
+    L --&gt; M[管理员修复渠道后审计补投]
+    M --&gt; F
+    D --&gt; N[通知查询页面]
+    J --&gt; N
+    N --&gt; O[复制实例ID到对账结果查明细、登记处理]</code></pre></details>
+<p>结果更新与通知登记共用平台事务：登记失败会让当前结果事务回滚，调用者重试。事务里只执行数据库操作，不发送网络请求。SDK、业务数据库无需增加消息表。</p>
+<p>当前按 <strong>租户数据库 + 订阅ID及序号 + 事件类型 + 处理结论 + 时间窗</strong> 合并；订阅固定归属应用和场景。只在计算异常类型变化时通知，同一异常状态新增报告不会逐条重复发送。批次数量是<strong>事件条数</strong>，不是唯一业务实例数。</p>
+<h2 id="三发送重试与幂等">三、发送、重试与幂等</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-business-notifications-2-b8aa6aaa3714.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-business-notifications-2-b8aa6aaa3714.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant R as 结果事务
+    participant D as 平台数据库
+    participant W as 通知线程
+    participant C as 通知渠道
+    participant U as 管理页面
+    R-&gt;&gt;D: 结果、事件索引、批次和工作共同提交
+    W-&gt;&gt;D: 到期领取工作，获得租约token
+    W-&gt;&gt;D: 锁定批次并封存
+    D--&gt;&gt;W: 固定批次及最多10条样例索引
+    W-&gt;&gt;C: POST通知，Idempotency-Key为deliveryId
+    alt 渠道返回2xx
+        C--&gt;&gt;W: 已接收
+        W-&gt;&gt;D: 校验token，完成任务并登记确认时间
+    else 超时或非2xx
+        W-&gt;&gt;D: 安全错误码、退避时间或DEAD
+    end
+    U-&gt;&gt;D: 鉴权读取投递状态与事件索引
+    U-&gt;&gt;D: 修复渠道后提交原任务审计补投</code></pre></details>
+<p>发送语义为<strong>至少一次</strong>：渠道已接收但平台未登记完成时进程退出，恢复后可能重复发送。接收端必须用 <code>deliveryId</code> 去重。每次重试使用相同批次ID、数量、首末时间和样例，不把之后新增事件混入已发送正文。</p>
+<p>首次发送前封存批次；慢事务或时钟回拨遇到已封存窗口时，源事件另建固定批次。首次封存与事件追加使用同一行锁协调。重复源事件通过摘要主键去重。</p>
+<ul><li><code>PENDING</code>：等待窗口结束、等待重试或正在领取执行。</li><li><code>DONE</code>：渠道已接收，并且平台完成记录已经提交。不是已读，也不是问题已解决。</li><li><code>DEAD</code>：重试耗尽。详情可跳转“失败任务与补投”，管理员说明原因后补投原批次。</li></ul>
+<p>每个租户拥有一个独立通知发送线程，每轮只领取一项，固定延迟轮询限制本节点发送频率。比对线程不等待渠道响应。多节点仍可并发处理不同批次，当前不提供跨节点渠道全局QPS限制或场景公平调度。自定义渠道必须设置总执行时限，避免永久阻塞线程。</p>
+<h2 id="四部署配置与迁移">四、部署配置与迁移</h2>
+<p>已有平台库先执行 business-notifications-mysql.sql <span class="source-ref">（../validation-store/src/main/resources/migrations/business-notifications-mysql.sql）</span>。多租户逐库执行。新库完整DDL已包含通知表。本次功能开发没有自动修改现有本地MySQL；旧库在总开关关闭时仍可运行原功能，查询新增通知页面需要完成迁移。启用时启动检查通知表是否存在，缺表直接失败。</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    notifications:
+      enabled: false  # 完成迁移和接收端部署后改为true
+      poll-ms: 1000   # 每个租户每轮最多处理一个批次，100～60000毫秒
+      channels:
+        default:     # 单租户为default；多租户填写平台可信租户ID
+          limit-team:
+            title: 限额限次异常通知
+            type: WEBHOOK
+            endpoint: ${LIMIT_NOTIFICATION_ENDPOINT}
+            token: ${LIMIT_NOTIFICATION_TOKEN}
+    work-retry:
+      max-attempts: 20
+      initial-delay-ms: 500
+      max-delay-ms: 10000</code></pre>
+<p>地址及凭据只存在部署配置，不通过业务上报或网页输入。内置Webhook接受HTTPS；本机测试可用数字回环地址的HTTP，不跟随重定向。连接超时3秒、响应读取超时5秒，非2xx按失败处理。不保存远端响应正文或包含URL、令牌的异常消息。投递记录保留有限安全分类，例如 <code>CHANNEL_TIMEOUT</code>、<code>CHANNEL_CONNECTION_FAILED</code>、<code>CHANNEL_TARGET_CHANGED</code>、<code>CHANNEL_HTTP_REJECTED_503</code>；未识别错误统一为 <code>CHANNEL_DELIVERY_FAILED</code>。</p>
+<p>渠道目标指纹包含可信租户、渠道引用、类型、地址，不包含认证令牌。令牌轮换不影响旧批次；修改目标地址或类型后，旧批次不会转发给新目标，会失败重试。需要恢复原目标处理旧批次，新目标使用新的渠道引用及订阅配置。</p>
+<p><code>NotificationChannel</code> 是平台侧可扩展接口，声明 <code>type()</code>、启动校验 <code>validate()</code> 和单次 <code>send()</code>。Spring声明Bean后按类型装配，无需修改分发代码。内置通道是通用JSON Webhook，企业IM、邮件、短信需实现对应协议适配，不表示已经内置这些渠道。</p>
+<p>普通Spring手工装配时，创建 <code>NotificationRegistry</code>、<code>NotificationService</code>，在 <code>ValidationService.setNotifications(service)</code> 装配事务登记入口，再以固定数据库/租户创建 <code>NotificationWorker</code>，在容器生命周期中调用 <code>start(pollMs)</code> 和 <code>close()</code>。每个产生结果的服务实例都必须装配，不仅HTTP控制器。</p>
+<h2 id="五接口与通知正文">五、接口与通知正文</h2>
+<p>接口均为同源JSON POST，携带认证令牌；租户由认证映射，正文不能选择别人的租户。组织SSO、正式权限及发布审批保持原有TODO。</p>
+<div class="table-wrap"><table><thead><tr><th>接口</th><th>用途</th><th>权限</th></tr></thead><tbody><tr><td><code>/notifications/catalog</code></td><td>部署开关、可选渠道安全元信息、事件类型</td><td>已认证身份，当前租户范围</td></tr><tr><td><code>/notifications/subscriptions</code></td><td><code>appId + sceneId</code> 查询订阅</td><td>归属应用或管理员</td></tr><tr><td><code>/notifications/save</code></td><td>新建、修改、暂停订阅</td><td>管理员</td></tr><tr><td><code>/notifications/list</code></td><td>批次列表，应用、场景、创建时间及可选状态</td><td>归属应用或管理员</td></tr><tr><td><code>/notifications/detail</code></td><td><code>deliveryId</code> 查询事件索引，<code>afterEventId</code>继续翻页</td><td>归属应用或管理员</td></tr></tbody></table></div>
+<p>订阅新建时 <code>revision=0</code>，更新带回当前序号。相同ID、旧序号和相同内容的直接重试返回已提交配置；过期序号修改内容返回409。应用和场景创建后不能改变。页面遇到不确定网络失败时冻结原命令，重试复用相同ID和正文。</p>
+<p>列表查询时间最多31天，每页50条，<code>beforeAt + beforeId</code> 翻页，不执行全表COUNT。事件详情每页50条。<code>caseId</code>、<code>eventSeq</code> 和 <code>sourceKey</code> 可定位当时结果，当前结论到结果详情读取。</p>
+<p>通用Webhook正文示意：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;deliveryId&quot;: &quot;固定批次摘要&quot;,
+  &quot;tenantId&quot;: &quot;default&quot;,
+  &quot;appId&quot;: &quot;trade-source&quot;,
+  &quot;sceneId&quot;: &quot;LIMIT_CHECK&quot;,
+  &quot;eventType&quot;: &quot;DIFF&quot;,
+  &quot;resolution&quot;: &quot;NONE&quot;,
+  &quot;eventCount&quot;: 12,
+  &quot;firstAt&quot;: 1797200000000,
+  &quot;lastAt&quot;: 1797200040000,
+  &quot;consolePath&quot;: &quot;/studio-vue/&quot;,
+  &quot;samples&quot;: [
+    {
+      &quot;eventId&quot;: &quot;固定源事件摘要&quot;,
+      &quot;deliveryId&quot;: &quot;固定批次摘要&quot;,
+      &quot;caseId&quot;: &quot;实例摘要&quot;,
+      &quot;eventSeq&quot;: 2,
+      &quot;sourceKey&quot;: &quot;outcome:2&quot;,
+      &quot;status&quot;: &quot;DIFF&quot;,
+      &quot;resolution&quot;: &quot;NONE&quot;,
+      &quot;occurredAt&quot;: 1797200000000
+    }
+  ]
+}</code></pre>
+<p>最多携带10条样例索引，不携带原始输入、结果、人员备注或渠道凭据。<code>consolePath</code> 是工作台相对入口，不是无需鉴权的业务详情链接。</p>
+<h2 id="六三张表及存储边界">六、三张表及存储边界</h2>
+<div class="table-wrap"><table><thead><tr><th>表</th><th>用途与写入时机</th><th>是否高频</th></tr></thead><tbody><tr><td><code>notification_subscription</code></td><td>场景渠道、事件类型、窗口、开关和配置序号；管理员保存时写</td><td>低频配置</td></tr><tr><td><code>notification_delivery</code></td><td>一批合并通知的固定元信息、事件数、封存标记、确认时间</td><td>按窗口及匹配事件建批</td></tr><tr><td><code>notification_event</code></td><td>原结果/处理事件与批次的幂等索引，保存实例和状态，不复制业务JSON</td><td>只为匹配订阅的异常/恢复/处理变更写</td></tr><tr><td>复用 <code>durable_work</code></td><td><code>NOTIFICATION</code> 队列，工作键 <code>notify:&lt;deliveryId&gt;</code>；记录尝试、下次执行和死信</td><td>每批一条</td></tr><tr><td>复用 <code>work_operation</code></td><td>管理员补投原因与原工作快照</td><td>仅人工补投</td></tr></tbody></table></div>
+<p>结果通过且无恢复事件、未启用订阅、重复报告和未改变的处理结论不会创建通知事件。多订阅会产生各自的事件索引；合并减少发送次数，不等于消除事件明细写入量。</p>
+<p>当前仍共用平台数据库，登记增加查询、索引写入及同窗口行锁；不能据此声称已完成大流量压测。热点场景后续可改为“事务登记事件 → 异步分组”，保留幂等和不可变批次语义。归档需要成组保留通知事件、批次、工作及审计，先定义留存期和终态筛选；本期未启用自动删除。</p>
+<h2 id="七监控与问题处理">七、监控与问题处理</h2>
+<p>复用Prometheus/SkyWalking的 <code>reconcile_platform_work</code> 指标，新增事件：</p>
+<div class="table-wrap"><table><thead><tr><th>事件</th><th>含义</th></tr></thead><tbody><tr><td><code>NOTIFICATION_OK</code></td><td>渠道确认并成功登记本地完成</td></tr><tr><td><code>NOTIFICATION_RETRY</code></td><td>本轮失败已登记退避重试</td></tr><tr><td><code>NOTIFICATION_DEAD</code></td><td>本轮发送耗尽，进入死信</td></tr></tbody></table></div>
+<p>Prometheus导出名为 <code>reconcile_platform_work_total</code>。运行告警模板包含通知死信，Grafana现有后台失败面板按事件展示；计数是运行期间的动作，不是当前积压或唯一异常数。平台故障告警应走独立监控渠道，避免通知通道坏了还依赖自身报警。</p>
+<p>比对结论、人工处理结论、通知状态各自独立：<code>DIFF</code> 不因标记“预期”而变成 <code>PASS</code>；<code>FIXED</code> 必须关联同业务键和阶段的通过重验实例。当前 <code>owner</code> 是最后处理者。负责人认领、分派、处理期限、自动催办、差异率阈值和全局限速列为后续任务，尚未实现。</p>
+<h2 id="八代码入口与验证">八、代码入口与验证</h2>
+<ul><li><code>validation-server/.../notification</code>：配置、注册表、渠道SPI、事务登记、独立发送器。</li><li><code>ValidationService.publish / handleFindingInternal</code>：结果与处理事务内的通知登记。</li><li><code>NotificationMapper.java / .xml</code>：MyBatis关系存储、合并锁、查询游标。</li><li><code>validation-console-vue/src/features/notifications</code>：页面、协议、请求和身份隔离状态。</li><li><code>validation-examples/.../NotificationTest.java</code>：回滚、幂等、合并、重试、崩溃重复、租户隔离、本机Webhook及MVC装配测试。</li></ul>
+<p>自动化测试使用隔离H2和本机随机接收器；未向真实业务渠道发送消息。真实通知目标联调、MySQL高并发与故障容量测试仍需部署验收。</p><nav class="reading-links" aria-label="继续阅读"><a href="work-operations.html">上一篇：失败任务与补投</a><a href="work-scheduling.html">下一篇：调度与超时扩展</a></nav><footer>来源：docs/业务异常通知.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

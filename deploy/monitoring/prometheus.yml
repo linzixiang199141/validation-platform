@@ -1,0 +1,21 @@
+# 本地样例；targets 从 Prometheus 所在机器解析，容器部署不能直接使用宿主 127.0.0.1。
+# 跨主机使用 TLS 入口并配置 scheme: https。token 文件内容为监控专用令牌。
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+rule_files:
+  - platform-alerts.yml
+scrape_configs:
+  - job_name: reconcile-platform
+    metrics_path: /internal/prometheus
+    scrape_timeout: 5s
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/secrets/reconcile-monitoring-token
+    static_configs:
+      - targets: ['127.0.0.1:9080']
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['127.0.0.1:9093']
+# 容器部署改为实际可达地址；Alertmanager 默认接收器 discard 不发送人员通知。

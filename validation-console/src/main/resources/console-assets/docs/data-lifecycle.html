@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据生命周期与限速补偿 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav" open><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a aria-current="page" href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一解决什么问题">一、解决什么问题</a><a class="level-2" href="#二哪些数据回收">二、哪些数据回收</a><a class="level-3" href="#按实例状态控制">按实例状态控制</a><a class="level-3" href="#按表处理">按表处理</a><a class="level-2" href="#三归档如何保证可查与不误删">三、归档如何保证可查与不误删</a><a class="level-2" href="#四rocketmq异常时如何补偿">四、RocketMQ异常时如何补偿</a><a class="level-2" href="#五部署配置与迁移">五、部署配置与迁移</a><a class="level-2" href="#六监控和后续容量扩展">六、监控和后续容量扩展</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 部署与运维</div><p class="page-summary">完成任务回收、批量归档、历史回读与RocketMQ低频超时补偿。</p><h1 id="数据生命周期与限速补偿">数据生命周期与限速补偿</h1>
+<h2 id="一解决什么问题">一、解决什么问题</h2>
+<p>让已完成实例退出实时调度，把历史证据的大字段移到冷存储；RocketMQ异常时只做低频、有界的超时检查，不把全部流量立即转给MySQL。</p>
+<p>本次实现的是<strong>在线大字段回收 + 完成任务回收 + 超时低频补偿</strong>。实例、去重、规则、异常处理及结果索引仍保留，并未实现“无限数据量下单库长期运行”。全量行归档、物理分表和对象存储适配列在最后的扩展范围。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-data-lifecycle-1-dd5bb597f856.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-data-lifecycle-1-dd5bb597f856.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+  A[采集入库及任务登记] --&gt; B[正常MQ或MySQL调度]
+  B --&gt; C{实例是否结束}
+  C --&gt;|是| D[停止尚未领取的派发与到期任务]
+  D --&gt; E[DONE按保留期分批删除]
+  C --&gt;|仍WAIT且超过截止加缓冲| F[低频补偿：时间索引加游标]
+  F --&gt; G[每轮有限实例和任务]
+  G --&gt; H[复用幂等超时认定]
+  H --&gt; I[缺边或执行超时：异常页和通知]
+  B --&gt;|工作重试预算耗尽| J[DEAD：停止自动派发]
+  J --&gt; K[人工排查后有审计补投或新runId复验]
+  D --&gt; L{达到数据保留期且异常已关闭}
+  L --&gt;|是| M[批量归档及完整校验]
+  M --&gt; N[在线保留索引：冷存储保留完整证据]</code></pre></details>
+<h2 id="二哪些数据回收">二、哪些数据回收</h2>
+<h3 id="按实例状态控制">按实例状态控制</h3>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>默认在线大字段保留期</th><th>允许归档的条件</th></tr></thead><tbody><tr><td>MATCH、PASS、OBSERVED</td><td>7天</td><td>无WAIT任务；如果存在异常处理记录，也必须已关闭</td></tr><tr><td>DIFF、ERROR、UNCOMPARABLE</td><td>30天</td><td>异常已标记EXPECTED、FIXED或IGNORED，关闭后再等待保留期</td></tr><tr><td>MISSING</td><td>30天</td><td>已明确关闭异常；未关闭缺边一直保留在线</td></tr><tr><td>WAIT</td><td>不归档</td><td>先走正常到期或低频补偿，不能直接认定为成功</td></tr><tr><td>任何OPEN异常</td><td>不归档</td><td>不用“时间太久”替代处理结论</td></tr></tbody></table></div>
+<p>保留时间从实例最近更新时间与异常最近处理时间分别检查，两者都到期才允许归档。对应保留期设为0，表示关闭这一类归档。当前是部署级配置，对各租户独立数据库应用；平台页面按场景编辑生命周期策略尚未实现。</p>
+<p>有效工作租约、DEAD工作、未发送完成的通知批次都会阻止归档。归档后可以重新标记异常为OPEN，完整证据由冷存储回读；不会自动把大字段搬回热表。</p>
+<h3 id="按表处理">按表处理</h3>
+<div class="table-wrap"><table><thead><tr><th>表</th><th>本次操作</th><th>保留内容</th></tr></thead><tbody><tr><td>durable_work</td><td>实例结束停止未领取的普通调度；DONE过保留期分批删行</td><td>PENDING有效租约、DEAD、NOTIFICATION不自动删</td></tr><tr><td>validation_evidence</td><td>校验归档后清空input_json、result_json、context_json、execution_error</td><td>实例、side、来源、时间等索引字段</td></tr><tr><td>validation_check_result</td><td>清空message、expected_json、actual_json、evidence_json</td><td>check_id、rule_id、状态、reason_code等查询统计字段</td></tr><tr><td>validation_case</td><td>新增归档指针，保留整行</td><td>查询条件、对账状态、业务键、方案、归档地址</td></tr><tr><td>validation_task、validation_outcome及其关联表</td><td>不删除</td><td>执行身份、摘要与历史认定引用</td></tr><tr><td>evidence_inbox</td><td>不删除</td><td>原上报事件及内容摘要，继续保证重试去重</td></tr><tr><td>validation_finding及history</td><td>不删除</td><td>未处理问题、处理结论、修复关联与审计</td></tr><tr><td>方案、规则、通知与work_operation</td><td>不删除</td><td>历史规则重建、待发通知与人工操作审计</td></tr></tbody></table></div>
+<p>不新增业务方表，也不新增平台归档账本表。本次使用validation_case上的五个拍平字段：</p>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>archive_key</td><td>VARCHAR(160)</td><td>不可变归档段对象键，文件实现为租户摘要目录/UUID.jsonl</td></tr><tr><td>archive_offset</td><td>BIGINT</td><td>本实例在段内的字节起点</td></tr><tr><td>archive_length</td><td>INT</td><td>本实例序列化字节长度</td></tr><tr><td>archive_digest</td><td>VARCHAR(64)</td><td>实际归档字节的SHA-256摘要</td></tr><tr><td>archived_at</td><td>BIGINT</td><td>归档与清空提交时间，Unix毫秒；0表示在线</td></tr></tbody></table></div>
+<h2 id="三归档如何保证可查与不误删">三、归档如何保证可查与不误删</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-data-lifecycle-2-1d8dfed39e29.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-data-lifecycle-2-1d8dfed39e29.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+  participant W as 生命周期线程
+  participant DB as 平台MySQL
+  participant FS as 归档存储
+  participant UI as 结果详情
+  W-&gt;&gt;DB: 按终态和时间索引取一批候选
+  DB--&gt;&gt;W: 只返回有界候选
+  W-&gt;&gt;DB: 检查处理状态和工作租约，读取不可变证据
+  W-&gt;&gt;FS: 多实例合写一个归档段，刷盘并封口
+  W-&gt;&gt;FS: 按偏移回读，核对长度、摘要与原始字节
+  FS--&gt;&gt;W: 校验通过
+  W-&gt;&gt;DB: 锁实例，重查状态与内容
+  Note over W,DB: 发生变化则跳过，保留在线数据
+  W-&gt;&gt;DB: 同一事务保存指针并清空大字段
+  UI-&gt;&gt;DB: 查询实例索引及归档地址
+  UI-&gt;&gt;FS: 服务端按地址回读并校验
+  FS--&gt;&gt;UI: 原采集结果及校验明细</code></pre></details>
+<ul><li>生命周期Mapper设置5秒语句超时（实际取消依赖JDBC驱动），默认每轮最多100个候选、一次只处理一种终态，轮次结束后等待60秒；按7种终态轮转。采用更新时间与case_id游标，不使用大OFFSET；遇到OPEN等阻塞项仍前进，读到空页再从头巡检。</li><li>一批多个实例写到同一个段，默认上限100MiB。单实例上限8MiB，并先用字段字符数做保守容量预检；超限保留在线并计数，不为了凑齐文件大小等待。批次有可写数据就封口，因此低流量可能产生小段，后台段合并待扩展。</li><li>外部写入不放在可重试的数据库写事务中。文件写失败、回读失败、校验失败，在线字段不清空。</li><li>文件写完后进程崩溃或并发复核失败，可能留下未被引用的归档片段。当前保留它们，不自动删除整个段；一个段可能还有其它已提交实例引用。引用核验与孤立段回收暂未实现。</li><li>详情、历史结果流水、同侧冲突校验与报告幂等统一经过RelationalStore回读。文件丢失或校验失败明确报错，不返回假空数据。历史WAIT事件仍然不展示未来才到的报告。</li><li>原事件ID重复上报仍返回DUPLICATE；已有报告重复回报继续幂等。已归档实例封存，不再补入新侧或首次迟到报告，返回409，使用新runId复验。</li><li>列表和统计保留在线元数据，不为列表逐条访问文件。Vue详情显示归档时间。归档IO目前发生在详情一致性读事务内，慢冷存储会延长连接占用；大规模对象存储部署前需增加异步详情/缓存与并发预算。</li></ul>
+<p>文件归档与SDK的临时缓冲不同：<strong>归档是历史事实存储，不能上报完自动删除。</strong> 多个服务节点必须访问同一持久存储与命名空间；本地磁盘实现没有跨机复制或高可用承诺。停用迁移仍需保留原归档读配置，不应下调单实例上限到小于已有归档。</p>
+<h2 id="四rocketmq异常时如何补偿">四、RocketMQ异常时如何补偿</h2>
+<p>正常模式仍使用原RocketMQ延迟消息；不是每条消息再同步生成一条MySQL兜底消息。</p>
+<p>低频补偿从已有实例/任务索引查询：</p>
+<div class="code-label">sql</div><pre tabindex="0"><code>-- 参数before = 当前时间 - compensationGraceMs
+SELECT * FROM validation_case
+WHERE status = &#x27;WAIT&#x27; AND deadline_at &lt;= :before
+  AND (deadline_at &gt; :afterAt OR (deadline_at = :afterAt AND case_id &gt; :afterId))
+ORDER BY deadline_at, case_id
+LIMIT :batchSize;
+
+SELECT task_id, case_id, deadline_at FROM validation_task
+WHERE status = &#x27;WAIT&#x27; AND deadline_at &lt;= :before
+  AND (deadline_at &gt; :afterAt OR (deadline_at = :afterAt AND task_id &gt; :afterId))
+ORDER BY deadline_at, task_id
+LIMIT :batchSize;</code></pre>
+<ul><li>默认关闭，开启后每轮结束等待60秒，宽限5分钟，分别最多100个实例与100个任务。每进程每租户独立预算，多副本预算会相加；目前由部署侧只指定补偿节点开启，无自动选主。</li><li>宽限只控制补偿何时介入，业务deadline_at不改变。MQ正常处理与补偿并发时，已有实例锁和终态检查保证幂等。</li><li>只做缺边或任务超时认定，不重新执行已过截止的规则，不无限重新派发DEAD。待发送工作使用已有有限重试，耗尽进入工作运维页，人工有审计补投或新批次复验。</li><li>单条补偿失败记录标识和错误，推进游标，后续巡检再次检查；它不是自动修复业务问题。监控持续失败后需要人工处理数据库/规则配置问题。</li><li>MQ长时间故障允许补偿延迟和待处理积压，<strong>不承诺MySQL实时接管全部流量</strong>。调度及补偿均需根据数据库预算调整。</li><li>MySQL模式也可以打开补偿做低频复核；它与100ms普通durable_work调度是不同线程、不同索引、不同周期。</li></ul>
+<h2 id="五部署配置与迁移">五、部署配置与迁移</h2>
+<p>已有MySQL先备份并执行 <code>validation-store/src/main/resources/migrations/data-lifecycle-mysql.sql</code>，然后部署新代码。前置是已完成work-scheduling迁移。新增字段用于实体查询，不能以“归档开关关闭”跳过迁移。应用账号继续只有运行权限，DDL使用部署账号。该脚本未替用户执行。</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    lifecycle:
+      enabled: false
+      directory: ./data/archive
+      namespace: default
+      poll-ms: 60000
+      batch-size: 100
+      success-retention-ms: 604800000
+      resolved-retention-ms: 2592000000
+      missing-retention-ms: 2592000000
+      max-entry-bytes: 8388608
+      max-batch-bytes: 104857600
+      compensation-enabled: false
+      compensation-interval-ms: 60000
+      compensation-grace-ms: 300000
+      compensation-batch-size: 100
+    work-scheduling:
+      done-retention-ms: 604800000
+      cleanup-batch-size: 500
+      cleanup-interval-ms: 60000</code></pre>
+<p>上面配置启用了DONE七天后清理，但归档与补偿仍关闭；核实路径、备份、迁移后分别开启。源码默认DONE清理也关闭。新增索引包括归档候选、实例/任务到期、工作关联实例；大表建索引须评估维护窗口。生命周期不是物理分表，不能用索引代替真实容量测试。</p>
+<p>入口：</p>
+<div class="table-wrap"><table><thead><tr><th>代码</th><th>作用</th></tr></thead><tbody><tr><td>ValidationService.save</td><td>实例终态时退出未领取调度</td></tr><tr><td>LifecycleService.runOnce</td><td>候选读取、批量归档、回读校验、锁内清空</td></tr><tr><td>DeadlineCompensator.runOnce</td><td>有界低频到期复核</td></tr><tr><td>LifecycleMapper.xml</td><td>生命周期与补偿的MyBatis SQL</td></tr><tr><td>ArchiveStorage</td><td>冷存储扩展SPI，可由平台注册Bean替换</td></tr><tr><td>FileArchiveStorage</td><td>按租户隔离的批量段写入、刷盘、范围读取与摘要校验</td></tr><tr><td>ArchiveReader / RelationalStore</td><td>详情和历史统一冷热回读</td></tr><tr><td>LifecycleConfiguration</td><td>普通Spring Bean装配及Boot配置，每租户独立后台线程</td></tr></tbody></table></div>
+<h2 id="六监控和后续容量扩展">六、监控和后续容量扩展</h2>
+<p>本次新增统一工作事件ARCHIVE_OK、ARCHIVE_SKIPPED、ARCHIVE_ERROR、ARCHIVE_OVERSIZE、COMPENSATION_CHECK、COMPENSATION_ERROR，复用平台已启用的监控后端。COMPENSATION_CHECK包含幂等跳过，不能视为实际新增超时数；业务超时/延迟继续使用原业务指标。没有按case_id打指标标签。</p>
+<p>落地测试覆盖真实入库到归档回读、同一段多实例、历史事件一致性、去重、文件损坏、跨租户地址拒绝、归档并发重开、OPEN/死信/租约保护以及补偿宽限和条数。此类功能测试不能代替生产容量压测。</p>
+<p>后续扩展保留明确边界：</p>
+<ul><li>TODO：生产对象存储适配及独立超时、并发预算、缓存；冷段副本、加密及备份恢复演练。</li><li>TODO：段合并、孤立段引用校验、冷存储到期删除；不能按文件创建时间直接删可能被引用的段。</li><li>TODO：实例/任务/去重/历史行的长期归档与分库分表路由；先定义迟到拒绝窗口和去重墓碑，再缩减在线元数据。当前这些行仍会增长。</li><li>TODO：待处理OPEN/DEAD积压年龄、存储字节量与分租户配额看板；故障隔离、写入限流策略联动。</li><li>TODO：按场景策略管理、审批、配置变更审计、分片归档工作协调及多实例补偿选主。</li><li>TODO：超大单实例流式归档、对象存储异步详情查询，以及真实MySQL/RocketMQ海量压测。</li></ul><nav class="reading-links" aria-label="继续阅读"><a href="work-scheduling.html">上一篇：调度与超时扩展</a></nav><footer>来源：docs/数据生命周期与限速补偿.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

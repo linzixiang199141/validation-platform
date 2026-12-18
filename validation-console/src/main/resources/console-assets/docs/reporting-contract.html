@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>事件协议与联调 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav" open><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a aria-current="page" href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一字段契约">一、字段契约</a><a class="level-2" href="#二限额限次双边样例">二、限额限次双边样例</a><a class="level-2" href="#三通过选定通道提交">三、通过选定通道提交</a><a class="level-2" href="#四回执不等于比对结果">四、回执不等于比对结果</a><a class="level-2" href="#五完整联调">五、完整联调</a><a class="level-2" href="#六投递和结果问题分别排查">六、投递和结果问题分别排查</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 查询结果与排查</div><p class="page-summary">字段、回执、双边样例与完整验收顺序。</p><h1 id="采集事件与上报联调">采集事件与上报联调</h1>
+<p>所有协议传递同一个 EvidenceEvent，业务只做真实数据采集，平台完成关联与规则执行。传输方式改变不会改变对账定义。</p>
+<p><a href="reporting-modules.html">按模块选择接入方式</a></p>
+<h2 id="一字段契约">一、字段契约</h2>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>业务含义与填写规则</th></tr></thead><tbody><tr><td>eventId</td><td>单条采集事件去重键；两侧不同，重试/降级/消息重投保持原值和原正文</td></tr><tr><td>appId</td><td>已发布计划的归属应用，跨系统两侧填同一值</td></tr><tr><td>sceneId</td><td>场景，例如 LIMIT_CHECK，必须与平台已发布计划一致</td></tr><tr><td>planId</td><td>已发布不可变规则计划标识，不是自定义随意字符串</td></tr><tr><td>runId</td><td>本轮执行/重验批次，双边一致；新实验使用新值</td></tr><tr><td>stage</td><td>数据阶段，CALCULATION 为计算结果、COMMITTED 为真实提交结果；两侧一致</td></tr><tr><td>matchKey</td><td>同一次操作同一对账项的关联键，双边同义；不能直接把各自 eventId 当关联键</td></tr><tr><td>side</td><td>计划定义的数据侧，如 BASELINE / CANDIDATE，需 sources 授权</td></tr><tr><td>observedAt</td><td>实际观测结果的 Unix 毫秒时间；固定在原始事件中，重试不得重写</td></tr><tr><td>input</td><td>必要输入 JSON 快照；当前 Collector 默认发送空对象，必要校验依据放 evidence</td></tr><tr><td>result</td><td>真实应用的结果快照；两侧字段可不同，平台规则分别取值</td></tr><tr><td>evidence</td><td>当时已使用次数、规则配置等计算依据，不能用事后查到的最新值替代</td></tr><tr><td>executionError</td><td>可选执行异常类型，非空时不能把 null 结果当验证通过</td></tr><tr><td>tenantId</td><td>可选租户提示；真实租户由认证主体授权，不能自行填写获得权限</td></tr></tbody></table></div>
+<p>归组维度为 appId、sceneId、planId、runId、stage、matchKey，另外处于平台可信租户隔离范围内。side 用于填充同一个实例的不同数据侧。</p>
+<h2 id="二限额限次双边样例">二、限额限次双边样例</h2>
+<p>平台预先发布 <a href="example-plan-json.html">示例计划</a>，授权 trade-source 上报 BASELINE、trade-target 上报 CANDIDATE。以下样例是固定快照，用于协议联调；时间字段不是当前时间。业务接入应使用真实观测时间，固定后再重投。</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;eventId&quot;: &quot;limit-demo-baseline-001&quot;,
+  &quot;appId&quot;: &quot;trade-source&quot;,
+  &quot;sceneId&quot;: &quot;LIMIT_CHECK&quot;,
+  &quot;planId&quot;: &quot;limit-onboarding&quot;,
+  &quot;runId&quot;: &quot;http-demo-001&quot;,
+  &quot;side&quot;: &quot;BASELINE&quot;,
+  &quot;stage&quot;: &quot;CALCULATION&quot;,
+  &quot;matchKey&quot;: &quot;request-001:rule-01&quot;,
+  &quot;observedAt&quot;: 1796810400000,
+  &quot;input&quot;: {
+    &quot;args&quot;: [
+      {
+        &quot;requestId&quot;: &quot;request-001&quot;,
+        &quot;limitRuleId&quot;: &quot;rule-01&quot;
+      }
+    ]
+  },
+  &quot;result&quot;: {
+    &quot;allowed&quot;: true
+  },
+  &quot;evidence&quot;: {
+    &quot;usedTimes&quot;: 3,
+    &quot;requestedTimes&quot;: 1,
+    &quot;limitTimes&quot;: 5
+  }
+}</code></pre>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;eventId&quot;: &quot;limit-demo-candidate-001&quot;,
+  &quot;appId&quot;: &quot;trade-source&quot;,
+  &quot;sceneId&quot;: &quot;LIMIT_CHECK&quot;,
+  &quot;planId&quot;: &quot;limit-onboarding&quot;,
+  &quot;runId&quot;: &quot;http-demo-001&quot;,
+  &quot;side&quot;: &quot;CANDIDATE&quot;,
+  &quot;stage&quot;: &quot;CALCULATION&quot;,
+  &quot;matchKey&quot;: &quot;request-001:rule-01&quot;,
+  &quot;observedAt&quot;: 1796810400000,
+  &quot;input&quot;: {
+    &quot;args&quot;: [
+      {
+        &quot;bizRequestNo&quot;: &quot;request-001&quot;,
+        &quot;ruleCode&quot;: &quot;rule-01&quot;
+      }
+    ]
+  },
+  &quot;result&quot;: {
+    &quot;pass&quot;: true
+  },
+  &quot;evidence&quot;: {
+    &quot;usedTimes&quot;: 3,
+    &quot;requestedTimes&quot;: 1,
+    &quot;limitTimes&quot;: 5
+  }
+}</code></pre>
+<p>平台规则分别读取 /results/BASELINE/result/allowed 与 /results/CANDIDATE/result/pass。两侧直接 HTTP 样例共享明文 matchKey；SDK RULE 按配置生成摘要键，不与明文样例混合拼一组。</p>
+<h2 id="三通过选定通道提交">三、通过选定通道提交</h2>
+<p>HTTP / OpenFeign 传原始 EvidenceEvent；RPC 由 RpcEvidenceTransport 签名封装，RocketMQ 由 RocketMqSender 签名封装。平台收到后统一执行授权、计划校验、幂等、存储和调度。</p>
+<div class="code-label">java</div><pre tabindex="0"><code>import io.reconcile.api.model.Models.EvidenceEvent;
+import io.reconcile.api.model.Models.Receipt;
+import io.reconcile.api.support.Json;
+import io.reconcile.api.transport.EvidenceTransport;
+
+// evidenceTransport 是各客户端模块配置好的 Bean。
+// evidenceJson 是本侧的固定事件 JSON，来源可为上方样例文件。
+EvidenceEvent event = Json.read(evidenceJson, EvidenceEvent.class);
+Receipt receipt = evidenceTransport.send(event);</code></pre>
+<p>以上显式 send 为同步调用，绕过 AOP 和 Publisher；用于协议联调或必须同步确认的消费链。正常低侵入采集使用注解或 Collector.capture，并明确异步确认语义。</p>
+<h2 id="四回执不等于比对结果">四、回执不等于比对结果</h2>
+<div class="table-wrap"><table><thead><tr><th>层次</th><th>返回</th><th>如何解读</th></tr></thead><tbody><tr><td>Collector.capture</td><td>boolean</td><td>未采样也可返回 true；ASYNC 下接收成功一般只是本地排队</td></tr><tr><td>HTTP / OpenFeign / RPC</td><td>ACCEPTED 或 DUPLICATE；id=caseId</td><td>平台接收或原事件去重，后续异步计算</td></tr><tr><td>RocketMQ</td><td>BROKER_ACCEPTED；id=eventId</td><td>Broker 已确认；还需平台消费持久化</td></tr><tr><td>对账最终结论</td><td>MATCH / PASS / DIFF / MISSING 等</td><td>到工作台或结果查询接口查看</td></tr></tbody></table></div>
+<p>返回的 id 在 RocketMQ 和 HTTP/RPC 含义不同，不能把 RocketMQ eventId 当 caseId 去 /cases 查询。</p>
+<h2 id="五完整联调">五、完整联调</h2>
+<ol><li>在工作台创建、试算并发布场景，下载两侧采集配置；协议实验也可由平台负责人注册固定示例计划，见 <a href="onboarding.html">业务接入指南</a>。</li><li>选择一个通道先发一致数据；HTTP/RPC 比较两侧回执中的 caseId，RocketMQ 按场景/runId/关联键在结果页定位实例。</li><li>等待平台执行得到 MATCH。新 runId、eventId 下改为 allowed=true、pass=false，确认 DIFF 与具体字段差异。</li><li>新一轮只发一侧，等待计划截止和调度后确认 MISSING；不要要求恰在截止毫秒立即显示。</li><li>重发完全相同事件确认去重；若内容变化复用 eventId 应拒绝，不覆盖历史快照。</li><li>验证错误身份、未授权 side、错误字段路径；不能把传输成功视为规则通过。</li></ol>
+<p>两个系统若不能透传上下文，使用 RULE 从同义字段生成键；能透传时在分流前建立上下文并显式跨线程/中间件传播。单边验证只上报计划要求的 CANDIDATE，但必须提供可验证的独立规则与当时依据。</p>
+<p>两边都未上报且未声明实例时，平台无法知道该请求存在。需要检测全部缺失时由计划归属方通过 /cases/open 预声明独立事件，同一归组键；当前 AOP 不自动做该声明。</p>
+<h2 id="六投递和结果问题分别排查">六、投递和结果问题分别排查</h2>
+<p>SDK 看 captureFailed、dropped、timedOut、failed、fallback；RocketMQ 再看积压与死信；注册模式看目录与刷新状态；平台看实例状态、规则执行和差异。重试保持原观测时间和结果，不重新读当前次数伪造原快照。</p>
+<p>完整事务、线程池和兼容性说明见 <a href="sdk.html">SDK 接入</a>，结果页操作见 <a href="results.html">对账结果与异常分析</a>。</p><nav class="reading-links" aria-label="继续阅读"><a href="results.html">上一篇：结果、异常与看板</a><a href="faq.html">下一篇：常见问题</a></nav><footer>来源：docs/上报事件与联调.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

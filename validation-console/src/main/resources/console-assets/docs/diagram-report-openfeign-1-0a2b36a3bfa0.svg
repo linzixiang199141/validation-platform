@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100.96 560" width="1100.96" height="560" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="S" x1="94.399" y1="70" x2="94.399" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="R" x1="260.233" y1="70" x2="260.233" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="D" x1="440.887" y1="70" x2="440.887" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="L" x1="659.332" y1="70" x2="659.332" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="F" x1="869.626" y1="70" x2="869.626" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="K" x1="1025.827" y1="70" x2="1025.827" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="S" data-to="R" data-label="原生starter注册实际HTTP端口、维持健康" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="94.399" y1="90" x2="260.233" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="177.316" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">原生starter注册实际HTTP端口、维持健康</text>
+</g>
+<g class="message" data-from="K" data-to="F" data-label="上报EvidenceEvent" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="1025.827" y1="130" x2="869.626" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="947.7265" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">上报EvidenceEvent</text>
+</g>
+<g class="message" data-from="F" data-to="L" data-label="按service-id选择实例" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="869.626" y1="170" x2="659.332" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="764.479" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">按service-id选择实例</text>
+</g>
+<g class="message" data-from="L" data-to="D" data-label="获取实例列表（缓存策略由宿主配置）" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="659.332" y1="210" x2="440.887" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="550.1095" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">获取实例列表（缓存策略由宿主配置）</text>
+</g>
+<g class="message" data-from="D" data-to="R" data-label="发现可用实例（方式由发现实现决定）" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="440.887" y1="250" x2="260.233" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="350.56" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">发现可用实例（方式由发现实现决定）</text>
+</g>
+<g class="message" data-from="R" data-to="D" data-label="原生服务记录" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="260.233" y1="290" x2="440.887" y2="290" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="350.56" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">原生服务记录</text>
+</g>
+<g class="message" data-from="D" data-to="L" data-label="可用实例" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="440.887" y1="330" x2="659.332" y2="330" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="550.1095" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">可用实例</text>
+</g>
+<g class="message" data-from="L" data-to="F" data-label="目标HTTP地址" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="659.332" y1="370" x2="869.626" y2="370" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="764.479" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">目标HTTP地址</text>
+</g>
+<g class="message" data-from="F" data-to="S" data-label="POST /evidence + 应用身份" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="869.626" y1="410" x2="94.399" y2="410" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="482.0125" y="400" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /evidence + 应用身份</text>
+</g>
+<g class="message" data-from="S" data-to="K" data-label="ACCEPTED / DUPLICATE + caseId" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="94.399" y1="450" x2="1025.827" y2="450" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="560.113" y="440" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">ACCEPTED / DUPLICATE + caseId</text>
+</g>
+<g class="message" data-from="S" data-to="R" data-label="关闭时注销" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="94.399" y1="490" x2="260.233" y2="490" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="177.316" y="480" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">关闭时注销</text>
+</g>
+<g class="actor" data-id="S" data-label="平台HTTP服务" data-type="participant">
+  <rect x="30" y="30" width="128.798" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="94.399" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">平台HTTP服务</text>
+</g>
+<g class="actor" data-id="R" data-label="原生注册中心" data-type="participant">
+  <rect x="198.798" y="30" width="122.86999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="260.233" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">原生注册中心</text>
+</g>
+<g class="actor" data-id="D" data-label="宿主DiscoveryClient" data-type="participant">
+  <rect x="361.668" y="30" width="158.438" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="440.887" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">宿主DiscoveryClient</text>
+</g>
+<g class="actor" data-id="L" data-label="Spring Cloud LoadBalancer" data-type="participant">
+  <rect x="560.106" y="30" width="198.45199999999994" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="659.332" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Spring Cloud LoadBalancer</text>
+</g>
+<g class="actor" data-id="F" data-label="平台Feign客户端" data-type="participant">
+  <rect x="798.558" y="30" width="142.136" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="869.626" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">平台Feign客户端</text>
+</g>
+<g class="actor" data-id="K" data-label="采集SDK" data-type="participant">
+  <rect x="980.694" y="30" width="90.266" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1025.827" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">采集SDK</text>
+</g>
+</svg>

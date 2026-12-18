@@ -1,0 +1,14 @@
+validation:
+  server:
+    jdbc-url: jdbc:h2:mem:spring-example;DB_CLOSE_DELAY=-1
+    db-user: sa
+    db-password: ""
+    schema: /schema.sql
+    initialize-schema: true
+    # 默认不登记或投递业务通知；渠道配置和迁移见业务异常通知文档。
+    notifications:
+      enabled: false
+      poll-ms: 1000
+    tokens:
+      admin: example-admin-credential
+      trade-source: example-app-credential

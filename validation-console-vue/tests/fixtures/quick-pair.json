@@ -1,0 +1,168 @@
+{
+  "deliveryMode": "ASYNC",
+  "overflowPolicy": "DROP_AND_COUNT",
+  "workerThreads": 2,
+  "queueCapacity": 1024,
+  "sendAttempts": 3,
+  "sendTimeoutMs": 3000,
+  "maxSnapshotBytes": 1048576,
+  "maxSnapshotDepth": 32,
+  "shutdownTimeoutMs": 10000,
+  "propagation": {
+    "channels": {}
+  },
+  "plan": {
+    "appId": "trade-source",
+    "sceneId": "LIMIT_CHECK",
+    "planId": "quick-test",
+    "validationType": "PAIR_COMPARE",
+    "evidenceTimeoutMs": 30000,
+    "sources": {},
+    "executors": {
+      "platform": {
+        "executorRef": "platform",
+        "type": "BUILTIN",
+        "principal": "platform",
+        "timeoutMs": 5000
+      }
+    },
+    "checks": [
+      {
+        "checkId": "CHECK_1",
+        "mode": "FIELD_COMPARE",
+        "executorRef": "platform",
+        "validatorId": "BUILTIN",
+        "required": true,
+        "params": {
+          "left": {
+            "path": "/results/CANDIDATE/result/pass"
+          },
+          "right": {
+            "path": "/results/BASELINE/result/allowed"
+          },
+          "operator": "EQUAL"
+        }
+      }
+    ]
+  },
+  "points": [
+    {
+      "principal": "trade-source",
+      "method": "",
+      "timing": "RETURN",
+      "sample": {
+        "args": [
+          {
+            "requestId": "request-1001",
+            "ruleCode": "daily"
+          }
+        ],
+        "result": {
+          "allowed": true
+        },
+        "context": {
+          "usedCount": 2,
+          "requestedCount": 1,
+          "limitCount": 3
+        }
+      },
+      "binding": {
+        "bindingId": "quick-test-baseline",
+        "side": "BASELINE",
+        "resultPath": "/result",
+        "contextPath": "/context",
+        "keyPaths": {
+          "operation": "/args/0/requestId",
+          "item": "/args/0/ruleCode"
+        },
+        "keyTransforms": {
+          "operation": "STRING",
+          "item": "STRING"
+        }
+      }
+    },
+    {
+      "principal": "trade-target",
+      "method": "",
+      "timing": "RETURN",
+      "sample": {
+        "args": [
+          {
+            "requestId": "request-1001",
+            "ruleCode": "daily"
+          }
+        ],
+        "result": {
+          "pass": true
+        },
+        "context": {
+          "usedCount": 2,
+          "requestedCount": 1,
+          "limitCount": 3
+        }
+      },
+      "binding": {
+        "bindingId": "quick-test-candidate",
+        "side": "CANDIDATE",
+        "resultPath": "/result",
+        "contextPath": "/context",
+        "keyPaths": {
+          "operation": "/args/0/requestId",
+          "item": "/args/0/ruleCode"
+        },
+        "keyTransforms": {
+          "operation": "STRING",
+          "item": "STRING"
+        }
+      }
+    }
+  ],
+  "runId": "default",
+  "stage": "CALCULATION",
+  "sampleRate": 1,
+  "correlationMode": "RULE",
+  "scopeMethod": "",
+  "sharedContextProvided": false,
+  "fixtures": [
+    {
+      "name": "接入向导预期验证",
+      "samples": {
+        "BASELINE": {
+          "args": [
+            {
+              "requestId": "request-1001",
+              "ruleCode": "daily"
+            }
+          ],
+          "result": {
+            "allowed": true
+          },
+          "context": {
+            "usedCount": 2,
+            "requestedCount": 1,
+            "limitCount": 3
+          }
+        },
+        "CANDIDATE": {
+          "args": [
+            {
+              "requestId": "request-1001",
+              "ruleCode": "daily"
+            }
+          ],
+          "result": {
+            "pass": true
+          },
+          "context": {
+            "usedCount": 2,
+            "requestedCount": 1,
+            "limitCount": 3
+          }
+        }
+      },
+      "expected": {
+        "CHECK_1": "PASS"
+      }
+    }
+  ]
+}

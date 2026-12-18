@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant P as 平台负责人
+    participant B as 业务接入方
+    participant S as 业务应用
+    participant V as 对账平台
+    P->>V: 配置应用身份、数据侧权限
+    B->>V: 填写场景、两侧样例、采集字段及比对规则
+    V-->>B: 试算结果与采集配置预览
+    P->>V: 发布场景计划
+    B->>V: 下载当前应用的已发布 reconcile.json
+    B->>S: 引入 SDK、配置通道、部署采集点
+    S->>V: HTTP／OpenFeign／RPC／RocketMQ 上报真实结果
+    V->>V: 关联、数据齐全触发规则、到期检查缺边
+    V-->>B: 实例结果、逐条规则与差异

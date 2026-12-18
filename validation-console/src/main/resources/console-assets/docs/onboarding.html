@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>业务接入总流程 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav" open><summary>接入业务应用</summary><a aria-current="page" href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一接入流程与双方分工">一、接入流程与双方分工</a><a class="level-2" href="#二先确定接入方式">二、先确定接入方式</a><a class="level-2" href="#三平台先准备好场景">三、平台先准备好场景</a><a class="level-2" href="#四普通-spring-spring-mvc-接入">四、普通 Spring / Spring MVC 接入</a><a class="level-3" href="#1-引入依赖">1. 引入依赖</a><a class="level-3" href="#2-装配采集组件">2. 装配采集组件</a><a class="level-3" href="#3-标记采集方法">3. 标记采集方法</a><a class="level-3" href="#4-不加注解时">4. 不加注解时</a><a class="level-2" href="#五spring-boot-接入">五、Spring Boot 接入</a><a class="level-2" href="#六切换到-rocketmq-上报">六、切换到 RocketMQ 上报</a><a class="level-2" href="#七数据关联和不同业务场景">七、数据关联和不同业务场景</a><a class="level-3" href="#双系统无法传上下文rule">双系统无法传上下文：RULE</a><a class="level-3" href="#同一调用链可传上下文context">同一调用链可传上下文：CONTEXT</a><a class="level-3" href="#新接口单边新增逻辑">新接口、单边新增逻辑</a><a class="level-3" href="#写操作与灰度">写操作与灰度</a><a class="level-3" href="#显式-sdk-已有消息">显式 SDK / 已有消息</a><a class="level-2" href="#八先用-http-跑通一组数据">八、先用 HTTP 跑通一组数据</a><a class="level-2" href="#九接入验收和常见问题">九、接入验收和常见问题</a><a class="level-2" href="#十详细参考">十、详细参考</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 接入业务应用</div><p class="page-summary">身份准备、框架选择、接入代码和验收。</p><h1 id="业务系统接入指南">业务系统接入指南</h1>
+<p>公共组件统一采集、HTTP/gRPC 拦截和已有消息/CDC 入口见 <a href="low-intrusion.html">低侵入数据采集</a>。</p>
+<p>第一次使用从 <a href="quickstart.html">快速开始</a> 走完一组样例。本文面向正式接入，保留身份分工、Java 装配、事务采集和 HTTP 联调细节。</p>
+<p>按协议查看客户端、服务端的详细配置与调用示例：<a href="reporting-modules.html">分模块接入导航</a>。模块内 README 与网页使用同一份正文。</p>
+<p>业务系统接入后，将实际结果和当时的计算依据上报；平台完成数据关联、规则执行和差异展示。本文从申请场景到查到对账结果，给出完整操作步骤。示例使用限额限次场景。</p>
+<h2 id="一接入流程与双方分工">一、接入流程与双方分工</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-onboarding-1-d2584f9c46c3.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-onboarding-1-d2584f9c46c3.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant P as 平台负责人
+    participant B as 业务接入方
+    participant S as 业务应用
+    participant V as 对账平台
+    P-&gt;&gt;V: 配置应用身份、数据侧权限
+    B-&gt;&gt;V: 填写场景、两侧样例、采集字段及比对规则
+    V--&gt;&gt;B: 试算结果与采集配置预览
+    P-&gt;&gt;V: 发布场景计划
+    B-&gt;&gt;V: 下载当前应用的已发布 reconcile.json
+    B-&gt;&gt;S: 引入 SDK、配置通道、部署采集点
+    S-&gt;&gt;V: HTTP／OpenFeign／RPC／RocketMQ 上报真实结果
+    V-&gt;&gt;V: 关联、数据齐全触发规则、到期检查缺边
+    V--&gt;&gt;B: 实例结果、逐条规则与差异</code></pre></details>
+<div class="table-wrap"><table><thead><tr><th>工作</th><th>平台负责人</th><th>业务接入方</th></tr></thead><tbody><tr><td>身份与权限</td><td>分配应用 principal、HTTP 令牌；消息方式还需签名密钥和 Topic</td><td>将凭据放到环境配置中</td></tr><tr><td>场景定义</td><td>确认所属 appId、数据侧及来源权限</td><td>提供入参、结果、计算依据样例，确定唯一关联字段</td></tr><tr><td>规则</td><td>配置平台算子、字段映射、执行超时，发布计划</td><td>确认规则符合业务含义及正常/异常样例的预期</td></tr><tr><td>数据上报</td><td>提供地址、协议与结果页面</td><td>配置采集点、提交时机及线程池策略</td></tr><tr><td>联调</td><td>查接收、调度和规则执行情况</td><td>触发样本，核对采集指标与最终结果</td></tr></tbody></table></div>
+<p>当前凭据仍由部署配置提供，未实现完整的账号自助开通、SSO 和外部审批流程。发布权限遵循现有管理员校验。业务应用只持有自己的上报凭据。</p>
+<h2 id="二先确定接入方式">二、先确定接入方式</h2>
+<p>全部模块的职责和依赖选择见 <a href="modules.html">模块能力介绍</a>。业务应用按框架和传输通道选择客户端模块即可。</p>
+<div class="table-wrap"><table><thead><tr><th>应用情况</th><th>Maven 依赖</th><th>接入方式</th></tr></thead><tbody><tr><td>普通 Spring / Spring MVC</td><td><code>validation-spring</code></td><td>XML 或 Java 配置，任选一种</td></tr><tr><td>Spring Boot 2</td><td><code>validation-spring-boot-starter</code></td><td>开启自动装配，提供传输 Bean</td></tr><tr><td>非 Spring Java 应用</td><td><code>validation-sdk</code></td><td>手动创建并关闭 Publisher，调用 Collector</td></tr><tr><td>Python / Go</td><td>对应语言 SDK</td><td>见 <a href="cross-language.html">跨语言接入</a>，支持 HTTP、gRPC、Thrift 的具体范围以语言模块为准</td></tr><tr><td>不使用 SDK</td><td>无</td><td>按协议调用 HTTP，参照第八节</td></tr><tr><td>使用 RocketMQ 上报</td><td>在上述依赖外加 <code>validation-transport-rocketmq</code></td><td>第六节的消息通道配置</td></tr></tbody></table></div>
+<p>地址可以选择直连或注册发现，支持矩阵与失败拦截见 <a href="discovery.html">注册中心与直连接入</a>。</p>
+<p>多协议客户端、服务端按需启用和多租户配置见 <a href="transports-tenancy.html">多协议接入与租户隔离</a>。</p>
+<p>业务接入方不需要引入 <code>validation-server</code>、<code>validation-store</code>、<code>validation-worker</code>，也不需要部署校验服务或实现 RuleValidator。</p>
+<p>这些 <code>io.reconcile</code> 构件属于本代码库，尚不能假定公共 Maven 仓库可下载。平台方先发布到团队的通用制品仓库；本机联调可在工程根目录执行：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>mvn -s config/maven-settings.xml -DskipTests install</code></pre>
+<p>已验证的运行环境为 JDK 8、普通 Spring 3.2/5.x、Boot 2.7。其他组合需单独验证。</p>
+<h2 id="三平台先准备好场景">三、平台先准备好场景</h2>
+<p>进入 <code>/studio-vue</code> 或 <code>/studio</code> 工作台，创建并保存场景，填入两侧样例，选择取值路径及算子，先试算再发布。下载当前应用对应的已发布采集配置，放到应用 <code>src/main/resources/reconcile.json</code>。配置管理操作见 <a href="configuration.html">配置统一管理</a>。</p>
+<p>本文示例的两侧定义：</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>BASELINE</th><th>CANDIDATE</th></tr></thead><tbody><tr><td>认证身份 principal</td><td><code>trade-source</code></td><td><code>trade-target</code></td></tr><tr><td>计划所属 appId</td><td><code>trade-source</code></td><td><code>trade-source</code></td></tr><tr><td>sceneId / planId</td><td><code>LIMIT_CHECK</code> / <code>limit-onboarding</code></td><td>相同</td></tr><tr><td>runId / stage</td><td><code>onboarding-001</code> / <code>CALCULATION</code></td><td>相同</td></tr><tr><td>请求唯一字段</td><td><code>requestId</code></td><td><code>bizRequestNo</code></td></tr><tr><td>限次项字段</td><td><code>limitRuleId</code></td><td><code>ruleCode</code></td></tr><tr><td>结果字段</td><td><code>allowed</code></td><td><code>pass</code></td></tr></tbody></table></div>
+<p><code>appId</code> 是计划归属，不能让两个系统各填自己的应用名。身份由 HTTP 令牌或消息签名决定，计划中的 <code>sources</code> 授权各身份上报哪一侧。两侧输入字段可以不同，但应表示同一次业务操作、同一个限次项。</p>
+<p>平台规则比较 <code>/results/BASELINE/result/allowed</code> 和 <code>/results/CANDIDATE/result/pass</code>，使用 <code>FIELD_COMPARE + EQUAL</code>，执行器为平台 <code>BUILTIN</code>。</p>
+<p>完整样例文件：</p>
+<ul><li><a href="example-plan-json.html">平台计划 plan.json</a>：仅供平台负责人发布或联调。</li><li><a href="example-reconcile-baseline-json.html">BASELINE 采集配置</a>：复制为来源系统的 <code>reconcile.json</code>。</li><li><a href="example-reconcile-candidate-json.html">CANDIDATE 采集配置</a>：复制为目标系统的 <code>reconcile.json</code>。</li></ul>
+<p>正常接入从平台下载配置。以上文件用于解释字段和复现，业务需替换实际标识、方法签名及取值路径。当前 SDK 在启动时加载配置，平台编辑或下线不会自动改写运行中 SDK 配置；下载新配置后重新部署。平台暂停/下线会拒绝新实例，已有实例按冻结计划继续处理。</p>
+<h2 id="四普通-spring-spring-mvc-接入">四、普通 Spring / Spring MVC 接入</h2>
+<h3 id="1-引入依赖">1. 引入依赖</h3>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.reconcile&lt;/groupId&gt;
+  &lt;artifactId&gt;validation-spring&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<p><code>validation-spring</code> 会传递引入 <code>validation-sdk</code>。由应用父工程统一管理 Spring 依赖，检查不要出现多个 Spring 版本。</p>
+<h3 id="2-装配采集组件">2. 装配采集组件</h3>
+<p>XML 方式：将 <a href="example-collection-http-xml.html">collection-http.xml</a> 导入业务主容器。该文件包含配置加载、HttpJsonClient、传输 Bean 和 SDK 装配，无需自行补齐客户端 Bean。</p>
+<p>运行环境提供：</p>
+<div class="code-label">text</div><pre tabindex="0"><code>RECONCILE_PLATFORM_URL=http://127.0.0.1:9080
+RECONCILE_APP_TOKEN=&lt;本应用的令牌&gt;</code></pre>
+<p>远程部署改为平台实际地址。示例地址只用于本机联调。</p>
+<p>Java 配置方式：使用 <a href="example-httpcollectionconfiguration-java.html">HttpCollectionConfiguration.java</a>，并增加：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>package example.onboarding;
+
+import io.reconcile.spring.config.CollectionConfiguration;
+import io.reconcile.spring.config.CollectionOptions;
+import io.reconcile.spring.config.CollectionOptionsLoader;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
+import org.springframework.core.io.ClassPathResource;
+import java.io.IOException;
+
+@Configuration
+@Import({CollectionConfiguration.class, HttpCollectionConfiguration.class})
+public class BusinessCollectionConfiguration {
+    @Bean
+    public CollectionOptions collectionOptions() throws IOException {
+        return CollectionOptionsLoader.load(new ClassPathResource(&quot;reconcile.json&quot;));
+    }
+}</code></pre>
+<p>普通 Spring 需复用应用的占位符解析器，使 <code>@Value</code> 能读取配置。XML 与 Java 装配二选一；Spring MVC 只在管理业务 Bean 的主容器接入，避免在 DispatcherServlet 子容器重复导入。已有自动代理创建器时，按 <a href="sdk.html">SDK 接入</a> 的组件装配方式复用已有代理。</p>
+<h3 id="3-标记采集方法">3. 标记采集方法</h3>
+<p>下面是分别放在两侧应用中的方法片段，方法由 Spring Bean 暴露，并经代理调用：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>import io.reconcile.spring.annotation.ReconcileCapture;
+
+// 来源系统。limitService 为原有计算组件。
+@ReconcileCapture(binding = &quot;limit-baseline&quot;)
+public LimitResult check(LimitRequest request) {
+    return limitService.calculate(request);
+}
+
+// 目标系统。方法返回包含 pass 字段的结果。
+@ReconcileCapture(binding = &quot;limit-candidate&quot;)
+public CandidateResult check(CandidateRequest request) {
+    return candidateService.calculate(request);
+}</code></pre>
+<p>示例配置为 RULE 模式，无需建立请求上下文。输入 DTO 必须具有可序列化字段：来源侧 <code>requestId/limitRuleId/eventTime</code>，目标侧 <code>bizRequestNo/ruleCode/eventTime</code>。双方操作 ID、限次项的值应一致；<code>eventTime</code> 是实际数据产生时的 Unix 毫秒，消息重放复用原时间。本文配置明确使用 <code>observedAtPath</code>；普通实时方法没有稳定源时间时可删除该项，由 SDK 记录采集时间。</p>
+<p><code>contextPath=/args/0</code> 将入参快照作为依据，实际业务可指向更小的子对象。AOP 不会自动查库补依据，不会自动运行新逻辑，也不会自动屏蔽写入副作用。</p>
+<h3 id="4-不加注解时">4. 不加注解时</h3>
+<p>在相同配置的 <code>methods</code> 中添加实际类名和完整参数类型，保留 bindings：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;com.example.limit.LimitService#check(com.example.limit.LimitRequest)&quot;: {
+    &quot;binding&quot;: &quot;limit-baseline&quot;,
+    &quot;timing&quot;: &quot;RETURN&quot;
+  }
+}</code></pre>
+<p>这是 <code>methods</code> 字段的值，不是完整文件。代理无法覆盖的私有方法、类内自调用等位置使用显式 Collector。</p>
+<h2 id="五spring-boot-接入">五、Spring Boot 接入</h2>
+<p>引入 starter，自动传递引入普通 Spring 接入模块和 SDK：</p>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.reconcile&lt;/groupId&gt;
+  &lt;artifactId&gt;validation-spring-boot-starter&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<div class="code-label">yaml</div><pre tabindex="0"><code>reconcile:
+  enabled: true
+  config: classpath:reconcile.json</code></pre>
+<p>让应用扫描或 <code>@Import(HttpCollectionConfiguration.class)</code> 导入第四节的 HTTP 配置类，再按第四节标记业务方法。Boot 场景不再导入 <code>collection.xml</code> 或 <code>CollectionConfiguration</code>。starter 创建 Collector、Publisher、关联解析器和 Advisor；未开启时不采集，开启却未提供 EvidenceTransport 会启动失败。</p>
+<h2 id="六切换到-rocketmq-上报">六、切换到 RocketMQ 上报</h2>
+<p>新增 SDK 消息依赖：</p>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.reconcile&lt;/groupId&gt;
+  &lt;artifactId&gt;validation-transport-rocketmq&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<p>用 <a href="example-rocketmqcollectionconfiguration-java.html">RocketMqCollectionConfiguration.java</a> 替换 HTTP 配置类。两个类都定义 <code>evidenceTransport</code>，不能同时装配。普通 Spring Java 配置把 <code>@Import</code> 中的 HTTP 配置类替换为消息配置类；Boot 导入消息配置类即可。</p>
+<div class="table-wrap"><table><thead><tr><th>环境配置</th><th>含义</th></tr></thead><tbody><tr><td><code>ROCKETMQ_NAMESRV_ADDR</code></td><td>可访问的 NameServer 地址</td></tr><tr><td><code>ROCKETMQ_PRODUCER_GROUP</code></td><td>本应用生产者组</td></tr><tr><td><code>RECONCILE_EVIDENCE_TOPIC</code></td><td>平台已订阅的采集主题</td></tr><tr><td><code>RECONCILE_PRINCIPAL</code></td><td>本应用认证身份，与计划 sources 对应</td></tr><tr><td><code>RECONCILE_MESSAGE_SECRET</code></td><td>平台为此身份配置的签名密钥，至少 16 个字符</td></tr><tr><td><code>RECONCILE_PLATFORM_URL</code> / <code>RECONCILE_APP_TOKEN</code></td><td>HTTP 备用地址和同一应用身份的令牌</td></tr></tbody></table></div>
+<p>平台必须已启动对应消息消费者并配置该身份的验签密钥；仅配置 SDK 生产者无法完成接入。业务应用不需要引入 RocketMQ 服务端模块。平台部署见 <a href="rocketmq.html">RocketMQ 接入</a>。</p>
+<p>消息失败可降级 HTTP，两条通道使用同一个 eventId。传输超时与 SDK 总等待预算需一起配置，主通道耗尽总预算可能来不及完成备用调用。示例单通道发送超时为 1000ms，SDK 总等待预算为 3000ms，不保证故障时一定能发送成功。客户端没有消息落库表。</p>
+<h2 id="七数据关联和不同业务场景">七、数据关联和不同业务场景</h2>
+<h3 id="双系统无法传上下文rule">双系统无法传上下文：RULE</h3>
+<p>本文两个配置已分别映射字段：</p>
+<div class="code-label">text</div><pre tabindex="0"><code>BASELINE:  operation &lt;- /args/0/requestId    item &lt;- /args/0/limitRuleId
+CANDIDATE: operation &lt;- /args/0/bizRequestNo item &lt;- /args/0/ruleCode</code></pre>
+<p>统一字段名和转换后值相同，SDK 得到同一个 matchKey。<code>eventId</code> 是每侧采集事件的去重键，不能用它代替双边关联键。同侧每次真实新结果要归入新的业务操作键或 runId；重投同一条数据则保留 eventId、观测时间及全部内容。</p>
+<p>平台归组维度：<code>appId + sceneId + planId + runId + stage + matchKey</code>。两侧都填 side，但 side 不参与归组。联调时优先核对以上六项。</p>
+<h3 id="同一调用链可传上下文context">同一调用链可传上下文：CONTEXT</h3>
+<p>双方 bindings 改为 <code>correlationMode=CONTEXT</code>，由两侧分流前的公共入口建立一个作用域：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>import io.reconcile.sdk.context.CorrelationScope;
+
+try (CorrelationScope scope = CorrelationScope.open(&quot;LIMIT_CHECK&quot;)) {
+    baselineService.check(snapshot);
+    candidateService.check(snapshot);
+}</code></pre>
+<p>两次调用都经过采集代理，读取同一个键；实际业务由调用方决定采用哪一侧结果。跨线程用 <code>ContextAwareExecutor</code> 包装线程池；跨进程需显式注入/恢复附件。中间件上下文支持可配置，不支持或链路未接通时选择 RULE；不能在两侧各自创建随机作用域。详见 <a href="correlation.html">跨系统关联</a>。</p>
+<h3 id="新接口单边新增逻辑">新接口、单边新增逻辑</h3>
+<p>平台计划改为 <code>SINGLE_VALIDATE</code>，只声明 <code>CANDIDATE</code>。接入方上传实际结果和决策当时的 <code>usedTimes/requestedTimes/limitTimes</code>；平台规则验证 <code>usedTimes + requestedTimes &lt;= limitTimes</code> 与放行结果是否一致。没有可信依据时只能观测，不能认定质量通过。完整规则见 <code>validation-examples/src/main/resources/plans/limit-single.json</code>。</p>
+<h3 id="写操作与灰度">写操作与灰度</h3>
+<p>需要比较落库成功结果时，使用 <code>CaptureTiming.AFTER_COMMIT</code>，绑定 stage 为 <code>COMMITTED</code>；事务回滚不发送成功提交结果。采集代理需位于事务代理内部，具体装配见 <a href="sdk.html">SDK 接入</a>。旁路不得直接重复执行会产生业务副作用的写操作。</p>
+<p>灰度路由和采样由业务场景决定。SDK 只采集被接入的采集点；开灰度不会自动复制另一侧数据。要验证新老差异，需安排两侧执行并提供可关联的结果；只有新侧时使用单边规则。</p>
+<h3 id="显式-sdk-已有消息">显式 SDK / 已有消息</h3>
+<div class="code-label">java</div><pre tabindex="0"><code>boolean acceptedLocally = collector.capture(
+    &quot;limit-candidate&quot;, new Object[]{requestSnapshot}, actualResult,
+    evidenceSnapshot, null, stableEventId);</code></pre>
+<p>以上 collector 为 Spring 注入的采集器。本文 binding 的 contextPath 指向入参；需要使用 evidenceSnapshot 参数时，把 contextPath 改为 <code>/context</code>。非 Spring 应用按 <a href="example-businessingressexamples-java.html">BusinessIngressExamples</a> 手动装配，生命周期结束关闭 Publisher。</p>
+<p>复用业务消息时，稳定 eventId 应区分场景和侧，并固定 observedAtPath。ASYNC 返回 true 只表示本地接受；消息消费 ACK 若要求平台落库确认，使用 HTTP EvidenceTransport 同步发送并检查回执，不能以 SDK 本地入队成功作为端到端确认。</p>
+<h2 id="八先用-http-跑通一组数据">八、先用 HTTP 跑通一组数据</h2>
+<p>在项目根目录执行。平台已运行，并且部署配置已分配 <code>admin</code>、<code>trade-source</code>、<code>trade-target</code> 三个身份的令牌。令牌从环境注入；以下命令不包含真实凭据。</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>export RECONCILE_PLATFORM_URL=http://127.0.0.1:9080
+# 另行设置 RECONCILE_ADMIN_TOKEN、RECONCILE_SOURCE_TOKEN、RECONCILE_TARGET_TOKEN。
+
+# 平台负责人执行：发布协议联调计划。
+curl --fail-with-body -sS &quot;$RECONCILE_PLATFORM_URL/scenes&quot; \
+  -H &quot;Authorization: Bearer $RECONCILE_ADMIN_TOKEN&quot; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  --data-binary @docs/examples/limit-onboarding/plan.json
+
+# 两个应用分别上报。
+curl --fail-with-body -sS &quot;$RECONCILE_PLATFORM_URL/evidence&quot; \
+  -H &quot;Authorization: Bearer $RECONCILE_SOURCE_TOKEN&quot; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  --data-binary @docs/examples/limit-onboarding/evidence-baseline.json
+
+curl --fail-with-body -sS &quot;$RECONCILE_PLATFORM_URL/evidence&quot; \
+  -H &quot;Authorization: Bearer $RECONCILE_TARGET_TOKEN&quot; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  --data-binary @docs/examples/limit-onboarding/evidence-candidate.json</code></pre>
+<p><code>/scenes</code> 是底层计划注册接口，只用于这组协议联调，不会创建工作台的场景管理草稿记录。正式接入走工作台“保存、试算、发布、下载”，无需业务代码发布计划。</p>
+<p>每次 HTTP 上报返回 <code>{&quot;id&quot;:&quot;实际caseId&quot;,&quot;status&quot;:&quot;ACCEPTED&quot;}</code>，重复事件返回 DUPLICATE。复制实际 id 查询：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>export RECONCILE_CASE_ID=&#x27;替换为上报回执中的实际id&#x27;
+curl --fail-with-body -sS &quot;$RECONCILE_PLATFORM_URL/cases&quot; \
+  -H &quot;Authorization: Bearer $RECONCILE_SOURCE_TOKEN&quot; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  --data &quot;{\&quot;id\&quot;:\&quot;$RECONCILE_CASE_ID\&quot;}&quot;</code></pre>
+<p>先出现 WAIT 属于正常异步过程；两侧到齐并执行后应为 MATCH。手工 HTTP 样例使用直接给定的 matchKey；SDK RULE 配置使用摘要键，因此不要将手工 HTTP 的一侧与 SDK 的另一侧混合验证。样例 observedAt 是固定的历史时间，用于重投演示；真实应用传数据实际产生时间。超时按平台创建实例时起算，不按该历史时间起算。</p>
+<h2 id="九接入验收和常见问题">九、接入验收和常见问题</h2>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>预期</th></tr></thead><tbody><tr><td>上报一致的双边结果</td><td>同一 caseId，最终 MATCH</td></tr><tr><td>新的一组请求让 allowed=true、pass=false</td><td>最终 DIFF，能看到 decision 规则及两边值</td></tr><tr><td>仅上报一侧</td><td>30 秒数据截止时间后触发检查，最终 MISSING</td></tr><tr><td>重复发送完全相同事件</td><td>DUPLICATE，不重复生成结果流水</td></tr><tr><td>单边规则满足/不满足</td><td>PASS / DIFF</td></tr><tr><td>缺少计算依据或字段路径错误</td><td>UNCOMPARABLE 或明确执行错误，不能作为通过</td></tr></tbody></table></div>
+<p>差异和缺边实验使用新的 runId、eventId；双方使用同一新 runId。已完成实例不能通过覆盖同侧结果模拟下一次请求。时间截止后处理存在调度延迟，不承诺恰好 30 秒可见。</p>
+<p>业务采集联调时，触发被代理方法，再进入结果页面按场景和时间定位，检查采集结果、依据与规则。RocketMQ 的 BROKER_ACCEPTED 表示 Broker 接收；HTTP ACCEPTED 表示平台接收；两者都不代表校验通过。</p>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>排查顺序</th></tr></thead><tbody><tr><td>没有任何实例</td><td>采样率、方法是否经过 Spring 代理、binding 是否匹配、captureFailed/failed 指标</td></tr><tr><td>两边各自一条 MISSING</td><td>六个归组维度、RULE 字段名/类型转换、上下文是否同源</td></tr><tr><td>401 / 403</td><td>令牌对应身份、消息签名主体、sources 的 side 授权</td></tr><tr><td>404 Unknown scene plan</td><td>是否先发布、appId/sceneId/planId 是否与下载配置一致</td></tr><tr><td>409 Event ID conflict</td><td>同一个 eventId 是否更改了内容、observedAt 或事件用途</td></tr><tr><td>发送成功但持续 WAIT</td><td>平台消费者、任务调度、规则执行状态；不要只看 SDK delivered</td></tr><tr><td>AOP 没采到</td><td>Bean 所在容器、代理调用边界、方法签名、是否类内自调用</td></tr></tbody></table></div>
+<p>默认 ASYNC + DROP_AND_COUNT 优先隔离投递等待。队列满可以配置 CALLER_RUNS，但会让调用线程等待；序列化快照仍在业务线程执行。关注 captureFailed、dropped、timedOut、failed 及平台 MISSING，不能只看 DIFF。</p>
+<p>若两侧均未上报且未声明实例，平台无法知道该次请求存在；需要这类完整性验证时，由计划所属身份单独调用 <code>/cases/open</code>，使用独立 eventId、相同归组键，再等待结果到达。当前 AOP 不自动发送此声明。</p>
+<h2 id="十详细参考">十、详细参考</h2>
+<ul><li><a href="sdk.html">SDK 接入</a>：完整参数、事务时机、线程池与指标。</li><li><a href="rocketmq.html">RocketMQ 接入</a>：平台消费者、消息确认、延迟检查部署。</li><li><a href="rules.html">平台规则</a>：校验模式与执行方式。</li><li><a href="packages.html">代码包结构</a>：最新 import 和实现位置。</li><li><a href="results.html">对账结果与异常分析</a>：结果查询与问题处理。</li></ul>
+<p>配套样例已用当前构建验证：两个通道配置类编译通过，Spring XML 可加载 Collector；两侧 RULE 生成相同关联键；平台 H2 验证 MATCH、DIFF、缺边判定及重复事件去重通过。本次样例检查未连接运行中的 HTTP 服务或 RocketMQ 集群，正式接入仍按第八、九节完成环境联调。</p>
+<p>运行监控与后续可靠性建设见 <a href="reliability.html">可靠上报与问题处理路线</a>；网页阅读入口 <code>/studio/docs/reliability.html</code>。</p><nav class="reading-links" aria-label="继续阅读"><a href="low-intrusion.html">下一篇：低侵入数据采集</a></nav><footer>来源：docs/业务系统接入指南.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

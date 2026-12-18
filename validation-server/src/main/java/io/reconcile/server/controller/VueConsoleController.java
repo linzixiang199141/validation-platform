@@ -1,0 +1,67 @@
+package io.reconcile.server.controller;
+
+import io.reconcile.api.exception.ProtocolException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import javax.servlet.http.HttpServletRequest;
+import org.springframework.core.io.*;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+
+/** Vue 3前端资源入口，与原控制台并行；资源来自validation-console-vue，精确清单与认证过滤器共享。 */
+@RestController
+public class VueConsoleController {
+  /** 精确URL到classpath资源路径的不可变映射，不接受调用方拼接文件路径。 */
+  private static final Map<String, String> RESOURCES = resources();
+  /** 只公开清单内静态GET路径；动态接口继续执行原有管理员鉴权。 */
+  public static final Set<String> PUBLIC_ASSETS = RESOURCES.keySet();
+
+  /** 提供页面、Vite构建的脚本和CSS；未知资源即使携带令牌也不允许读取classpath任意文件。 */
+  @GetMapping({"/studio-vue", "/studio-vue/", "/studio-vue/**"})
+  public ResponseEntity<Resource> resource(HttpServletRequest request) {
+    String uri = request.getRequestURI().substring(request.getContextPath().length());
+    String name = RESOURCES.get(uri);
+    if (name == null) throw new ProtocolException(404, "Unknown console resource");
+    String type =
+        name.endsWith(".js")
+            ? "application/javascript;charset=UTF-8"
+            : name.endsWith(".css") ? "text/css;charset=UTF-8" : "text/html;charset=UTF-8";
+    return ResponseEntity.ok()
+        .header("Content-Type", type)
+        .header("Cache-Control", "no-store")
+        .header("X-Content-Type-Options", "nosniff")
+        .header(
+            "Content-Security-Policy",
+            "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+        .body(new ClassPathResource("vue-console-assets/" + name));
+  }
+  /** 启动时校验静态清单和资源存在性；缺模块直接启动失败，避免上线后页面空白。 */
+  private static Map<String, String> resources() {
+    Map<String, String> result = new LinkedHashMap<>();
+    ClassPathResource manifest = new ClassPathResource("vue-console-assets/public-assets.txt");
+    try (BufferedReader reader =
+        new BufferedReader(
+            new InputStreamReader(manifest.getInputStream(), StandardCharsets.UTF_8))) {
+      String name;
+      while ((name = reader.readLine()) != null) {
+        name = name.trim();
+        if (name.isEmpty() || name.startsWith("#")) continue;
+        if (!name.matches("[A-Za-z0-9_/-]+\\.(js|css|html)")
+            || name.contains("..")
+            || name.startsWith("/")
+            || !new ClassPathResource("vue-console-assets/" + name).exists())
+          throw new IllegalStateException("Invalid or missing console asset: " + name);
+        if (result.put("/studio-vue/" + name, name) != null)
+          throw new IllegalStateException("Duplicate console asset: " + name);
+      }
+    } catch (IOException e) {
+      throw new IllegalStateException("Cannot load console asset manifest", e);
+    }
+    if (!result.containsKey("/studio-vue/index.html"))
+      throw new IllegalStateException("Console entry is missing");
+    result.put("/studio-vue", "index.html");
+    result.put("/studio-vue/", "index.html");
+    return Collections.unmodifiableMap(result);
+  }
+}

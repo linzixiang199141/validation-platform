@@ -1,0 +1,18 @@
+flowchart TD
+    CREATE[首次创建实例] --> CW[durable_work: case-deadline 加case_id]
+    CW --> CT[available_at = 实例创建时间 + evidence_timeout_ms]
+    TASK[创建执行任务] --> TW[durable_work: task-deadline 加task_id]
+    TW --> TT[available_at = 任务创建时间 + timeout_ms]
+    CT --> DUE[按DEADLINE队列到期索引领取]
+    TT --> DUE
+    DUE --> TYPE{检查对象}
+    TYPE -->|实例| READCASE[按case_id加锁读取]
+    READCASE --> MISSING{已到截止时间且仍缺预期侧？}
+    MISSING -->|是| M[认定MISSING；写异常与历史]
+    MISSING -->|否| DONE[工作标记DONE]
+    TYPE -->|任务| READTASK[按task_id定位实例并加锁读取]
+    READTASK --> NOREPORT{已到截止时间且仍缺报告？}
+    NOREPORT -->|是| T[任务TIMEOUT；重新汇总实例并写历史]
+    NOREPORT -->|否| DONE
+    M --> DONE
+    T --> DONE

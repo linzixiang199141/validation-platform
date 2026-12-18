@@ -1,0 +1,15 @@
+flowchart LR
+  B[业务采集 SDK] --> P[RocketMqEvidenceTransport]
+  P --> E[RocketMQ evidence Topic]
+  P -->|有限失败后降级| H[HTTP /evidence]
+  E --> C[RocketMqPlatformListener]
+  C --> S[平台事务落库及事件去重]
+  H --> S
+  S --> D[平台 durable_work 待发调度项]
+  D --> T[RocketMqScheduleTransport]
+  T --> X[普通 dispatch Topic]
+  T --> Y[定时 deadline Topic]
+  X --> L[RocketMqScheduleListener]
+  Y --> L
+  L --> R[平台规则计算或超时检查]
+  R --> V[结果、差异及可观测页面]

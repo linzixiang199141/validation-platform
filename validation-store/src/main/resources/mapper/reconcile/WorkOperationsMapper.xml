@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.reconcile.store.mapper.WorkOperationsMapper">
+ <sql id="columns">work_id,queue_name AS queue,state,available_at,lease_until,attempts,last_error,case_id,task_id</sql>
+ <select id="list" resultType="io.reconcile.api.model.WorkOperationsModels$Work" timeout="5">
+  SELECT <include refid="columns"/> FROM durable_work WHERE queue_name=#{q.queue} AND state=#{q.state} AND available_at&gt;=#{q.fromAt} AND available_at&lt;#{q.toAt}
+  <if test="q.afterAt != null">AND (available_at&gt;#{q.afterAt} OR (available_at=#{q.afterAt} AND work_id&gt;#{q.afterId}))</if>
+  ORDER BY available_at,work_id LIMIT #{limit}
+ </select>
+ <select id="get" resultType="io.reconcile.api.model.WorkOperationsModels$Work">SELECT <include refid="columns"/> FROM durable_work WHERE work_id=#{id}</select>
+ <select id="lock" resultType="io.reconcile.api.model.WorkOperationsModels$Work">SELECT <include refid="columns"/> FROM durable_work WHERE work_id=#{id} FOR UPDATE</select>
+ <select id="payload" resultType="string">SELECT payload_json FROM durable_work WHERE work_id=#{id}</select>
+ <update id="restart">UPDATE durable_work SET state='PENDING',available_at=#{at},next_claim_at=#{at},completed_at=0,lease_until=0,lease_token=NULL,attempts=0,last_error=NULL WHERE work_id=#{id} AND state='DEAD' AND lease_until&lt;=#{now}</update>
+ <select id="audit" resultType="io.reconcile.api.model.WorkOperationsModels$Audit">SELECT request_id,work_id,operator,reason,before_state,before_attempts,last_error,created_at FROM work_operation WHERE request_id=#{requestId}</select>
+ <select id="commandDigest" resultType="string">SELECT command_digest FROM work_operation WHERE request_id=#{requestId}</select>
+ <insert id="insertAudit">INSERT INTO work_operation(request_id,work_id,operator,reason,command_digest,before_state,before_attempts,last_error,created_at) VALUES(#{a.requestId},#{a.workId},#{a.operator},#{a.reason},#{digest},#{a.beforeState},#{a.beforeAttempts},#{a.lastError},#{a.createdAt})</insert>
+ <select id="history" resultType="io.reconcile.api.model.WorkOperationsModels$Audit" timeout="5">SELECT request_id,work_id,operator,reason,before_state,before_attempts,last_error,created_at FROM work_operation WHERE work_id=#{q.workId}
+ <if test="q.beforeAt != null">AND (created_at&lt;#{q.beforeAt} OR (created_at=#{q.beforeAt} AND request_id&lt;#{q.beforeRequestId}))</if>
+ ORDER BY created_at DESC,request_id DESC LIMIT 50</select>
+</mapper>

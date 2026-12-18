@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant B as 业务代码
+    participant S as Spring适配与SDK
+    participant T as 客户端传输模块
+    participant P as 平台入口与validation-server
+    participant D as validation-store
+    participant E as validation-engine与算子
+    participant U as 工作台
+    B->>S: 触发采集点，提供实际结果和依据
+    S->>S: 采样、提取关联键、固定快照
+    S->>T: 按配置同步或异步提交
+    T->>P: HTTP、OpenFeign、RPC或RocketMQ上报
+    P->>D: 认证后按租户写入，幂等归组
+    P->>P: 数据满足执行条件触发校验，到期检查缺失
+    P->>E: 加载平台规则与采集数据
+    E->>E: 取值、转换、判断、生成逐规则结果
+    E-->>P: 通过、差异或无法比较等结果
+    P->>D: 保存执行结果、差异与处理状态
+    U->>P: 查询实例、异常和统计
+    P-->>U: 返回当前身份可访问的数据

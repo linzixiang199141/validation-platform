@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant P as 平台服务
+    participant R as 注册中心
+    participant D as 客户端地址目录
+    participant C as RPC或HTTP客户端
+    participant B as 业务SDK
+    P->>P: 校验协议组合，启动监听
+    P->>R: 注册可访问地址、服务维度与进程实例ID
+    P->>R: 续约或维护心跳
+    D->>R: 首次加载及后台定时刷新健康实例
+    R-->>D: 地址快照，空列表表示没有健康实例
+    B->>C: 提交采集数据
+    C->>D: 从本地快照选择实例
+    C->>P: 按实际协议直达平台，携带原有认证信息
+    P-->>B: 平台接收回执
+    P->>R: 关闭前注销；失败时等待租约失效
+    P->>P: 关闭监听与资源

@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant U as 使用方
+    participant C as Vue工作台
+    participant P as 平台设计服务
+    participant E as 规则引擎
+    participant D as 平台配置存储
+    participant S as 业务SDK
+    U->>C: 选择场景、提交脱敏样例与关联字段
+    C->>P: 生成采集配置与规则计划
+    P->>E: 按真实算子试算
+    E-->>C: 逐规则实际值、预期值、结论
+    U->>P: 保存并发布固定内容
+    P->>D: 冻结采集配置、规则及历史
+    U->>P: 按生产者下载reconcile.json
+    U->>S: 在业务应用加载配置

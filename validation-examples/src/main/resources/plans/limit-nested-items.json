@@ -1,0 +1,102 @@
+{
+  "appId": "trade-source",
+  "sceneId": "LIMIT_CHECK",
+  "planId": "limit-nested-items",
+  "validationType": "PAIR_COMPARE",
+  "sources": {
+    "BASELINE": "trade-source",
+    "CANDIDATE": "trade-source"
+  },
+  "evidenceTimeoutMs": 30000,
+  "executors": {
+    "platform": {
+      "executorRef": "platform",
+      "principal": "platform",
+      "type": "BUILTIN",
+      "timeoutMs": 5000
+    }
+  },
+  "checks": [
+    {
+      "checkId": "LIMIT_ITEMS",
+      "mode": "FIELD_COMPARE",
+      "executorRef": "platform",
+      "required": true,
+      "params": {
+        "left": {
+          "source": {
+            "select": {
+              "source": {
+                "path": "/results/BASELINE/result/groups"
+              },
+              "steps": [
+                {
+                  "operation": "FLATTEN",
+                  "value": {
+                    "path": "/limits"
+                  }
+                },
+                {
+                  "operation": "FILTER",
+                  "predicate": {
+                    "path": "/active"
+                  }
+                },
+                {
+                  "operation": "PROJECT",
+                  "value": {
+                    "object": {
+                      "key": {
+                        "path": "/id"
+                      },
+                      "count": {
+                        "path": "/used"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "aggregate": "KEYED_SET",
+          "keyPath": "/key",
+          "valuePath": "/count"
+        },
+        "right": {
+          "source": {
+            "select": {
+              "source": {
+                "path": "/results/CANDIDATE/result/data/items"
+              },
+              "steps": [
+                {
+                  "operation": "FILTER",
+                  "predicate": {
+                    "path": "/enabled"
+                  }
+                },
+                {
+                  "operation": "PROJECT",
+                  "value": {
+                    "object": {
+                      "key": {
+                        "path": "/limitCode"
+                      },
+                      "count": {
+                        "path": "/usage/count"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "aggregate": "KEYED_SET",
+          "keyPath": "/key",
+          "valuePath": "/count"
+        },
+        "operator": "EQUAL"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant J as Java应用
+    participant Y as Python或Go应用
+    participant P as 平台HTTP或RPC入口
+    participant D as 对账数据存储
+    participant E as 平台规则执行器
+    participant U as 结果页面
+    J->>J: 映射requestId与limitRuleId，生成共同关联键
+    J->>P: BASELINE实际结果allowed
+    Y->>Y: 映射bizRequestNo与ruleCode，生成相同关联键
+    Y->>P: CANDIDATE实际结果pass
+    P->>D: 认证来源、去重、按计划与关联键归组
+    P->>E: 双边齐全后执行已发布规则
+    E->>D: 保存MATCH或DIFF与逐规则结果
+    P->>D: 到期仍缺边记录MISSING
+    U->>P: 查询对账结果和异常
+    P->>D: 按当前身份权限读取结果
+    P-->>U: 返回结果与异常明细

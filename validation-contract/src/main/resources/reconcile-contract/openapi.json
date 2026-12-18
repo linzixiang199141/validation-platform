@@ -1,0 +1,423 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "对账平台应用采集入口",
+    "version": "1.0.0",
+    "description": "仅描述应用HTTP上报，不将管理员计划发布、报告或查询接口混入业务SDK。"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "security": [
+    {
+      "ApplicationBearer": []
+    }
+  ],
+  "paths": {
+    "/evidence": {
+      "post": {
+        "operationId": "submitEvidence",
+        "summary": "提交一侧真实观测结果",
+        "description": "仅授权应用可用。按可信租户及appId/sceneId/planId/runId/stage/matchKey归组；每侧一份终态证据。HTTP状态决定重试分类。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenceEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "平台已接收或识别为相同事件重投",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "认证失败；不重试",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "来源/数据侧/租户无权限；不重试",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "计划不存在；修正配置后重发",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "事件内容或同侧终态证据冲突；不能盲目重试",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "原始HTTP正文超过2 MiB；缩减采集内容",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段/JSON错误或规范化事件超过1 MiB；不重试",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "平台限流；允许有限退避重试",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务内部失败；有限重试且保持原始事件",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "网关失败；有限重试",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务不可用；有限重试",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "网关超时；结果可能已落库，复用原始事件重试",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidence/batch": {
+      "post": {
+        "operationId": "submitEvidenceBatch",
+        "summary": "小批量提交采集事件并返回逐条回执",
+        "description": "每条沿用原租户授权、幂等和独立事务。首条失败之后全部返回424未尝试；已成功前缀不回滚。缺失/错序/错误eventId/无效回执一律不能推进客户端确认。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenceBatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "逐条接收结果，需检查每项",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceBatchResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "认证失败，未接收"
+          },
+          "403": {
+            "description": "租户认证失败，未接收"
+          },
+          "413": {
+            "description": "请求体超过2 MiB，未接收"
+          },
+          "422": {
+            "description": "批次结构无效，未接收"
+          },
+          "503": {
+            "description": "暂时不可用，保留原事件重试"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApplicationBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "应用专属令牌；不得使用管理令牌"
+      }
+    },
+    "schemas": {
+      "EvidenceEvent": {
+        "title": "EvidenceEvent",
+        "description": "跨语言显式上报契约；服务端兼容部分缺省字段，SDK要求完整明确的核心字段。单个规范化事件不超过1 MiB。",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "eventId",
+          "appId",
+          "sceneId",
+          "planId",
+          "runId",
+          "side",
+          "stage",
+          "matchKey",
+          "observedAt",
+          "input",
+          "result",
+          "evidence"
+        ],
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "maxLength": 128,
+            "description": "事件去重标识；同一事件重试必须复用此值和原快照。"
+          },
+          "appId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "maxLength": 128,
+            "description": "已发布计划的归属应用；跨系统双方相同。"
+          },
+          "sceneId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "maxLength": 128,
+            "description": "已发布场景标识。"
+          },
+          "planId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "maxLength": 128,
+            "description": "不可变计划标识；应用必须先获得该计划的上报授权。"
+          },
+          "runId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "maxLength": 128,
+            "description": "对账/重验批次；双边一致，新一轮重验使用新值。"
+          },
+          "side": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "maxLength": 128,
+            "description": "本侧角色，由计划 sources 授权，不限定为 BASELINE/CANDIDATE。"
+          },
+          "stage": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "maxLength": 128,
+            "description": "数据阶段，CALCULATION/COMMITTED 为约定值，也接受合法自定义标识。"
+          },
+          "matchKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "业务关联键；服务端上限为512个UTF-16代码单元，不按eventId归组。"
+          },
+          "observedAt": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 9223372036854775807,
+            "description": "真实观测时间，Unix毫秒。不能在重试时改成当前时间。"
+          },
+          "input": {
+            "description": "必要输入JSON快照；没有输入时显式传空对象。"
+          },
+          "result": {
+            "description": "真实结果JSON快照；允许标量、对象、数组和显式null。异常应同步填executionError。"
+          },
+          "evidence": {
+            "description": "当时的计数、配置等计算依据，不能由事后最新值替代。"
+          },
+          "executionError": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "可选执行异常类型；不得填堆栈或敏感业务内容。"
+          },
+          "tenantId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "可选租户提示；实际租户来自认证主体授权，不能通过此字段越权。"
+          }
+        }
+      },
+      "Receipt": {
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "对账实例caseId"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "DUPLICATE"
+            ],
+            "description": "接收持久化确认，不代表对账通过"
+          }
+        },
+        "additionalProperties": true
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "错误说明；客户端按HTTP状态分类，不解析此文本作为稳定错误码"
+          }
+        }
+      },
+      "EvidenceBatchRequest": {
+        "type": "object",
+        "required": [
+          "events"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 256,
+            "items": {
+              "$ref": "#/components/schemas/EvidenceEvent"
+            }
+          }
+        },
+        "description": "原始请求不超过2 MiB；事件仍按原单条约束校验。"
+      },
+      "EvidenceBatchItem": {
+        "type": "object",
+        "required": [
+          "index",
+          "eventId",
+          "receipt",
+          "errorCode",
+          "retryable"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eventId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Receipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "0成功；4xx/5xx当前项失败；424前项失败后未尝试。"
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "EvidenceBatchResponse": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 256,
+            "items": {
+              "$ref": "#/components/schemas/EvidenceBatchItem"
+            }
+          }
+        },
+        "description": "必须与请求等长、顺序一致；HTTP 200不表示整批成功，验证所有回执后仅确认连续成功前缀。"
+      }
+    }
+  }
+}

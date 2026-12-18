@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 921.134 420" width="921.134" height="420" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="C" x1="82.543" y1="70" x2="82.543" y2="390" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="S" x1="228.37" y1="70" x2="228.37" y2="390" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="A" x1="432.736" y1="70" x2="432.736" y2="390" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="V" x1="653.404" y1="70" x2="653.404" y2="390" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="C" data-to="S" data-label="submit 已签名信封" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="82.543" y1="90" x2="228.37" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="155.4565" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">submit 已签名信封</text>
+</g>
+<g class="message" data-from="S" data-to="A" data-label="交给统一EvidenceRpc" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="228.37" y1="130" x2="432.736" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="330.553" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">交给统一EvidenceRpc</text>
+</g>
+<g class="message" data-from="A" data-to="A" data-label="签名校验与可信principal" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="432.736,170 462.736,170 462.736,190 432.736,190" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="470.736" y="180" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">签名校验与可信principal</text>
+</g>
+<g class="message" data-from="A" data-to="V" data-label="租户授权后提交固定事件" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="432.736" y1="240" x2="653.404" y2="240" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="543.0699999999999" y="230" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">租户授权后提交固定事件</text>
+</g>
+<g class="message" data-from="V" data-to="V" data-label="计划校验、幂等、持久化、调度登记" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="653.404,280 683.404,280 683.404,300 653.404,300" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="691.404" y="290" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">计划校验、幂等、持久化、调度登记</text>
+</g>
+<g class="message" data-from="V" data-to="C" data-label="RpcReply 包含Receipt或拒绝状态" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="653.404" y1="350" x2="82.543" y2="350" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="367.9735" y="340" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">RpcReply 包含Receipt或拒绝状态</text>
+</g>
+<g class="actor" data-id="C" data-label="RPC客户端" data-type="participant">
+  <rect x="30.000000000000007" y="30" width="105.086" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="82.543" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">RPC客户端</text>
+</g>
+<g class="actor" data-id="S" data-label="协议Server" data-type="participant">
+  <rect x="175.086" y="30" width="106.568" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="228.37" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">协议Server</text>
+</g>
+<g class="actor" data-id="A" data-label="AuthenticatedEvidenceEndpoint" data-type="participant">
+  <rect x="321.654" y="30" width="222.16399999999993" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="432.736" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">AuthenticatedEvidenceEndpoint</text>
+</g>
+<g class="actor" data-id="V" data-label="ValidationService" data-type="participant">
+  <rect x="583.818" y="30" width="139.17200000000003" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="653.404" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">ValidationService</text>
+</g>
+</svg>

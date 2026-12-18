@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+io.reconcile.worker.spring.ValidationSdkConfiguration,\
+io.reconcile.worker.spring.ValidationSdkWebConfiguration

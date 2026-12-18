@@ -1,0 +1,27 @@
+{
+  "eventId": "limit-demo-baseline-001",
+  "appId": "trade-source",
+  "sceneId": "LIMIT_CHECK",
+  "planId": "limit-onboarding",
+  "runId": "http-demo-001",
+  "side": "BASELINE",
+  "stage": "CALCULATION",
+  "matchKey": "request-001:rule-01",
+  "observedAt": 1796810400000,
+  "input": {
+    "args": [
+      {
+        "requestId": "request-001",
+        "limitRuleId": "rule-01"
+      }
+    ]
+  },
+  "result": {
+    "allowed": true
+  },
+  "evidence": {
+    "usedTimes": 3,
+    "requestedTimes": 1,
+    "limitTimes": 5
+  }
+}

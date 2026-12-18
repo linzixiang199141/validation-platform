@@ -1,0 +1,10 @@
+flowchart TD
+  A[main.js 初始化] --> B[router.js 页面装配]
+  B --> C[features 功能页面]
+  C --> D[actions 操作逻辑]
+  C --> E[shared 公共组件]
+  D --> F[api 接口封装]
+  F --> G[core/http 认证与错误处理]
+  G --> H[平台管理和试算接口]
+  D --> I[状态更新与渲染通知]
+  I -.调用启动时注入的渲染函数.-> B

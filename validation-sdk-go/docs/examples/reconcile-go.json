@@ -1,0 +1,25 @@
+{
+  "bindings": [
+    {
+      "bindingId": "limit-candidate",
+      "appId": "trade-source",
+      "sceneId": "LIMIT_CHECK",
+      "planId": "limit-onboarding",
+      "runId": "onboarding-001",
+      "side": "CANDIDATE",
+      "stage": "CALCULATION",
+      "correlationMode": "RULE",
+      "keyPaths": {
+        "operation": "/args/0/bizRequestNo",
+        "item": "/args/0/ruleCode"
+      },
+      "keyTransforms": {
+        "operation": "STRING",
+        "item": "STRING"
+      },
+      "sampleRate": 1,
+      "resultPath": "/result",
+      "contextPath": "/context"
+    }
+  ]
+}

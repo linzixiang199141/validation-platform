@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant S as 平台HTTP服务
+    participant R as 原生注册中心
+    participant D as 宿主DiscoveryClient
+    participant L as Spring Cloud LoadBalancer
+    participant F as 平台Feign客户端
+    participant K as 采集SDK
+    S->>R: 原生starter注册实际HTTP端口、维持健康
+    K->>F: 上报EvidenceEvent
+    F->>L: 按service-id选择实例
+    L->>D: 获取实例列表（缓存策略由宿主配置）
+    D->>R: 发现可用实例（方式由发现实现决定）
+    R-->>D: 原生服务记录
+    D-->>L: 可用实例
+    L-->>F: 目标HTTP地址
+    F->>S: POST /evidence + 应用身份
+    S-->>K: ACCEPTED / DUPLICATE + caseId
+    S->>R: 关闭时注销

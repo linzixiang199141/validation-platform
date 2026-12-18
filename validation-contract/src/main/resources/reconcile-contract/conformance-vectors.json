@@ -1,0 +1,171 @@
+{
+  "profile": "JAVA_COMPAT_PORTABLE_KEYS_1",
+  "keys": [
+    {
+      "name": "limit-source",
+      "snapshot": {
+        "args": [
+          {
+            "requestId": "请求-001",
+            "limitRuleId": "daily"
+          }
+        ]
+      },
+      "keyPaths": {
+        "operation": "/args/0/requestId",
+        "item": "/args/0/limitRuleId"
+      },
+      "keyTransforms": {},
+      "expectedKey": "2ca3b4af97babd3d9a7c9693c82a631028c20c1a7653293b65617641955f18f9",
+      "sampling": {
+        "appId": "trade-source",
+        "sceneId": "LIMIT_CHECK",
+        "rate": 0.5,
+        "expected": true
+      }
+    },
+    {
+      "name": "limit-candidate",
+      "snapshot": {
+        "args": [
+          {
+            "bizRequestNo": "请求-001",
+            "ruleCode": "daily"
+          }
+        ]
+      },
+      "keyPaths": {
+        "operation": "/args/0/bizRequestNo",
+        "item": "/args/0/ruleCode"
+      },
+      "keyTransforms": {},
+      "expectedKey": "2ca3b4af97babd3d9a7c9693c82a631028c20c1a7653293b65617641955f18f9",
+      "sampling": {
+        "appId": "trade-source",
+        "sceneId": "LIMIT_CHECK",
+        "rate": 0.5,
+        "expected": true
+      }
+    },
+    {
+      "name": "decimal",
+      "snapshot": {
+        "amount": "001.2300",
+        "count": 10,
+        "flag": true
+      },
+      "keyPaths": {
+        "amount": "/amount",
+        "count": "/count",
+        "flag": "/flag"
+      },
+      "keyTransforms": {
+        "amount": "DECIMAL",
+        "count": "STRING",
+        "flag": "STRING"
+      },
+      "expectedKey": "d131af82c97765d4f6f03be3e8c7921d16d9a5538a420cefb9aeb35d3ceb85dd",
+      "sampling": {
+        "appId": "trade-source",
+        "sceneId": "LIMIT_CHECK",
+        "rate": 0.5,
+        "expected": false
+      }
+    },
+    {
+      "name": "negative-zero",
+      "snapshot": {
+        "amount": "-0.000",
+        "large": "123456789012345678901234567890.000"
+      },
+      "keyPaths": {
+        "amount": "/amount",
+        "large": "/large"
+      },
+      "keyTransforms": {
+        "amount": "DECIMAL",
+        "large": "DECIMAL"
+      },
+      "expectedKey": "9284d89d4ecb0827f15e8a0403ad447d3941d9238d9d10201fcaf045058fb07a",
+      "sampling": {
+        "appId": "trade-source",
+        "sceneId": "LIMIT_CHECK",
+        "rate": 0.5,
+        "expected": true
+      }
+    },
+    {
+      "name": "nested-escaped",
+      "snapshot": {
+        "a/b": {
+          "~x": [
+            {
+              "id": "line\n\u000b中文😀\"\\"
+            }
+          ]
+        }
+      },
+      "keyPaths": {
+        "": "/a~1b/~0x/0/id",
+        "😀": "/a~1b/~0x/0/id"
+      },
+      "keyTransforms": {},
+      "expectedKey": "3b79dcedde33ed2659bb84da81f2b59ca04a549f9f07b5a446e47450cf64fd94",
+      "sampling": {
+        "appId": "trade-source",
+        "sceneId": "LIMIT_CHECK",
+        "rate": 0.5,
+        "expected": false
+      }
+    },
+    {
+      "name": "scalar-types",
+      "snapshot": {
+        "s": "1",
+        "i": 1,
+        "b": false
+      },
+      "keyPaths": {
+        "string": "/s",
+        "integer": "/i",
+        "boolean": "/b"
+      },
+      "keyTransforms": {},
+      "expectedKey": "57d0f610b9137796d269125904a36a330d2e282cc28b9f0b01203a293d35fe5d",
+      "sampling": {
+        "appId": "trade-source",
+        "sceneId": "LIMIT_CHECK",
+        "rate": 0.5,
+        "expected": true
+      }
+    },
+    {
+      "name": "exponent",
+      "snapshot": {
+        "d": "1e-7",
+        "e": "1E+7"
+      },
+      "keyPaths": {
+        "tiny": "/d",
+        "large": "/e"
+      },
+      "keyTransforms": {
+        "tiny": "DECIMAL",
+        "large": "DECIMAL"
+      },
+      "expectedKey": "3980034fdb7b605e9196b426df9b623f4f0118c4a350b5415d218e74a83fbd71",
+      "sampling": {
+        "appId": "trade-source",
+        "sceneId": "LIMIT_CHECK",
+        "rate": 0.5,
+        "expected": false
+      }
+    }
+  ],
+  "signature": {
+    "principal": "trade-source",
+    "secret": "cross-language-test-secret",
+    "body": "{\"text\":\"中文😀\", \"count\":1}",
+    "expected": "ybMO1cpUVhRFKbmDVdYzVbzN0/EZE5BFsC87O5kx6c4="
+  }
+}

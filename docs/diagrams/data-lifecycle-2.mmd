@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant W as 生命周期线程
+  participant DB as 平台MySQL
+  participant FS as 归档存储
+  participant UI as 结果详情
+  W->>DB: 按终态和时间索引取一批候选
+  DB-->>W: 只返回有界候选
+  W->>DB: 检查处理状态和工作租约，读取不可变证据
+  W->>FS: 多实例合写一个归档段，刷盘并封口
+  W->>FS: 按偏移回读，核对长度、摘要与原始字节
+  FS-->>W: 校验通过
+  W->>DB: 锁实例，重查状态与内容
+  Note over W,DB: 发生变化则跳过，保留在线数据
+  W->>DB: 同一事务保存指针并清空大字段
+  UI->>DB: 查询实例索引及归档地址
+  UI->>FS: 服务端按地址回读并校验
+  FS-->>UI: 原采集结果及校验明细

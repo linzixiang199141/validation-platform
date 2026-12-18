@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>存储设计 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav" open><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a aria-current="page" href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一整体架构">一、整体架构</a><a class="level-3" href="#从配置到结果">从配置到结果</a><a class="level-3" href="#30张表如何分类">30张表如何分类</a><a class="level-2" href="#二每张表的作用">二、每张表的作用</a><a class="level-3" href="#配置管理页面保存的内容">配置管理：页面保存的内容</a><a class="level-3" href="#已发布运行方案真正执行的规则">已发布运行方案：真正执行的规则</a><a class="level-3" href="#采集与实例实际执行的数据">采集与实例：实际执行的数据</a><a class="level-3" href="#调度与校验谁来算算出了什么">调度与校验：谁来算、算出了什么</a><a class="level-3" href="#异常处理哪些问题还需要处理">异常处理：哪些问题还需要处理</a><a class="level-3" href="#历史认定当时为什么这样判定">历史认定：当时为什么这样判定</a><a class="level-3" href="#可选远程执行默认链路不写的4张表">可选远程执行：默认链路不写的4张表</a><a class="level-2" href="#三配置保存与发布流程">三、配置保存与发布流程</a><a class="level-2" href="#四采集比对与超时流程">四、采集、比对与超时流程</a><a class="level-3" href="#双侧如何关联">双侧如何关联</a><a class="level-3" href="#数据齐全后由平台执行">数据齐全后由平台执行</a><a class="level-3" href="#缺边和执行超时分别处理">缺边和执行超时分别处理</a><a class="level-2" href="#五结果处理和历史之间的关系">五、结果、处理和历史之间的关系</a><a class="level-3" href="#三层状态分开理解">三层状态分开理解</a><a class="level-3" href="#关系图如何还原一次对账">关系图：如何还原一次对账</a><a class="level-2" href="#六限额限次一次请求写哪些表">六、限额限次一次请求写哪些表</a><a class="level-2" href="#七查询展示和容量边界">七、查询、展示和容量边界</a><a class="level-3" href="#页面及接口读取哪里">页面及接口读取哪里</a><a class="level-3" href="#存储与扩展约束">存储与扩展约束</a><a class="level-2" href="#八sql注释与实现定位">八、SQL注释与实现定位</a><a class="level-2" href="#业务通知存储补充">业务通知存储补充</a><a class="level-2" href="#数据生命周期与补偿">数据生命周期与补偿</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 架构与开发</div><p class="page-summary">各表的用途、写入时机、事务与数据流。</p><h1 id="对账平台存储架构与表说明">对账平台存储架构与表说明</h1>
+<p>平台存储分为两条主线：<strong>配置管理决定采集什么、如何比对；运行数据记录采集结果、规则结论及问题处理过程。</strong> 当前完整建表脚本共30张表、336个字段（已有本地库需执行增量迁移），其中4张是可选远程执行兼容表，默认平台内置校验不写。普通业务采集SDK不连接这些表。</p>
+<p>本文解释表的作用与数据流，全部字段类型、默认值、中文注释、主键和索引见 <a href="schema.html">数据库字段字典</a>。带完整注释的建表语句见 schema-mysql.sql <span class="source-ref">（../validation-store/src/main/resources/schema-mysql.sql）</span>。</p>
+<h2 id="一整体架构">一、整体架构</h2>
+<h3 id="从配置到结果">从配置到结果</h3>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-storage-1-a7ab5c8f25b6.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-storage-1-a7ab5c8f25b6.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+    UI[原工作台 / Vue工作台] --&gt;|编辑并保存| CFG[6张 managed 配置管理表]
+    UI --&gt;|样例试算，未发布不写运行结果| PREVIEW[平台规则引擎]
+    CFG --&gt;|发布时重新校验并冻结| PLAN[5张已发布方案与规则表]
+    CFG --&gt;|下载 reconcile.json| SDK[业务采集SDK]
+    SDK --&gt;|采样后上报 OPEN / RESULT| API[平台接收入口]
+    PLAN --&gt;|应到侧、身份与固定规则| API
+    API --&gt;|同事务去重与归组| DATA[实例 / 证据 / 事件去重]
+    DATA --&gt;|数据齐全创建任务| TASK[validation_task]
+    DATA --&gt;|登记实例截止时间| QUEUE[durable_work]
+    TASK --&gt;|登记派发与任务截止时间| QUEUE
+    QUEUE --&gt;|DISPATCH队列| ENGINE[平台内置 / Lua / 扩展执行器]
+    ENGINE --&gt;|完整任务报告| RESULT[validation_check_result]
+    RESULT --&gt; SUMMARY[更新实例认定]
+    QUEUE --&gt;|DEADLINE队列按ID检查缺边或超时| SUMMARY
+    SUMMARY --&gt; ISSUE[异常主表 + 处理历史]
+    SUMMARY --&gt; HISTORY[认定流水 + 当时证据关联 + 当时任务快照]
+    ISSUE --&gt; READ[查询接口 / 排查与处理]
+    HISTORY --&gt; READ</code></pre></details>
+<p>图中展示逻辑数据流，多表写入按业务操作在同一事务内提交；规则计算在事务外执行。SDK下载配置后需要由业务侧加载，当前没有配置自动拉取或热更新。消息、RPC可以接入统一收集入口；目标环境的数据库、Broker 与通道需单独联调，测试记录不代表生产容量。</p>
+<h3 id="30张表如何分类">30张表如何分类</h3>
+<div class="table-wrap"><table><thead><tr><th>分类</th><th>数量</th><th>写入频率</th><th>解决的问题</th></tr></thead><tbody><tr><td>配置管理</td><td>6</td><td>编辑、保存、发布及状态操作</td><td>页面能查看、修改、复制、下载和追溯配置</td></tr><tr><td>已发布运行方案</td><td>5</td><td>首次发布方案或规则</td><td>一次对账使用固定规则，不被后续编辑改变</td></tr><tr><td>采集与实例</td><td>3</td><td>采样上报时</td><td>收集真实数据、关联各侧、抵抗消息重投</td></tr><tr><td>调度与校验</td><td>3</td><td>每实例、每执行器任务、每条检查</td><td>触发执行、处理超时、保存逐条结论</td></tr><tr><td>业务通知</td><td>3</td><td>订阅保存或匹配的结果/处理变更</td><td>场景渠道、幂等事件索引、冻结通知批次</td></tr><tr><td>任务运维</td><td>1</td><td>人工补投时</td><td>记录原任务恢复的原因、操作者与幂等命令</td></tr><tr><td>异常处理</td><td>2</td><td>异常及处理状态变化</td><td>记录谁处理、为何处理、是否复验通过</td></tr><tr><td>历史认定</td><td>3</td><td>每次认定</td><td>还原当时看到的数据和任务状态</td></tr><tr><td>可选远程执行</td><td>4</td><td>显式使用远程worker时</td><td>远程任务去重、输入固定及报告缓存</td></tr></tbody></table></div>
+<h2 id="二每张表的作用">二、每张表的作用</h2>
+<h3 id="配置管理页面保存的内容">配置管理：页面保存的内容</h3>
+<div class="table-wrap"><table><thead><tr><th>表名</th><th>中文名称</th><th>一行代表什么、为什么需要</th></tr></thead><tbody><tr><td><code>managed_scene</code></td><td>场景管理主表</td><td>一个应用的一个场景。列表信息、启停状态、当前草稿和发布指针集中在这里。</td></tr><tr><td><code>managed_design</code></td><td>配置设计快照表</td><td>一份不可变设计。保存公共采集参数、试算样例集合及发布时冻结的<code>reconcile_json</code>。</td></tr><tr><td><code>managed_capture</code></td><td>采集点配置表</td><td>设计中的一个采集点。保存AOP方法、关联键路径、结果/依据路径、上报时机和样例。</td></tr><tr><td><code>managed_rule</code></td><td>设计规则配置表</td><td>设计中的一条规则。保存可编辑规则表达式、Lua正文和必需性，允许尚未完成的草稿。</td></tr><tr><td><code>managed_executor</code></td><td>设计执行器配置表</td><td>设计中的一个执行器。保存执行方式、身份、地址及超时配置。</td></tr><tr><td><code>managed_history</code></td><td>场景操作历史表</td><td>一次保存、发布、复制、启停或历史恢复操作。记录操作者及操作对应的设计快照。</td></tr></tbody></table></div>
+<h3 id="已发布运行方案真正执行的规则">已发布运行方案：真正执行的规则</h3>
+<div class="table-wrap"><table><thead><tr><th>表名</th><th>中文名称</th><th>一行代表什么、为什么需要</th></tr></thead><tbody><tr><td><code>scene_plan</code></td><td>已发布对账方案表</td><td>一个不可变运行方案。固定应用、场景、验证类型和等数据时限。</td></tr><tr><td><code>scene_plan_source</code></td><td>方案数据侧定义表</td><td>方案预期的一侧及其上报身份。决定等哪些数据、允许谁上报。</td></tr><tr><td><code>validation_rule</code></td><td>已发布规则定义表</td><td>一份不可变规则内容。按内容摘要复用，供历史对账还原当时规则。</td></tr><tr><td><code>scene_plan_rule</code></td><td>方案规则关联表</td><td>方案中的一个检查项。把规则定义、必需性、顺序和执行器引用关联起来。</td></tr><tr><td><code>validation_executor</code></td><td>已发布执行器配置表</td><td>方案中的一个执行器。同执行器的多条检查组成一个任务。</td></tr></tbody></table></div>
+<p><code>managed_rule</code>服务于编辑与保存，<code>validation_rule</code>服务于实际执行和历史还原。保存新草稿不会修改已发布规则。规则内容变化必须发布新的<code>plan_id</code>，已经创建的实例继续引用原方案。</p>
+<h3 id="采集与实例实际执行的数据">采集与实例：实际执行的数据</h3>
+<div class="table-wrap"><table><thead><tr><th>表名</th><th>中文名称</th><th>一行代表什么、为什么需要</th></tr></thead><tbody><tr><td><code>validation_case</code></td><td>对账实例主表</td><td>一次对账。保存归组标识、当前认定状态、等数据截止时间及事件序号。</td></tr><tr><td><code>validation_evidence</code></td><td>采集结果证据表</td><td>一个实例的一侧终态结果。双边通常两行；输入、真实结果和校验依据独立存列。</td></tr><tr><td><code>evidence_inbox</code></td><td>上报事件去重表</td><td>一条已接受事件。保存身份和摘要，避免重试反复产生结果，同时识别事件ID冲突。</td></tr></tbody></table></div>
+<p><code>validation_evidence</code>的主键为<code>(case_id, side)</code>。已接受的同侧终态证据不覆盖，复验使用新的<code>run_id</code>。去重账本只保存事件身份和摘要，不复制完整业务结果。</p>
+<h3 id="调度与校验谁来算算出了什么">调度与校验：谁来算、算出了什么</h3>
+<div class="table-wrap"><table><thead><tr><th>表名</th><th>中文名称</th><th>一行代表什么、为什么需要</th></tr></thead><tbody><tr><td><code>work_operation</code></td><td>任务补投审计表</td><td>一次人工补投命令；和恢复原工作同事务写入，保留上一轮次数及错误。</td></tr><tr><td><code>durable_work</code></td><td>持久调度队列表</td><td>一项平台派发、到期检查或内部 ROCKETMQ 发送工作。进程重启后可继续领取，租约与重试状态也在这里。</td></tr><tr><td><code>validation_task</code></td><td>规则执行任务表</td><td>一个实例中同执行器的一组检查。固定输入和方案摘要，跟踪完整报告及超时。</td></tr><tr><td><code>validation_check_result</code></td><td>逐规则校验结果表</td><td>一个任务中一条检查的终态结论。记录实际值、期望值、状态和原因；通过结果也保存。</td></tr></tbody></table></div>
+<h3 id="异常处理哪些问题还需要处理">异常处理：哪些问题还需要处理</h3>
+<div class="table-wrap"><table><thead><tr><th>表名</th><th>中文名称</th><th>一行代表什么、为什么需要</th></tr></thead><tbody><tr><td><code>validation_finding</code></td><td>异常处理主表</td><td>一个曾发生异常的实例。保存最新计算状态、处理状态、处理人、说明与复验实例。</td></tr><tr><td><code>validation_finding_history</code></td><td>异常处理历史表</td><td>一次自动状态变化、人工处理或重新打开。保留处理轨迹。</td></tr></tbody></table></div>
+<p>规则<code>FAIL</code>汇总为实例<code>DIFF</code>。<code>ERROR</code>、<code>UNCOMPARABLE</code>和<code>MISSING</code>也会生成问题记录。单纯成功实例不创建问题；曾经异常后恢复的实例保留问题记录与历史。</p>
+<h3 id="历史认定当时为什么这样判定">历史认定：当时为什么这样判定</h3>
+<div class="table-wrap"><table><thead><tr><th>表名</th><th>中文名称</th><th>一行代表什么、为什么需要</th></tr></thead><tbody><tr><td><code>validation_outcome</code></td><td>对账认定流水表</td><td>一次认定的状态头。保留WAIT、MISSING、MATCH等状态演进。</td></tr><tr><td><code>validation_outcome_evidence</code></td><td>认定证据关联表</td><td>某次认定时已经到达的一侧。历史缺边事件不会混入以后补到的数据。</td></tr><tr><td><code>validation_outcome_task</code></td><td>认定任务快照表</td><td>某次认定时一个任务的状态和报告摘要。历史WAIT不会混入后来的报告。</td></tr></tbody></table></div>
+<p>认定快照保留必要引用和任务状态，避免每次状态变化都复制大段业务JSON。读取历史仍依赖原证据、规则和检查结果，归档不能单独删掉被引用记录。</p>
+<h3 id="可选远程执行默认链路不写的4张表">可选远程执行：默认链路不写的4张表</h3>
+<div class="table-wrap"><table><thead><tr><th>表名</th><th>中文名称</th><th>一行代表什么、为什么需要</th></tr></thead><tbody><tr><td><code>sdk_execution</code></td><td>可选远程执行任务表</td><td>worker接收的一项任务。记录内容摘要、执行租约及完成状态。</td></tr><tr><td><code>sdk_execution_rule</code></td><td>可选远程任务规则表</td><td>远程任务中的一个检查项，引用worker本地的<code>validation_rule</code>。</td></tr><tr><td><code>sdk_execution_evidence</code></td><td>可选远程任务证据表</td><td>远程任务收到的一侧固定数据，供执行与重试复用。</td></tr><tr><td><code>sdk_check_result</code></td><td>可选远程校验报告表</td><td>worker已完成的一条检查，供重复派发复用并回传平台。</td></tr></tbody></table></div>
+<p>这些表属于<code>validation-worker</code>兼容能力，表名中的<code>sdk</code>不表示普通采集SDK需要建库。独立部署worker时，它使用自己的存储，还会使用本地<code>validation_rule</code>保存规则；报告直接发送，不再使用<code>durable_work</code>或本地消息表。回报失败由平台派发重试／ROCKETMQ重投任务，再从执行结果缓存回报。平台完整建表脚本包含全部表，默认平台模式不会写这4张表。远程 worker 默认使用独立 worker-schema.sql（MySQL 使用 worker-schema-mysql.sql），只创建规则及执行缓存的5张表，不创建消息表。</p>
+<h2 id="三配置保存与发布流程">三、配置保存与发布流程</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-storage-2-b108530ac5ba.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-storage-2-b108530ac5ba.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+    EDIT[用户编辑场景、采集点、规则与执行器] --&gt; SAVE[保存草稿]
+    SAVE --&gt; DESIGN[managed_design 新内容生成快照]
+    DESIGN --&gt; CHILD[managed_capture / managed_rule / managed_executor]
+    SAVE --&gt; SCENE[managed_scene 更新draft_key与revision]
+    SAVE --&gt; LOG[managed_history 追加SAVE]
+    SCENE --&gt; TEST[读取已保存草稿并试算]
+    TEST --&gt; CHECK{结构与试算通过？}
+    CHECK --&gt;|否| EDIT
+    CHECK --&gt;|是| PUBLISH[发布事务：再次校验revision与草稿内容]
+    PUBLISH --&gt; PLAN[scene_plan / scene_plan_source]
+    PUBLISH --&gt; RULE[validation_rule / scene_plan_rule / validation_executor]
+    PUBLISH --&gt; FREEZE[managed_design 冻结reconcile_json与设计]
+    PUBLISH --&gt; POINTER[managed_scene 更新发布指针]
+    PUBLISH --&gt; H[managed_history 追加PUBLISH]
+    FREEZE --&gt; DOWNLOAD[下载采集配置，由业务侧加载到SDK]</code></pre></details>
+<p>保存、发布各自是完整事务。设计快照按内容摘要复用，并非每次保存都无条件增加快照。页面预览只是试算，不产生<code>validation_case</code>或线上检查结果。</p>
+<p><code>revision</code>用于防止多人覆盖同一场景。<code>DRAFT</code>表示未发布，<code>ACTIVE</code>允许新实例，<code>PAUSED</code>和<code>OFFLINE</code>阻止新实例；已经接受的实例仍允许重试、补齐数据和上报报告。暂停场景发布新规则仍保留暂停状态。</p>
+<h2 id="四采集比对与超时流程">四、采集、比对与超时流程</h2>
+<h3 id="双侧如何关联">双侧如何关联</h3>
+<div class="code-label">text</div><pre tabindex="0"><code>case_id = 摘要(app_id, scene_id, plan_id, run_id, stage, match_key)
+证据主键 = (case_id, side)
+事件去重键 = 摘要(认证身份, app_id, scene_id, event_id)</code></pre>
+<p>各侧必须使用相同归组维度，<code>side</code>区分来源。<code>match_key</code>由共享上下文传递，或按各侧自己的字段路径提取、标准化后生成。<code>event_id</code>服务于传输去重，各侧无需相同，不能拿它替代业务关联键。</p>
+<h3 id="数据齐全后由平台执行">数据齐全后由平台执行</h3>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-storage-3-966d52e555c3.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-storage-3-966d52e555c3.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+    EVENT[OPEN登记 / RESULT上报] --&gt; AUTH[校验方案、身份及事件摘要]
+    AUTH --&gt; DUP{同事件已接受？}
+    DUP --&gt;|内容一致| ACK[返回DUPLICATE，不重复写]
+    DUP --&gt;|内容冲突| REJECT[拒绝409]
+    DUP --&gt;|新事件| CASE[锁定实例；不存在则创建validation_case]
+    CASE --&gt; NEW[新实例登记durable_work实例到期工作]
+    CASE --&gt; KIND{是否RESULT？}
+    KIND --&gt;|是| EVIDENCE[写validation_evidence，每侧一行]
+    KIND --&gt;|否| INBOX[写evidence_inbox]
+    EVIDENCE --&gt; INBOX
+    INBOX --&gt; READY{预期数据侧全部到齐？}
+    READY --&gt;|否| WAIT[保持等待，提交事务]
+    READY --&gt;|是，OBSERVE_ONLY| OBSERVE[认定OBSERVED，不执行规则]
+    READY --&gt;|是，需要校验且尚无任务| TASK[按executor_ref创建validation_task]
+    TASK --&gt; QUEUE[durable_work登记DISPATCH和任务DEADLINE]
+    QUEUE --&gt; COMMIT[记录WAIT认定并提交事务]
+    COMMIT --&gt; WORKER[PlatformWorker领取派发工作]
+    WORKER --&gt; ENGINE[事务外执行固定规则与固定证据]
+    ENGINE --&gt; REPORT[平台验证完整报告及任务摘要]
+    REPORT --&gt; RESULT[同事务保存逐规则结果、任务DONE、实例状态与认定历史]
+    RESULT --&gt; BAD{异常或曾有异常？}
+    BAD --&gt;|是| FINDING[同步异常主表及处理历史]</code></pre></details>
+<p>单边<code>SINGLE_VALIDATE</code>只需计划声明的一侧到达，再按照其输入、真实结果及同时刻依据执行规则。无法制定可靠验收规则时使用<code>OBSERVE_ONLY</code>，其结果为<code>OBSERVED</code>，不能解释成质量验证通过。</p>
+<p>同一任务要求的必需和非必需检查都必须出现在报告中；非必需检查不参与实例是否通过的汇总。检查结果可以包含不同路径取出的值，例如取新结果<code>timesAllowed</code>，与平台根据<code>usedTimes + requestedTimes &lt;= limitTimes</code>算出的布尔值比较。</p>
+<h3 id="缺边和执行超时分别处理">缺边和执行超时分别处理</h3>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-storage-4-871d90a805cd.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-storage-4-871d90a805cd.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+    CREATE[首次创建实例] --&gt; CW[durable_work: case-deadline 加case_id]
+    CW --&gt; CT[available_at = 实例创建时间 + evidence_timeout_ms]
+    TASK[创建执行任务] --&gt; TW[durable_work: task-deadline 加task_id]
+    TW --&gt; TT[available_at = 任务创建时间 + timeout_ms]
+    CT --&gt; DUE[按DEADLINE队列到期索引领取]
+    TT --&gt; DUE
+    DUE --&gt; TYPE{检查对象}
+    TYPE --&gt;|实例| READCASE[按case_id加锁读取]
+    READCASE --&gt; MISSING{已到截止时间且仍缺预期侧？}
+    MISSING --&gt;|是| M[认定MISSING；写异常与历史]
+    MISSING --&gt;|否| DONE[工作标记DONE]
+    TYPE --&gt;|任务| READTASK[按task_id定位实例并加锁读取]
+    READTASK --&gt; NOREPORT{已到截止时间且仍缺报告？}
+    NOREPORT --&gt;|是| T[任务TIMEOUT；重新汇总实例并写历史]
+    NOREPORT --&gt;|否| DONE
+    M --&gt; DONE
+    T --&gt; DONE</code></pre></details>
+<p>当前通过<code>(queue_name, state, next_claim_at, work_id)</code>索引有界批量领取到期工作，到期检查与MQ发送分别有界并行。轮询间隔默认100毫秒，忙时每轮最多连续处理4批，均可配置；再按ID读取实例或任务，已完成项轻量跳过。分桶、续租和存量迁移见<a href="work-scheduling.html">调度与超时扩展</a>。它仍会查询队列表，但不会全量遍历<code>validation_case</code>和<code>validation_evidence</code>。默认仍使用此流程；已实现 RocketMQ 内部调度适配，复用 <code>durable_work</code> 的 <code>ROCKETMQ_OUTBOUND</code> 队列可靠登记待发事件，由普通消息触发比对、延迟消息触发到期检查。已接入 Apache RocketMQ 原生客户端，RocketMQ 模式仍会轮询平台待发队列。详见 <a href="rocketmq.html">ROCKETMQ 接入</a>。</p>
+<p>当某个任务超时而其他任务仍在等待报告时，实例汇总可能继续保持<code>WAIT</code>；其他任务结束后按汇总优先级得到<code>ERROR</code>等状态，不能简单认为单个任务超时一定立即令实例变成<code>ERROR</code>。</p>
+<p>只有先收到<code>OPEN</code>或至少一个<code>RESULT</code>，平台才知道该实例存在并能检查缺边。所有采集事件都丢失且没有预登记的请求，当前机制无法发现。迟到的合法另一侧可以补齐并触发计算，原来的缺边认定仍保留在历史中。</p>
+<h2 id="五结果处理和历史之间的关系">五、结果、处理和历史之间的关系</h2>
+<h3 id="三层状态分开理解">三层状态分开理解</h3>
+<div class="table-wrap"><table><thead><tr><th>层次</th><th>状态</th><th>存储位置</th></tr></thead><tbody><tr><td>单条检查</td><td>PASS / FAIL / SKIP / UNCOMPARABLE / ERROR</td><td><code>validation_check_result.status</code></td></tr><tr><td>执行任务</td><td>WAIT / DONE / TIMEOUT</td><td><code>validation_task.status</code></td></tr><tr><td>对账实例</td><td>WAIT / MATCH / PASS / DIFF / MISSING / UNCOMPARABLE / ERROR / OBSERVED</td><td><code>validation_case.status</code></td></tr><tr><td>人工处理</td><td>OPEN / EXPECTED / FIXED / IGNORED</td><td><code>validation_finding.resolution</code></td></tr></tbody></table></div>
+<p>标记<code>FIXED</code>需要关联同应用、场景、业务键、阶段且成功的新实例。人工处理不改写原检查结果；自动恢复也不直接替人标记已修复。</p>
+<h3 id="关系图如何还原一次对账">关系图：如何还原一次对账</h3>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-storage-5-c05501e13295.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-storage-5-c05501e13295.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart LR
+    CASE[validation_case] --&gt;|plan_key| PLAN[scene_plan]
+    PLAN --&gt;|plan_key| SRC[scene_plan_source]
+    PLAN --&gt;|plan_key| BIND[scene_plan_rule]
+    BIND --&gt;|rule_id| RULE[validation_rule]
+    BIND --&gt;|plan_key + executor_ref| EXE[validation_executor]
+    CASE --&gt;|case_id| E[validation_evidence]
+    CASE --&gt;|case_id| T[validation_task]
+    T --&gt;|task_id| R[validation_check_result]
+    R --&gt;|rule_id| RULE
+    CASE --&gt;|case_id| F[validation_finding]
+    F --&gt;|case_id| FH[validation_finding_history]
+    CASE --&gt;|case_id| O[validation_outcome]
+    O --&gt;|outcome_id| OE[validation_outcome_evidence]
+    OE --&gt;|case_id + side| E
+    O --&gt;|outcome_id| OT[validation_outcome_task]
+    OT --&gt;|task_id，按当时状态决定是否加载报告| R</code></pre></details>
+<p>箭头表示逻辑引用，当前DDL未声明物理外键。<code>validation_outcome_task</code>中的任务状态和报告摘要是认定时的快照，不能用当前<code>validation_task</code>状态替代。分析最新结果用实例当前状态，分析状态演进用认定流水；直接累计认定流水会把同一实例重复计数。</p>
+<h2 id="六限额限次一次请求写哪些表">六、限额限次一次请求写哪些表</h2>
+<p>假设方案已发布，声明<code>BASELINE</code>与<code>CANDIDATE</code>两侧，4条必需规则共用平台执行器，数据及时到齐且全部通过。</p>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>主要写入</th><th>行数含义</th></tr></thead><tbody><tr><td>老结果先到</td><td><code>validation_case</code>、<code>validation_evidence</code>、<code>evidence_inbox</code>、<code>durable_work</code></td><td>1个实例、1侧证据、1事件、1项实例到期工作</td></tr><tr><td>新结果到达</td><td><code>validation_evidence</code>、<code>evidence_inbox</code>、<code>validation_task</code>、<code>durable_work</code></td><td>再加1侧证据、1事件、1组执行任务、派发及任务到期共2项工作</td></tr><tr><td>数据齐全认定WAIT</td><td><code>validation_outcome</code>及两个认定子表</td><td>1个认定头、2个已到侧引用、1个任务状态快照</td></tr><tr><td>4条规则完成</td><td><code>validation_check_result</code>、任务和实例更新、认定流水及子表</td><td>4条PASS，任务DONE，实例MATCH；再记1次认定及当时引用</td></tr><tr><td>到期检查被领取</td><td><code>durable_work</code></td><td>已齐边且已有报告，直接完成工作，不额外产生缺边或超时问题</td></tr></tbody></table></div>
+<p>这条正常链路不写6张管理表，也不新增5张方案表或4张远程worker表；没有异常，因此不创建两张异常处理表。若额外发送<code>OPEN</code>，则多一条去重事件，并可能更早创建实例；同一事件原样重投不会增加证据与检查行。</p>
+<p>若出现差异，4条检查仍分别保存，其中失败项为<code>FAIL</code>；实例为<code>DIFF</code>，新增异常处理记录与历史。只有一侧到达直至超时，则认定<code>MISSING</code>，没有规则执行任务和逐规则报告，用应到侧减去已到侧定位缺失来源。</p>
+<h2 id="七查询展示和容量边界">七、查询、展示和容量边界</h2>
+<h3 id="页面及接口读取哪里">页面及接口读取哪里</h3>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>主要读取表</th><th>当前实现</th></tr></thead><tbody><tr><td>场景列表、启停状态</td><td><code>managed_scene</code></td><td>两套工作台均已对接</td></tr><tr><td>打开、复制、修改设计</td><td><code>managed_design</code>及3张设计子表</td><td>已对接</td></tr><tr><td>历史、恢复与配置下载</td><td><code>managed_history</code>、<code>managed_design</code>、<code>managed_scene</code></td><td>已对接；下载不等于SDK已加载</td></tr><tr><td>读取实例及各侧数据</td><td>实例、证据、方案、任务、检查结果</td><td>已有<code>/cases</code>接口</td></tr><tr><td>查看和处理异常</td><td><code>validation_finding</code>及历史</td><td>已有<code>/findings</code>、<code>/findings/handle</code>接口</td></tr><tr><td>读取认定演进</td><td><code>validation_outcome</code>及关联数据</td><td>已有<code>/outcomes</code>接口</td></tr><tr><td>对账结果看板、数仓分析、告警</td><td>上述运行结果与异常数据</td><td>当前未完成对应页面、数仓同步和告警链路</td></tr></tbody></table></div>
+<h3 id="存储与扩展约束">存储与扩展约束</h3>
+<p>已实现MyBatis-Plus与XML SQL、事务内去重及任务登记、不可变证据和规则、历史认定还原。写事务按实例加锁；规则计算在锁外进行。当前支持按租户独立数据库、连接池、执行资源和本节点配额；租户内分表、自动归档、数仓同步与分布式配额尚未实现。详见 <a href="capacity.html">容量与隔离</a>。</p>
+<p>配置表随管理操作增长；采集、去重、检查和认定表随采样量增长。后续归档应保留完整实例及其证据、报告、问题历史与认定引用，并保留仍被历史引用的规则。<code>sequence_id</code>是单库自增读取游标，不保证事务提交顺序；严格增量不能直接依赖最大ID轮询。</p>
+<p><code>cost_ms</code>目前来自报告，平台内置派发未主动计算实际耗时。该字段为0不能解释为执行无耗时，耗时监控需要补齐计时和指标采集。</p>
+<h2 id="八sql注释与实现定位">八、SQL注释与实现定位</h2>
+<p>新库DDL：schema-mysql.sql <span class="source-ref">（../validation-store/src/main/resources/schema-mysql.sql）</span>。已有本地库注释更新：mysql-table-comments.sql <span class="source-ref">（../validation-store/src/main/resources/migrations/mysql-table-comments.sql）</span>。注释更新保留现有字段类型、默认值、主键和索引，不执行数据迁移。<code>CREATE TABLE IF NOT EXISTS</code>不会替已有表刷新注释，因此本地库另外执行注释更新SQL。</p>
+<div class="table-wrap"><table><thead><tr><th>代码</th><th>负责的存储流程</th></tr></thead><tbody><tr><td>ManagedDesignService <span class="source-ref">（../validation-server/src/main/java/io/reconcile/server/service/ManagedDesignService.java）</span></td><td>场景保存、发布、状态、复制、历史恢复和下载</td></tr><tr><td>ManagedDesignStore <span class="source-ref">（../validation-server/src/main/java/io/reconcile/server/service/ManagedDesignStore.java）</span></td><td>完整设计与管理子表之间的映射</td></tr><tr><td>ValidationService <span class="source-ref">（../validation-server/src/main/java/io/reconcile/server/service/ValidationService.java）</span></td><td>实例归组、报告接收、认定、异常处理</td></tr><tr><td>PlatformWorker <span class="source-ref">（../validation-server/src/main/java/io/reconcile/server/schedule/PlatformWorker.java）</span></td><td>领取派发和到期工作，在平台执行规则</td></tr><tr><td>RelationalStore <span class="source-ref">（../validation-store/src/main/java/io/reconcile/store/repository/RelationalStore.java）</span></td><td>方案、证据、任务、报告与历史表装配</td></tr><tr><td>WorkMapper.xml <span class="source-ref">（../validation-store/src/main/resources/mapper/reconcile/WorkMapper.xml）</span></td><td>到期索引查询、租约领取、完成及重试</td></tr><tr><td>SceneValidationService <span class="source-ref">（../validation-worker/src/main/java/io/reconcile/worker/SceneValidationService.java）</span></td><td>可选远程worker的4张兼容表及报告回传</td></tr></tbody></table></div>
+<h2 id="业务通知存储补充">业务通知存储补充</h2>
+<p>新增 <code>notification_subscription</code>、<code>notification_delivery</code>、<code>notification_event</code>，分别保存场景订阅、不可变投递批次和源事件幂等索引。复用 <code>durable_work</code> 的 <code>NOTIFICATION</code> 队列与 <code>work_operation</code> 补投审计，SDK无新增表。具体数据流、事务和归档边界见 <a href="business-notifications.html">业务异常通知与处理</a>。已有平台库先执行 <code>business-notifications-mysql.sql</code>，再启用部署总开关。</p>
+<h2 id="数据生命周期与补偿">数据生命周期与补偿</h2>
+<p>已完成实例退出未领取的实时调度。采集/校验大字段支持按批次归档、校验后清空，并在详情及历史读取时自动回读；开放异常和幂等索引保留。RocketMQ可搭配低频、有界的超时复核，完整配置与架构图见<a href="data-lifecycle.html">数据生命周期与限速补偿</a>。已有MySQL部署前必须执行该文档列出的生命周期迁移。</p><nav class="reading-links" aria-label="继续阅读"><a href="packages.html">上一篇：代码导航</a><a href="schema.html">下一篇：数据库字段字典</a></nav><footer>来源：docs/存储设计.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go 采集与 HTTP · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav" open><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a aria-current="page" href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一安装与模块边界">一、安装与模块边界</a><a class="level-2" href="#二平台配置与双方关联">二、平台配置与双方关联</a><a class="level-2" href="#三最小接入">三、最小接入</a><a class="level-2" href="#四上下文关联与跨-goroutine">四、上下文关联与跨 goroutine</a><a class="level-2" href="#五数据和精度约束">五、数据和精度约束</a><a class="level-2" href="#六投递策略与故障处理">六、投递策略与故障处理</a><a class="level-2" href="#七测试和支持范围">七、测试和支持范围</a><a class="level-3" href="#文件补传的批量与并发">文件补传的批量与并发</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 跨语言接入</div><p class="page-summary">模块依赖、配置、示例及生命周期。</p><h1 id="go-采集与-http-上报-sdk">Go 采集与 HTTP 上报 SDK</h1>
+<p>可选开启 <a href="file-buffer.html">文件缓冲与异步补传</a>：断网保留冻结事件，重启恢复，不建业务消息表。</p>
+<p>公共组件包装、HTTP/gRPC 自动采集适配和源消息接入见 <a href="low-intrusion.html">低侵入数据采集</a>。</p>
+<p>新增统一客户端入口，复用原有协议和采集配置；最小代码、资源所有权与四步向导见 <a href="quick-onboarding.html">简化接入</a>。</p>
+<p>独立 Go module <code>io.reconcile/validation-sdk-go</code>，包名 <code>reconcile</code>。核心采集/投递包运行时只使用 Go 标准库；可选 httpcapture 包使用 httpsnoop 保持 HTTP 接口行为，不依赖 Spring、Java、本地数据库或业务 RuleValidator。go.mod 声明 Go 1.22，当前本机使用 Go 1.27.3 验收；其他版本尚未执行兼容矩阵。</p>
+<h2 id="一安装与模块边界">一、安装与模块边界</h2>
+<p>当前为本地源码模块，尚未发布到公共仓库。在接入方 go.mod 中添加依赖和本地路径映射：</p>
+<div class="code-label">go</div><pre tabindex="0"><code>require io.reconcile/validation-sdk-go v0.0.0
+
+replace io.reconcile/validation-sdk-go =&gt; /你的本地路径/validation-platform/validation-sdk-go</code></pre>
+<p>然后业务代码导入：</p>
+<div class="code-label">go</div><pre tabindex="0"><code>import reconcile &quot;io.reconcile/validation-sdk-go&quot;</code></pre>
+<p>这里的 module 名称是本地引用标识，不是一个已经上线的下载地址。发布到公司代码仓库时再统一调整 module 路径和引用。业务项目在自己的 Go module 内执行 go mod tidy，不需要把整个 Java 工程加到构建中。</p>
+<div class="table-wrap"><table><thead><tr><th>文件或目录</th><th>能力</th></tr></thead><tbody><tr><td>collector.go</td><td>读取 bindings，采样、取值、采集真实结果与依据</td></tr><tr><td>correlation.go</td><td>RULE 字段映射及 context.Context 关联</td></tr><tr><td>event.go</td><td>事件校验、冻结快照和回执模型</td></tr><tr><td>publisher.go</td><td>有界队列、固定 worker、重试、指标与关闭</td></tr><tr><td>transport.go</td><td>HTTP/HTTPS 通道及可扩展 EvidenceTransport 接口</td></tr><tr><td>internal/jsonvalue</td><td>有界 JSON、精确数字及 Java 兼容关联键编码</td></tr><tr><td>internal/javabridge</td><td>验收程序，由 Java 测试启动，业务不用接入</td></tr><tr><td>docs/examples</td><td>可运行限额采集样例和配置</td></tr></tbody></table></div>
+<h2 id="二平台配置与双方关联">二、平台配置与双方关联</h2>
+<p>平台先发布 <a href="example-plan-json.html">限额限次计划</a>，授权 BASELINE 来源 trade-source、CANDIDATE 来源 trade-target。两侧 appId 都填计划归属 trade-source；当前发送来源由应用令牌决定，不能拿 appId 冒充身份。</p>
+<p>Go <a href="example-reconcile-go-json.html">采集配置</a> 与现有 <a href="example-reconcile-baseline-json.html">Java BASELINE 配置</a> 配套：runId 均为 onboarding-001。Java requestId 与 Go bizRequestNo 映射为 operation；Java limitRuleId 与 Go ruleCode 映射为 item。双方提取的值、别名及转换一致就得到共同关联键。</p>
+<p>结果字段不必相同：Java 的 allowed 和 Go 的 pass 由平台 FIELD_COMPARE 规则分别取值并比较，客户端不执行规则。</p>
+<p>LoadCollector 只读取 reconcile.json 的 bindings，拒绝未知 binding 字段和非空 Java methods/scopes。Java 根级线程池、传播、定时拉取等设置不会自动应用；Go 在 NewPublisher 中明确配置。</p>
+<h2 id="三最小接入">三、最小接入</h2>
+<p>以下代码放在业务初始化和服务方法中。Publisher/HTTPTransport 按应用生命周期复用，不要每个请求都创建线程池。</p>
+<div class="code-label">go</div><pre tabindex="0"><code>transport, err := reconcile.NewHTTPTransport(
+    os.Getenv(&quot;RECONCILE_URL&quot;),
+    os.Getenv(&quot;RECONCILE_TOKEN&quot;),
+    3*time.Second,
+)
+if err != nil { return err }
+options := reconcile.DefaultDeliveryOptions()
+options.Overflow = reconcile.DropAndCount // 可选 reconcile.CallerRuns
+publisher, err := reconcile.NewPublisher(transport, options)
+if err != nil { return err }
+collector, err := reconcile.LoadCollector(&quot;reconcile-go.json&quot;, publisher)
+if err != nil { return err }
+
+// 这里的 pass、usedCount、limitCount 使用业务当时真实值。
+accepted := collector.Capture(ctx, &quot;limit-candidate&quot;, reconcile.Observation{
+    Args: []any{map[string]any{&quot;bizRequestNo&quot;: requestID, &quot;ruleCode&quot;: ruleCode}},
+    Result: map[string]any{&quot;pass&quot;: pass},
+    Context: map[string]any{&quot;usedCount&quot;: usedCount, &quot;limitCount&quot;: limitCount},
+})
+_ = accepted // 接入方可读取返回值；失败会计入 publisher.Metrics()。</code></pre>
+<p>关闭钩子使用独立的有界 context，避免直接复用已经取消的业务请求 context：</p>
+<div class="code-label">go</div><pre tabindex="0"><code>shutdown, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+defer cancel()
+drained := publisher.Close(shutdown)
+transport.CloseIdleConnections()
+metrics := publisher.Metrics()
+_ = drained
+_ = metrics</code></pre>
+<p>完整程序：<a href="example-limit_go-go.html">limit_go.go</a>。先通过环境变量配置平台地址和 CANDIDATE 应用令牌，再从模块目录执行：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>cd validation-sdk-go
+go run ./docs/examples -request-id request-1001 -rule-code daily</code></pre>
+<p>示例使用同步发送，便于确认平台接收。它不是实际限额决策实现，只采集演示结果；生产接入把它替换为业务已经产生的值。</p>
+<h2 id="四上下文关联与跨-goroutine">四、上下文关联与跨 goroutine</h2>
+<p>RULE 适合双方可以独立提取共同业务键的场景；CONTEXT 适合已有公共入口建立业务关联键的场景。</p>
+<div class="code-label">go</div><pre tabindex="0"><code>correlated, err := reconcile.WithCorrelation(ctx, &quot;LIMIT_CHECK&quot;, sharedBusinessKey)
+if err != nil { return err }
+// 对应 binding 的 correlationMode 必须配置为 CONTEXT。
+go func(c context.Context) {
+    collector.Capture(c, &quot;context-binding&quot;, observation)
+}(correlated)</code></pre>
+<p>Go 不使用 goroutine local；业务必须显式传递派生 context。新 context 不会修改父 context，同一条调用链可以嵌套不同场景。跨 HTTP/RPC/MQ 仍需双方中间件提取、传递和恢复共同键，SDK 不自动透传网络头，也不把 traceId 自动当业务键。</p>
+<p>Capture 拒绝已经取消的 context；事件成功入异步队列后，SDK 使用自己的生命周期 context 发送，不再持有请求 context。SYNC 和 CallerRuns 尊重调用者取消。</p>
+<h2 id="五数据和精度约束">五、数据和精度约束</h2>
+<p>快照仅接受 JSON 标量、字符串键 map、slice/array 和 json.Number。结构体、指针、ORM 实体、自定义 MarshalJSON 对象不会被 SDK 执行，业务需显式挑选需要字段，避免采集触发查库或自定义序列化。</p>
+<p>外部 JSON 使用 DecodeSnapshot 读取，它保留 json.Number、拒绝重复键、尾随内容及无效 Unicode。不要先用默认 json.Unmarshal 把大整数转成 float64。整型关联键保持整数；金额/小数采用精确字符串并配置 DECIMAL。float32/float64 即使值为 1.0 也不能作为关联键。</p>
+<p>支持嵌套 JSON Pointer、数组下标和 ~0/~1 转义；缺字段与显式 null 区分。浮点数可作为普通结果数据，但金额精度由调用方负责。快照限制 1 MiB、10000 节点、64 层。序列化、复制和取键在采集调用 goroutine 中执行，ASYNC 只将网络投递异步化。</p>
+<p>调用过程中不要并发修改传入 map/slice；Capture 返回后冻结事件不受原数据修改影响。COMMITTED 阶段在事务确认提交成功后采集，SDK 不拦截 Go 数据库事务。</p>
+<h2 id="六投递策略与故障处理">六、投递策略与故障处理</h2>
+<div class="table-wrap"><table><thead><tr><th>选项</th><th>默认和含义</th></tr></thead><tbody><tr><td>Mode</td><td>ASYNC；可选 SYNC</td></tr><tr><td>Overflow</td><td>DROP_AND_COUNT；可选 CALLER_RUNS，会增加调用方延迟</td></tr><tr><td>Capacity / Workers</td><td>等待队列 1024，固定 worker 2；不存在每事件无限新建 goroutine</td></tr><tr><td>Attempts</td><td>最多 3 次，包含首次发送</td></tr><tr><td>AttemptTimeout</td><td>每次通道调用 3 秒，可配置</td></tr><tr><td>Backoff</td><td>DefaultDeliveryOptions 为 50ms，指数退避加扰动，上限 2 秒；显式 0 可禁用等待</td></tr></tbody></table></div>
+<p>HTTPTransport 另有请求总时限，默认验证 TLS、拒绝重定向、限制回执大小。网络错误、429、5xx 可以有限重试；401/403/409/422 等不盲目重试。重试沿用同一 Event，eventId、observedAt 和正文不变化。</p>
+<div class="table-wrap"><table><thead><tr><th>返回或指标</th><th>语义</th></tr></thead><tbody><tr><td>Capture=true（采样跳过）</td><td>策略跳过，SampledOut 增加</td></tr><tr><td>Publish=true（ASYNC）</td><td>入队成功，不是平台确认</td></tr><tr><td>Publish=true（SYNC/CallerRuns）</td><td>平台 ACCEPTED/DUPLICATE，不是对账通过</td></tr><tr><td>Queued / Delivered</td><td>入队 / 平台确认数量</td></tr><tr><td>Failed / CaptureFailed</td><td>总失败 / 采集失败，后者是前者的子项</td></tr><tr><td>Dropped / ShutdownDropped</td><td>满队列丢弃 / 关闭超时丢弃，也是失败子项</td></tr><tr><td>Retried / CallerRuns / ClosedRejected</td><td>重试 / 调用方执行 / 关闭后拒绝</td></tr></tbody></table></div>
+<p>Flush/Close 返回 true 代表已处理完，不保证全部发送成功；根据 Delivered、Failed 和平台缺边监控判断质量。内存模式 Close 停止提交、排空队列，超时取消网络和重试并丢弃待处理数据。始终不建本地消息表；默认内存模式无持久化补偿，进程崩溃可能丢数据。开启文件模式后 Close 停止补传并保留未确认文件，积压时返回未排空错误，下一次同目录启动恢复。</p>
+<p>EvidenceTransport.Send 是扩展接口，自定义通道必须并发安全、响应 context 取消并返回真实 Receipt。SDK 隔离通道 panic，但无法强行终止一个无视 context 的扩展；不会通过创建额外 goroutine 把阻塞隐藏起来。</p>
+<h2 id="七测试和支持范围">七、测试和支持范围</h2>
+<div class="code-label">bash</div><pre tabindex="0"><code>cd validation-sdk-go
+go test -race -count=1 -timeout=90s ./...
+go vet ./...</code></pre>
+<p>Java/Go 真实联调在 CrossLanguageContractTest，使用隔离 H2 和随机端口，覆盖 MATCH、DIFF、MISSING、乱序、重复、内容冲突、身份拒绝。Maven 验收需要本机 go；可通过 VALIDATION_GO 指定可执行文件，测试不在线下载工具链或外部依赖。</p>
+<p>当前通道为 HTTP/HTTPS 固定地址，可使用网关域名。gRPC、Thrift 通过独立可选 <a href="sdk-go-rpc.html">validation-transport-go-rpc</a> 提供，替换传输对象即可复用采集与投递；核心模块不引入第三方依赖。Go RPC模块已支持Nacos、ZooKeeper、Consul、Eureka、etcd注册发现；RocketMQ、其余RPC协议和自动配置拉取尚未实现。平台规则、租户授权和数据归组能力继续复用现有服务端。</p>
+<p>本次实际验收：Go 1.27.3 下 19 项测试及子用例、竞态检测和 go vet 通过；Java/Python/Go 共享契约与真实限额对账联调通过。另以独立 Go module 按上述 require/replace 配置验证源码引用。其他 Go 版本兼容矩阵、真实网关部署与生产压力测试尚未执行。</p>
+<h3 id="文件补传的批量与并发">文件补传的批量与并发</h3>
+<p>文件模式默认每目录 2 个发送者、每批最多 64 条 / 256 KiB，不等待凑满或写满 100 MiB。同文件仅一个在途批次，部分失败只确认连续成功前缀；已封口且全部确认才删除。原生 HTTP 使用 <code>/evidence/batch</code>；其他未提供批量能力的通道保留逐条协议，按文件并行。接入旧 HTTP 服务端先关闭文件批量开关。三种语言配置与恢复边界见<a href="file-buffer.html">文件缓冲与异步补传</a>。</p><nav class="reading-links" aria-label="继续阅读"><a href="onboarding.html">业务接入总流程</a><a href="reporting-modules.html">选择上报通道</a></nav><footer>来源：validation-sdk-go/README.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

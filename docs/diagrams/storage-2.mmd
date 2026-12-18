@@ -1,0 +1,16 @@
+flowchart TD
+    EDIT[用户编辑场景、采集点、规则与执行器] --> SAVE[保存草稿]
+    SAVE --> DESIGN[managed_design 新内容生成快照]
+    DESIGN --> CHILD[managed_capture / managed_rule / managed_executor]
+    SAVE --> SCENE[managed_scene 更新draft_key与revision]
+    SAVE --> LOG[managed_history 追加SAVE]
+    SCENE --> TEST[读取已保存草稿并试算]
+    TEST --> CHECK{结构与试算通过？}
+    CHECK -->|否| EDIT
+    CHECK -->|是| PUBLISH[发布事务：再次校验revision与草稿内容]
+    PUBLISH --> PLAN[scene_plan / scene_plan_source]
+    PUBLISH --> RULE[validation_rule / scene_plan_rule / validation_executor]
+    PUBLISH --> FREEZE[managed_design 冻结reconcile_json与设计]
+    PUBLISH --> POINTER[managed_scene 更新发布指针]
+    PUBLISH --> H[managed_history 追加PUBLISH]
+    FREEZE --> DOWNLOAD[下载采集配置，由业务侧加载到SDK]

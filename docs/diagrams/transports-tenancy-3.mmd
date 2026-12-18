@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant A as alpha业务SDK
+    participant MQ as alpha独立Topics
+    participant L as alpha消费者
+    participant D as alpha数据库
+    participant W as alpha比对Worker
+    A->>MQ: alpha-evidence，身份签名＋固定eventId
+    MQ-->>A: Broker接收确认
+    MQ->>L: alpha-evidence-consumer消费
+    L->>L: Topic、签名主体、tenantId一致性校验
+    L->>D: 落库证据与平台待发调度事件
+    L-->>MQ: 持久化成功后确认消费
+    W->>D: 领取已提交待发事件
+    W->>MQ: alpha-dispatch或alpha-deadline
+    MQ->>W: 执行消息或延迟到期消息
+    W->>D: 按主键比对或检查缺边，幂等保存结果

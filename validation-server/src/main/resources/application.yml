@@ -1,0 +1,67 @@
+server:
+  address: ${VALIDATION_BIND:127.0.0.1}
+  port: ${VALIDATION_PORT:9080}
+spring:
+  config:
+    import: optional:file:./config/application-local.yml
+  application:
+    name: validation-platform
+validation:
+  server:
+    # ROCKETMQ 为扩展模式，需平台部署侧装配发送适配器和消息监听器。
+    scheduling-mode: ${VALIDATION_SCHEDULING_MODE:MYSQL}
+    # 现有数据库启动前执行 migrations/work-scheduling-mysql.sql；所有时间单位为毫秒。
+    # 已有库先执行 migrations/data-lifecycle-mysql.sql。归档写入与补偿分别显式开启。
+    lifecycle:
+      enabled: false
+      directory: ./data/archive
+      namespace: default
+      poll-ms: 60000
+      batch-size: 100
+      success-retention-ms: 604800000
+      resolved-retention-ms: 2592000000
+      missing-retention-ms: 2592000000
+      max-entry-bytes: 8388608
+      max-batch-bytes: 104857600
+      compensation-enabled: false
+      compensation-interval-ms: 60000
+      compensation-grace-ms: 300000
+      compensation-batch-size: 100
+    work-scheduling:
+      claim-mode: OPTIMISTIC # MySQL 8+ 可显式选择 SKIP_LOCKED
+      bucket-from: 0
+      bucket-to: 255
+      batch-size: 64
+      deadline-threads: 4
+      outbound-threads: 4
+      poll-interval-ms: 100
+      max-batches-per-poll: 4
+      lease-ms: 30000
+      done-retention-ms: 0 # 0关闭；开启时至少3600000，按保留策略显式设置
+      cleanup-batch-size: 500
+      cleanup-interval-ms: 60000
+    # 运行监控默认关闭；启用时要求独立的至少 32 字符令牌，不复用业务身份。
+    monitoring:
+      enabled: ${VALIDATION_MONITORING_ENABLED:false}
+      backends: ${VALIDATION_MONITORING_BACKENDS:PROMETHEUS}
+      token: ${VALIDATION_MONITORING_TOKEN:}
+      # backends=OTLP 为主动推送；PROMETHEUS,OTLP 可双开，监控默认仍关闭。
+      push:
+        endpoint: ${VALIDATION_MONITORING_PUSH_ENDPOINT:}
+        instance-id: ${VALIDATION_MONITORING_PUSH_INSTANCE_ID:}
+        service-name: ${VALIDATION_MONITORING_PUSH_SERVICE_NAME:reconcile-platform}
+        interval: ${VALIDATION_MONITORING_PUSH_INTERVAL:15s}
+        timeout: ${VALIDATION_MONITORING_PUSH_TIMEOUT:5s}
+    jdbc-url: ${VALIDATION_JDBC_URL:jdbc:mysql://127.0.0.1:3306/validation_platform?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    db-user: ${VALIDATION_DB_USER:validation_app}
+    db-password: ${VALIDATION_DB_PASSWORD:}
+    initialize-schema: ${VALIDATION_INIT_SCHEMA:false}
+    schema: ${VALIDATION_SCHEMA:/schema-mysql.sql}
+# 默认连接本机 MySQL；建表由 schema-mysql.sql 显式执行，运行账号仅授予数据读写权限。
+# 私有密码及身份令牌从 config/application-local.yml 加载，环境变量可覆盖数据库连接。
+
+# 避免 SQL DEBUG 日志输出完整证据快照。
+logging:
+  level:
+    io.reconcile.store.mapper: INFO
+    org.mybatis: INFO

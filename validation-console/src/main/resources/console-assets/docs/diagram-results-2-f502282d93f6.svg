@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 531.5519999999999 1152.17" width="531.5519999999999" height="1152.17" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="220.3935,76.9 220.3935,124.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="220.3935,161.8 220.3935,209.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="220.3935,246.70000000000002 220.3935,294.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="待处理 / 符合预期 / 已忽略" points="194.58183333333332,423.7583333333334 194.58183333333332,740.27 111,740.27 111,893.4699999999999 196.11183333333332,893.4699999999999 196.11183333333332,905.4699999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="已修复" points="246.20516666666666,423.7583333333334 246.20516666666666,485.57000000000005 329.787,485.57000000000005 329.7869999999999,565.87" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="329.7869999999999,602.77 329.7869999999999,650.77" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="329.7869999999999,687.67 329.7869999999999,735.67" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="H" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="329.7869999999999,772.5699999999999 329.7869999999999,820.5699999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="I" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="329.7869999999999,857.4699999999999 329.7869999999999,893.4699999999999 244.67516666666666,893.4699999999999 244.67516666666666,905.4699999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="J" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="220.3935,942.3699999999999 220.3935,990.3699999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="J" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="220.3935,1027.27 220.3935,1075.27" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="D" data-to="E" data-label="待处理 / 符合预期 / 已忽略">
+  <rect x="36" y="747.27" width="149.518" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="110.759" y="762.42" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">待处理 / 符合预期 / 已忽略</text>
+</g>
+<g class="edge-label" data-from="D" data-to="F" data-label="已修复">
+  <rect x="302.787" y="492.57000000000005" width="53.29" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="329.43199999999996" y="507.72" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">已修复</text>
+</g>
+<g class="node" data-id="A" data-label="异常列表 / 规则原因组" data-shape="rectangle">
+  <rect x="128.653" y="40" width="183.481" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="220.3935" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">异常列表 / 规则原因组</text>
+</g>
+<g class="node" data-id="B" data-label="打开具体实例" data-shape="rectangle">
+  <rect x="154.9585" y="124.9" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="220.3935" y="143.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">打开具体实例</text>
+</g>
+<g class="node" data-id="C" data-label="查看采集快照与逐规则实际/预期" data-shape="rectangle">
+  <rect x="93.826" y="209.8" width="253.13499999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="220.39349999999996" y="228.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">查看采集快照与逐规则实际/预期</text>
+</g>
+<g class="node" data-id="D" data-label="人工处理结论" data-shape="diamond">
+  <polygon points="220.3935,294.70000000000005 297.82849999999996,372.13500000000005 220.3935,449.57000000000005 142.9585,372.13500000000005" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="220.3935" y="372.13500000000005" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">人工处理结论</text>
+</g>
+<g class="node" data-id="E" data-label="填写依据并保存" data-shape="rectangle">
+  <rect x="147.5485" y="905.4699999999999" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="220.3935" y="923.92" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">填写依据并保存</text>
+</g>
+<g class="node" data-id="F" data-label="修复业务或平台规则并重新执行" data-shape="rectangle">
+  <rect x="205.07199999999997" y="565.87" width="249.42999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="329.787" y="584.32" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">修复业务或平台规则并重新执行</text>
+</g>
+<g class="node" data-id="G" data-label="产生另一个 PASS / MATCH 实例" data-shape="rectangle">
+  <rect x="209.51799999999997" y="650.77" width="240.53799999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="329.7869999999999" y="669.22" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">产生另一个 PASS / MATCH 实例</text>
+</g>
+<g class="node" data-id="H" data-label="填写新实例标识和修复说明" data-shape="rectangle">
+  <rect x="219.892" y="735.67" width="219.78999999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="329.787" y="754.12" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">填写新实例标识和修复说明</text>
+</g>
+<g class="node" data-id="I" data-label="服务端校验应用、场景、业务键、阶段一致" data-shape="rectangle">
+  <rect x="168.022" y="820.5699999999999" width="323.53" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="329.787" y="839.02" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">服务端校验应用、场景、业务键、阶段一致</text>
+</g>
+<g class="node" data-id="J" data-label="写处理状态和追加历史" data-shape="rectangle">
+  <rect x="125.3185" y="990.3699999999999" width="190.14999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="220.3935" y="1008.8199999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">写处理状态和追加历史</text>
+</g>
+<g class="node" data-id="K" data-label="原始实例比对结论仍保留" data-shape="rectangle">
+  <rect x="117.9085" y="1075.27" width="204.96999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="220.3935" y="1093.72" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">原始实例比对结论仍保留</text>
+</g>
+</svg>

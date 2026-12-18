@@ -1,0 +1,68 @@
+# 运行告警模板；上线前根据吞吐与 SLO 调整阈值并使用 promtool check rules 校验。
+groups:
+  - name: reconcile-platform-runtime
+    rules:
+      - alert: ReconcilePushHeartbeatStale
+        expr: time() - reconcile_platform_monitoring_heartbeat{job="reconcile-platform",monitoring_transport="PUSH"} > 90
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: '对账平台主动推送指标超过九十秒未更新'
+          description: '检查 {{ $labels.instance }} 的服务、Collector、接收端和网络；推送模式没有平台 up 指标。'
+      - alert: ReconcileEvidenceErrors
+        expr: sum by (job, instance) (increase(reconcile_platform_operations_total{job="reconcile-platform",monitoring_transport="PUSH",operation="EVIDENCE",outcome="ERROR"}[5m])) > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: '证据接收出现服务端错误，请检查存储与平台日志'}
+      - alert: ReconcileInternalMessageRetry
+        expr: sum by (job, instance) (increase(reconcile_platform_work_total{job="reconcile-platform",monitoring_transport="PUSH",event=~"MQ_SEND_RETRY|MQ_CONSUME_RETRY"}[5m])) > 10
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: '平台内部消息重试增多，请检查 Broker 与执行端'}
+      - alert: ReconcileDeadWork
+        expr: increase(reconcile_platform_work_total{job="reconcile-platform",monitoring_transport="PUSH",event=~"DISPATCH_DEAD|DEADLINE_DEAD|MQ_SEND_DEAD|NOTIFICATION_DEAD"}[10m]) > 0
+        labels: {severity: critical}
+        annotations: {summary: '平台内部任务进入死信，请在失败任务与补投页面定位并修复'}
+      - alert: ReconcileTenantOverload
+        expr: sum by (job, instance, tenant) (increase(reconcile_platform_tenant_rejections_total{job="reconcile-platform",monitoring_transport="PUSH"}[5m])) > 20
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: '租户入口配额持续拒绝，请检查热点与资源预算'}
+      - alert: ReconcileResultQuerySlow
+        expr: (histogram_quantile(0.95, sum by (job, instance, operation, le) (rate(reconcile_platform_operation_duration_seconds_bucket{job="reconcile-platform",monitoring_transport="PUSH",operation=~"RESULT_LIST|RESULT_DETAIL|RESULT_ANALYSIS"}[5m]))) > 2) and on (job, instance, operation) (sum by (job, instance, operation) (increase(reconcile_platform_operation_duration_seconds_count{job="reconcile-platform",monitoring_transport="PUSH",operation=~"RESULT_LIST|RESULT_DETAIL|RESULT_ANALYSIS"}[5m])) >= 20)
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: '结果查询 P95 超过两秒，且五分钟样本不少于二十次'}
+
+  - name: reconcile-platform-business
+    rules:
+      - alert: ReconcileEvidenceMissing
+        expr: sum by (job, validation_type) (increase(reconcile_business_case_timeout_total{job="reconcile-platform",monitoring_transport="PUSH"}[5m])) > 0
+        labels: {severity: warning}
+        annotations: {summary: '对账实例首次缺数超时，请在结果页筛选 MISSING 排查'}
+      - alert: ReconcileTaskReportTimeout
+        expr: sum by (job, validation_type) (increase(reconcile_business_task_timeout_total{job="reconcile-platform",monitoring_transport="PUSH"}[5m])) > 0
+        labels: {severity: warning}
+        annotations: {summary: '校验任务缺报告超时，请检查排队、执行和报告传输'}
+      - alert: ReconcileRuleTimeout
+        expr: sum by (job, validation_type, cause) (increase(reconcile_business_rule_timeouts_total{job="reconcile-platform",monitoring_transport="PUSH"}[5m])) > 0
+        labels: {severity: warning}
+        annotations: {summary: '已接收规则报告出现超时原因，请查询规则明细'}
+      - alert: ReconcileCompletedError
+        expr: sum by (job, validation_type) (increase(reconcile_business_case_completed_total{job="reconcile-platform",monitoring_transport="PUSH",status=~"ERROR|UNCOMPARABLE"}[5m])) > 0
+        labels: {severity: warning}
+        annotations: {summary: '已完成对账出现错误或不可比较，不能计为一致'}
+      - alert: ReconcileDifferenceRatioHigh
+        expr: (sum by (job, validation_type) (increase(reconcile_business_case_completed_total{job="reconcile-platform",monitoring_transport="PUSH",status="DIFF"}[10m])) / sum by (job, validation_type) (increase(reconcile_business_case_completed_total{job="reconcile-platform",monitoring_transport="PUSH",status=~"MATCH|PASS|DIFF"}[10m])) > 0.01) and on (job, validation_type) (sum by (job, validation_type) (increase(reconcile_business_case_completed_total{job="reconcile-platform",monitoring_transport="PUSH",status=~"MATCH|PASS|DIFF"}[10m])) >= 100)
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: '十分钟有效判定样本不少于一百，差异率持续超过百分之一'}
+
+  - name: reconcile-push-presence
+    rules:
+      - alert: ReconcilePushMetricsAbsent
+        expr: absent_over_time(reconcile_platform_monitoring_heartbeat{job="reconcile-platform",monitoring_transport="PUSH"}[5m])
+        labels: {severity: critical}
+        annotations: {summary: '整个平台五分钟未收到推送心跳，包括首次接入失败'}
+# 上述 absent 是全局缺失；特定节点长期消失需要逐实例配置预期清单，例如：
+# absent_over_time(reconcile_platform_monitoring_heartbeat{monitoring_transport="PUSH",instance="node-01"}[5m])

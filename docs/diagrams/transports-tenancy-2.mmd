@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant U as 上报应用或工作台
+    participant E as 协议入口
+    participant R as TenantRegistry
+    participant Q as 租户配额
+    participant D as Database路由
+    U->>E: 凭据＋数据，可带tenantId提示
+    E->>E: 验证令牌或签名，得到外部principal
+    E->>R: 解析外部principal
+    R-->>E: 固定tenantId＋租户内部principal
+    E->>R: 校验提示tenantId与应用权限
+    E->>Q: 申请本租户速率／并发额度
+    Q-->>E: 允许或返回429
+    E->>D: 可信TenantContext下执行业务
+    D->>D: 每次Mapper调用选中固定数据库
+    E->>E: finally清理上下文、释放配额

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>直连与注册发现 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav" open><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a aria-current="page" href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一协议与注册中心支持矩阵">一、协议与注册中心支持矩阵</a><a class="level-2" href="#二整体流程">二、整体流程</a><a class="level-2" href="#三模块与按需依赖">三、模块与按需依赖</a><a class="level-2" href="#四服务端配置">四、服务端配置</a><a class="level-3" href="#直连模式">直连模式</a><a class="level-3" href="#注册中心模式">注册中心模式</a><a class="level-3" href="#http-与-openfeign-共用-http-服务注册">HTTP 与 OpenFeign 共用 HTTP 服务注册</a><a class="level-2" href="#五rpc-客户端普通-spring-与-boot-共用">五、RPC 客户端：普通 Spring 与 Boot 共用</a><a class="level-2" href="#六openfeign-与原生-http">六、OpenFeign 与原生 HTTP</a><a class="level-3" href="#openfeign平台目录模式">OpenFeign：平台目录模式</a><a class="level-3" href="#原生-http">原生 HTTP</a><a class="level-2" href="#七注册中心参数与原生限制">七、注册中心参数与原生限制</a><a class="level-3" href="#sofaregistry">SOFARegistry</a><a class="level-3" href="#tars-registry">Tars Registry</a><a class="level-2" href="#八失败处理和运行边界">八、失败处理和运行边界</a><a class="level-2" href="#九验证范围">九、验证范围</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 接入业务应用</div><p class="page-summary">协议支持矩阵、地址模式与失败拦截。</p><h1 id="注册中心与直连接入">注册中心与直连接入</h1>
+<p>通用 RPC/HTTP 平台目录支持两种地址模式：<code>DIRECT</code> 按固定地址连接，<code>REGISTRY</code> 通过注册中心发现服务。默认保留直连；注册模式失败不会自动回退直连。</p>
+<p>OpenFeign 额外实现 <code>SPRING_CLOUD</code>：宿主原生 DiscoveryClient → Spring Cloud LoadBalancer → 平台 HTTP；服务端 HTTP 也支持原生注册。OpenFeign 的平台目录模式名为 <code>PLATFORM_REGISTRY</code>，兼容旧 <code>REGISTRY</code>。详见 <a href="report-openfeign.html">OpenFeign 接入</a> 和 <a href="server-http.html">原生服务端注册</a>。</p>
+<h2 id="一协议与注册中心支持矩阵">一、协议与注册中心支持矩阵</h2>
+<p>下表描述平台 <code>REGISTRY</code> 目录和专属 RPC 原生模式。<code>SPRING_CLOUD</code> 的实例来源由宿主的原生发现 starter 决定，不套用本表的平台目录记录；本工程提供原生 Consul 发行 profile 与集成验证。</p>
+<div class="table-wrap"><table><thead><tr><th>上报协议</th><th>DIRECT</th><th>Nacos</th><th>ZooKeeper</th><th>Consul</th><th>Eureka</th><th>etcd</th><th>SOFARegistry</th><th>Tars Registry</th></tr></thead><tbody><tr><td>原生 HTTP</td><td>支持</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>拦截</td><td>拦截</td></tr><tr><td>Spring Cloud OpenFeign</td><td>支持</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>拦截</td><td>拦截</td></tr><tr><td>Dubbo</td><td>支持</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>拦截</td><td>拦截</td></tr><tr><td>gRPC</td><td>支持</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>拦截</td><td>拦截</td></tr><tr><td>Thrift</td><td>支持</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>拦截</td><td>拦截</td></tr><tr><td>SOFARPC</td><td>支持</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>框架原生</td><td>拦截</td></tr><tr><td>bRPC Java</td><td>支持</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>拦截</td><td>拦截</td></tr><tr><td>Tars</td><td>支持</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>平台目录</td><td>拦截</td><td>框架原生，需平台部署记录</td></tr></tbody></table></div>
+<p><strong>平台目录</strong>：本工程新增的协议无关注册适配，存储服务名、协议、地址、别名和 TLS 标识；客户端发现地址后继续使用对应原生协议发送。它不是框架自带注册记录格式，不能直接读取已有 Dubbo URL、SOFA 元数据或任意其他服务记录。服务端和客户端必须使用本平台一致的目录规则。</p>
+<p><strong>框架原生</strong>：SOFARegistry 使用 SOFARPC 的 RegistryConfig；Tars 使用 Locator 与 Node。不能把这两种专属注册体系用于其他 RPC。<code>DiscoverySupport</code> 是该平台目录/RPC矩阵的代码来源，在创建网络客户端或协议监听前校验；<code>THRIFT + TARS</code> 等组合直接报错。</p>
+<p>RocketMQ 继续使用 Broker/NameServer 的消息路由，不套用这张 RPC 服务发现矩阵。</p>
+<h2 id="二整体流程">二、整体流程</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-discovery-1-e4324b150fd2.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-discovery-1-e4324b150fd2.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant P as 平台服务
+    participant R as 注册中心
+    participant D as 客户端地址目录
+    participant C as RPC或HTTP客户端
+    participant B as 业务SDK
+    P-&gt;&gt;P: 校验协议组合，启动监听
+    P-&gt;&gt;R: 注册可访问地址、服务维度与进程实例ID
+    P-&gt;&gt;R: 续约或维护心跳
+    D-&gt;&gt;R: 首次加载及后台定时刷新健康实例
+    R--&gt;&gt;D: 地址快照，空列表表示没有健康实例
+    B-&gt;&gt;C: 提交采集数据
+    C-&gt;&gt;D: 从本地快照选择实例
+    C-&gt;&gt;P: 按实际协议直达平台，携带原有认证信息
+    P--&gt;&gt;B: 平台接收回执
+    P-&gt;&gt;R: 关闭前注销；失败时等待租约失效
+    P-&gt;&gt;P: 关闭监听与资源</code></pre></details>
+<p>注册中心不转发业务请求。请求线程只从已加载的地址列表选择实例，不逐次查询注册中心。通用目录采用有界定时刷新；SOFA/Tars 原生模式使用框架自身发现机制。</p>
+<h2 id="三模块与按需依赖">三、模块与按需依赖</h2>
+<div class="table-wrap"><table><thead><tr><th>模块</th><th>用途</th></tr></thead><tbody><tr><td><code>validation-discovery</code></td><td>模式、矩阵、实例模型、插件 SPI、地址缓存、注册续约</td></tr><tr><td><code>validation-discovery-spring</code></td><td>普通 Spring/Boot 属性绑定、服务端注册 Bean 生命周期</td></tr><tr><td><code>validation-discovery-nacos</code></td><td>官方 Nacos NamingService，临时实例与健康查询</td></tr><tr><td><code>validation-discovery-zookeeper</code></td><td>Curator 临时节点、会话生命周期与目录查询</td></tr><tr><td><code>validation-discovery-consul</code></td><td>Consul Agent 注册、TTL 健康检查、passing 实例查询</td></tr><tr><td><code>validation-discovery-eureka</code></td><td>Eureka REST 注册、心跳、UP 实例查询与注销</td></tr><tr><td><code>validation-discovery-etcd</code></td><td>etcd v3 JSON gateway、租约、前缀目录查询</td></tr><tr><td><code>validation-discovery-sofa</code></td><td>按需携带 SOFARegistry 官方客户端依赖；适配位于 SOFARPC 模块</td></tr><tr><td><code>validation-transport-http-discovery</code></td><td>原生 HTTP 的可选发现包装，普通 SDK 不被迫引入注册组件</td></tr></tbody></table></div>
+<p>业务方引入对应 RPC/Feign 模块，再增加一个注册中心模块；DIRECT 不需要注册中心模块。Tars 原生发现所需 SDK 已由 Tars 协议模块提供，没有额外的通用 Tars Registry 插件。</p>
+<p>服务端发行包按 profile 选择依赖：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code># Thrift + Nacos
+mvn -s config/maven-settings.xml \
+  -pl validation-server-distribution -am \
+  -Pthrift,registry-nacos package
+
+# 多协议、多个可选注册适配器
+mvn -s config/maven-settings.xml \
+  -pl validation-server-distribution -am \
+  -Pdubbo,grpc,thrift,sofa,brpc,tars,registry-nacos,registry-zookeeper,registry-consul,registry-eureka,registry-etcd,registry-sofa package</code></pre>
+<p>打包依赖不会自动打开监听或连接注册中心。运行配置决定使用哪一个协议和发现模式；缺少所选插件时明确报出所需模块。</p>
+<h2 id="四服务端配置">四、服务端配置</h2>
+<h3 id="直连模式">直连模式</h3>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    rpc:
+      secrets:
+        source: ${REPORT_SECRET}
+    ingress:
+      thrift:
+        enabled: true
+        host: 127.0.0.1
+        port: 9092
+        discovery:
+          mode: DIRECT</code></pre>
+<p>DIRECT 下不要填写注册中心 <code>type</code> 和 <code>server-address</code>，否则作为配置冲突拦截。</p>
+<h3 id="注册中心模式">注册中心模式</h3>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    rpc:
+      secrets:
+        source: ${REPORT_SECRET}
+    ingress:
+      thrift:
+        enabled: true
+        host: 0.0.0.0
+        port: 9092
+        alias: Reconcile.Evidence.Service
+        discovery:
+          mode: REGISTRY
+          type: NACOS
+          server-address: 127.0.0.1:8848
+          service-name: reconcile-evidence
+          namespace: default
+          group: DEFAULT_GROUP
+          advertise-host: ${PLATFORM_REACHABLE_HOST}
+          advertise-port: 9092
+          timeout-ms: 3000
+          refresh-ms: 5000
+          lease-seconds: 30</code></pre>
+<p>其他 RPC 将 <code>thrift</code> 替换为 <code>dubbo/grpc/sofa/brpc/tars</code>。不同协议自动进入不同目录。<code>host</code> 是本机监听地址，<code>advertise-host</code> 是调用方能够访问的地址，不能登记 <code>0.0.0.0</code> 或 <code>::</code>。通用注册模式要求固定监听端口。</p>
+<p>服务端注册 Bean 依赖已启动的协议 Server，因此先监听再注册；容器关闭时先注销再关闭监听。注册失败会中止启动，并清理已创建的资源。</p>
+<h3 id="http-与-openfeign-共用-http-服务注册">HTTP 与 OpenFeign 共用 HTTP 服务注册</h3>
+<div class="code-label">yaml</div><pre tabindex="0"><code>server:
+  address: 0.0.0.0
+  port: 9080
+validation:
+  server:
+    ingress:
+      http:
+        discovery:
+          mode: REGISTRY
+          type: CONSUL
+          server-address: http://127.0.0.1:8500
+          service-name: reconcile-evidence
+          advertise-host: ${PLATFORM_REACHABLE_HOST}</code></pre>
+<p>HTTP 在 Web 容器初始化完成后公布实际端口。HTTP/OpenFeign 统一发现 HTTP 入口，其他管理接口的身份权限保持原有机制。</p>
+<h2 id="五rpc-客户端普通-spring-与-boot-共用">五、RPC 客户端：普通 Spring 与 Boot 共用</h2>
+<p>以下配置在普通 Spring 中显式 <code>@Import</code>，Boot 中同样可以导入；不要求业务接入平台数据库或规则引擎。</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Configuration
+public class ReportingConfiguration {
+    @Bean(destroyMethod = &quot;close&quot;)
+    public ManagedEvidenceRpc evidenceRpc(Environment environment) throws Exception {
+        RpcClientOptions options = new RpcClientOptions();
+        options.setAlias(&quot;Reconcile.Evidence.Service&quot;);
+        options.setTimeoutMs(3000);
+        options.setDiscovery(DiscoveryBindings.read(
+            environment, &quot;report.discovery&quot;, TransportProtocol.THRIFT));
+        options.setAddress(environment.getProperty(&quot;report.address&quot;));
+        return RpcClients.connect(TransportProtocol.THRIFT, options);
+    }
+
+    @Bean
+    public EvidenceTransport evidenceTransport(
+            ManagedEvidenceRpc client,
+            @Value(&quot;${report.principal}&quot;) String principal,
+            @Value(&quot;${report.secret}&quot;) String secret) {
+        return new RpcEvidenceTransport(client, principal, secret);
+    }
+}</code></pre>
+<p>上述类来自 <code>io.reconcile.rpc.discovery</code>、<code>io.reconcile.discovery</code>、<code>io.reconcile.discovery.spring</code>、<code>io.reconcile.rpc</code>、<code>io.reconcile.api.transport</code> 及 Spring 标准包。使用 <code>DiscoveryBindings</code> 时显式引入 <code>validation-discovery-spring</code>；不使用 Spring 绑定也可手动构造 <code>DiscoveryOptions</code>。</p>
+<p>直连配置：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>report:
+  principal: source
+  secret: ${REPORT_SECRET}
+  address: 127.0.0.1:9092
+  discovery:
+    mode: DIRECT</code></pre>
+<p>注册配置：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>report:
+  principal: source
+  secret: ${REPORT_SECRET}
+  discovery:
+    mode: REGISTRY
+    type: NACOS
+    server-address: 127.0.0.1:8848
+    service-name: reconcile-evidence
+    namespace: default
+    group: DEFAULT_GROUP
+    refresh-ms: 5000
+    max-stale-ms: 30000
+    max-instances: 256</code></pre>
+<p>REGISTRY 下不填写 <code>report.address</code>。协议、service-name、namespace、group、alias 和 TLS 标识必须与服务端一致。已有 <code>DubboEvidenceClient.connect</code>、<code>ThriftEvidenceClient(host,port,timeout)</code> 等直连入口继续保留；公共工厂提供统一校验与发现能力。</p>
+<h2 id="六openfeign-与原生-http">六、OpenFeign 与原生 HTTP</h2>
+<h3 id="openfeign平台目录模式">OpenFeign：平台目录模式</h3>
+<p>原有直连配置保留；注册模式不填写固定 <code>url</code>：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  transport:
+    type: OPENFEIGN
+    openfeign:
+      token: ${REPORT_TOKEN}
+      connect-timeout-ms: 1000
+      read-timeout-ms: 3000
+      discovery:
+        mode: REGISTRY
+        type: CONSUL
+        server-address: http://127.0.0.1:8500
+        service-name: reconcile-evidence
+        refresh-ms: 5000
+        max-stale-ms: 30000</code></pre>
+<p><code>DiscoveryFeignClient</code> 仅在当前 Feign 子容器内替换目标地址，继续使用 Spring Cloud OpenFeign 的 MVC 契约与编解码。该 PLATFORM_REGISTRY 模式的地址选择由平台目录管理，不依赖宿主全局的 Spring Cloud LoadBalancer 配置，也不会改变业务其他 Feign 客户端。内部逻辑目标名不会被实际发送；空目录或缓存过期直接失败。</p>
+<h3 id="原生-http">原生 HTTP</h3>
+<div class="code-label">java</div><pre tabindex="0"><code>DiscoveryOptions discovery = new DiscoveryOptions();
+discovery.setMode(DiscoveryMode.REGISTRY);
+discovery.setType(RegistryType.CONSUL);
+discovery.setServerAddress(&quot;http://127.0.0.1:8500&quot;);
+
+// 作为 Bean 时配置 destroyMethod=&quot;close&quot;。
+EvidenceTransport transport = new DiscoveryHttpEvidenceTransport(
+    discovery, reportToken, 3000);</code></pre>
+<p>DIRECT 继续使用 <code>HttpEvidenceTransport</code>，无需新模块。</p>
+<h2 id="七注册中心参数与原生限制">七、注册中心参数与原生限制</h2>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>server-address 形式</th><th>凭据与生命周期</th></tr></thead><tbody><tr><td>NACOS</td><td><code>host:8848</code>，也可使用 SDK 支持的集群地址形式</td><td>username/password；官方临时实例，进程 ID 区分实例 cluster；真实 namespace ID，<code>default</code> 映射公共 namespace</td></tr><tr><td>ZOOKEEPER</td><td><code>host1:2181,host2:2181</code></td><td>可配 digest username/password；独立临时节点和会话，ACL 由凭据及部署策略管理</td></tr><tr><td>CONSUL</td><td><code>http://host:8500</code> 或 HTTPS</td><td>token 作为 ACL；Agent TTL 检查；必须使用稳定的 Agent 地址，不能随机切换不同 Agent</td></tr><tr><td>EUREKA</td><td><code>http://host:8761/eureka</code></td><td>可配 Basic username/password；REST 心跳，租约状态由 Eureka 管理</td></tr><tr><td>ETCD</td><td><code>http://host:2379</code> 或 HTTPS</td><td>token；需启用 v3 JSON gateway；用新租约原子重绑本进程 key，再撤销旧租约</td></tr><tr><td>SOFA</td><td>SOFARegistry endpoint <code>host:port</code></td><td>需要 <code>validation-discovery-sofa</code>；服务 uniqueId 与客户端 alias 一致，使用框架原生生命周期</td></tr><tr><td>TARS</td><td><code>tars.tarsregistry.QueryObj@tcp -h host -p port</code></td><td>需要 Tars 平台预部署；客户端通过 Locator 查询，服务端向配置的 Node 上报当前进程心跳</td></tr></tbody></table></div>
+<p>Consul/Eureka/etcd HTTP 适配使用单个稳定地址，可由部署侧提供高可用入口；不是自动跨多个注册节点轮询。HTTP 注册 API 设置连接/读取超时、限制响应大小并禁止重定向。认证凭据不能写入注册元数据或错误日志。</p>
+<h3 id="sofaregistry">SOFARegistry</h3>
+<p>只用于 SOFARPC，<code>type: SOFA</code>。使用默认 namespace/group，资源隔离通过服务 alias/uniqueId 表达。当前统一适配不支持为原生 SOFA/Tars 绑定 username/password/token，填写后明确报错；需要原生认证定制时必须扩展适配，不能静默忽略。</p>
+<p>SOFARegistry 客户端按其原生实现维护进程内资源，不应在同一宿主内配置彼此冲突的注册 endpoint。原生注册地址需要与监听地址相同；跨 NAT 的原生配置不在当前自动装配支持范围。</p>
+<h3 id="tars-registry">Tars Registry</h3>
+<p>平台服务端示例：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    ingress:
+      tars:
+        enabled: true
+        host: ${TARS_DEPLOYED_HOST}
+        port: 18600
+        alias: Reconcile.Evidence.Service
+        discovery:
+          mode: REGISTRY
+          type: TARS
+          server-address: tars.tarsregistry.QueryObj@tcp -h registry.internal -p 17890
+          node-address: tars.tarsnode.ServerObj@tcp -h node.internal -p 19385
+          application: Reconcile
+          server-name: Evidence</code></pre>
+<p>Tars 平台必须已存在同 application/server/servant/endpoint 的部署记录，且当前进程由对应 Node 管理；启动成功不是创建部署记录的替代品。实例上下线由 Tars 平台 Node 管理，本模块停止心跳并关闭监听，不删除平台部署配置。已有 Tars 宿主可注册 <code>TarsEvidenceServer.Handler</code>，独立适配不会覆盖已有全局 AppContext。</p>
+<h2 id="八失败处理和运行边界">八、失败处理和运行边界</h2>
+<div class="table-wrap"><table><thead><tr><th>情况</th><th>行为</th></tr></thead><tbody><tr><td>不支持的协议/注册中心组合</td><td>客户端构造或服务端启动时抛出明确异常，不连接注册中心，不回退直连</td></tr><tr><td>DIRECT 同时配置 type/server-address</td><td>配置冲突，拒绝启动</td></tr><tr><td>REGISTRY 同时配置客户端固定地址或 Feign URL</td><td>配置冲突，拒绝启动</td></tr><tr><td>未引入注册中心插件</td><td>报出缺少的模块名</td></tr><tr><td>首次查询注册中心失败</td><td>拒绝启动发现客户端</td></tr><tr><td>查询成功且没有健康实例</td><td>立即清空地址列表，发送时报无可用实例</td></tr><tr><td>后续查询失败</td><td>在 max-stale-ms 内使用最后成功快照；超时拒绝发送；0 表示首次失败立即禁用旧快照</td></tr><tr><td>实例列表发生变化</td><td>下一次刷新替换快照；已摘除实例的连接在在途请求结束后释放</td></tr><tr><td>单次网络请求失败</td><td>向上抛出，交由既有 SDK 重试策略处理；不增加隐藏的多层重试</td></tr><tr><td>注册/续约故障</td><td>首次注册失败中止服务启动；续约失败记录状态及告警日志，实例由注册中心判定健康</td></tr><tr><td>注销失败</td><td>记录日志、关闭资源，依赖租约或平台心跳判定失效</td></tr></tbody></table></div>
+<p>公共目录不是强实时健康保证：实例变化受刷新周期影响，Eureka 自我保护、各注册中心会话/租约策略也影响失效时间。高吞吐下需要结合实例数和接入应用数量调整刷新间隔。</p>
+<p>当前没有把注册中心故障指标接入结果看板；核心类已提供 <code>isRefreshFailed</code>、<code>isRenewalFailed</code> 等状态入口。统一目录不替代租户认证，group/namespace/服务名不等于访问授权。自动装配的 RPC 服务端仍为现有明文监听；TLS 必须通过专门的协议部署实现，不允许只把 secure 改成 true 冒充已启用加密。</p>
+<h2 id="九验证范围">九、验证范围</h2>
+<ul><li>公共层：模式冲突、不支持组合、缺少插件、空实例、缓存失效、地址过滤、注册失败清理及连接在途释放测试。</li><li>ZooKeeper：随机端口启动真实嵌入式服务，测试两个客户端之间注册、查询、续约和注销。</li><li>Consul/Eureka/etcd：真实 HTTP socket 的协议 fixture 验证，覆盖请求方法、关键字段、健康查询和生命周期；不等同于实际集群联调。</li><li>Nacos：官方 NamingService 边界测试，验证注册元数据、健康查询、生命周期；未启动实际 Nacos 集群。</li><li>六种 RPC：真实协议 socket，分别通过统一发现客户端和直连客户端完成签名上报。</li><li>OpenFeign：普通 Spring/Boot 直连、平台目录及 SPRING_CLOUD 实际 HTTP 往返；原生 Spring Cloud 测试包括两实例分流、摘除、空实例与其他 Feign 配置隔离。原生 Consul 服务端使用官方 starter 对 HTTP 协议桩验证注册、发现和注销，未连接真实注册中心集群。</li><li>平台发行包：协议默认关闭、实际启用注册、关闭注销及不支持组合启动拦截。</li><li>SOFARegistry/Tars Registry：原生适配及配置边界已接入；仍需在对应真实注册平台完成跨进程联调、上下线和故障压测，不能把普通 RPC 直连测试当作这两套原生注册体系的验收。</li></ul><nav class="reading-links" aria-label="继续阅读"><a href="correlation.html">上一篇：关联与上下文传递</a><a href="cross-language-discovery.html">下一篇：Python / Go 注册发现</a></nav><footer>来源：docs/注册中心与直连接入.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

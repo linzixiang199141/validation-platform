@@ -1,0 +1,8 @@
+flowchart LR
+    A[对账业务与提交回调] --> M[Micrometer 内存指标]
+    P[Prometheus] -->|PROMETHEUS：HTTP拉取| M
+    M -->|OTLP：后台周期发送| C[Collector 可选]
+    C -->|OTLP转发| P
+    M -->|OTLP也可直连| P
+    G[Grafana选择拉取或推送通道] -->|PromQL查询| P
+    P --> N[Alertmanager]

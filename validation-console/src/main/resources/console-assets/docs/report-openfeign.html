@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenFeign · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav" open><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a aria-current="page" href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一接入前准备">一、接入前准备</a><a class="level-2" href="#二maven-依赖">二、Maven 依赖</a><a class="level-2" href="#三地址模式与-spring-cloud-原生接入">三、地址模式与 Spring Cloud 原生接入</a><a class="level-3" href="#boot原生-consul-示例">Boot：原生 Consul 示例</a><a class="level-3" href="#boot直连配置">Boot：直连配置</a><a class="level-2" href="#四普通-spring-5">四、普通 Spring 5</a><a class="level-2" href="#五平台目录模式platformregistry">五、平台目录模式（PLATFORM_REGISTRY）</a><a class="level-2" href="#六隔离与参数">六、隔离与参数</a><a class="level-2" href="#七平台与回执">七、平台与回执</a><a class="level-2" href="#八联调与验收">八、联调与验收</a><a class="level-2" href="#九常见问题与运行边界">九、常见问题与运行边界</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 上报客户端</div><p class="page-summary">模块依赖、配置、示例及生命周期。</p><h1 id="spring-cloud-openfeign-上报接入">Spring Cloud OpenFeign 上报接入</h1>
+<p>模块：<code>validation-transport-openfeign</code>。使用 Spring Cloud OpenFeign 调用平台 HTTP /evidence；服务端复用 HTTP 接口。</p>
+<p><a href="reporting-modules.html">返回分模块接入导航</a> · <a href="onboarding.html">完整业务接入流程</a></p>
+<h2 id="一接入前准备">一、接入前准备</h2>
+<p>在平台发布限额限次等实际场景，确认 <code>appId / sceneId / planId / runId / stage</code>、两侧关联字段和 <code>sources</code> 身份授权，下载本应用的 <code>reconcile.json</code>。比对规则由平台保存和执行，客户端不实现校验器、不访问平台数据库、不建立本地消息表。</p>
+<p>本仓库的 Maven 构件需先发布到团队制品库；本机联调用根目录的 <code>mvn -s config/maven-settings.xml -DskipTests install</code>。下文凭据均由部署环境注入。</p>
+<h2 id="二maven-依赖">二、Maven 依赖</h2>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.reconcile&lt;/groupId&gt;
+  &lt;artifactId&gt;validation-spring-boot-starter&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;io.reconcile&lt;/groupId&gt;
+  &lt;artifactId&gt;validation-transport-openfeign&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<p>普通 Spring 5 将 starter 换成 validation-spring，并按第四节显式导入。工程当前组合为 Spring 5.3 / Boot 2.7 / OpenFeign 3.1；旧 Spring 3.2 使用原生 HTTP 或纯 Java RPC 客户端。</p>
+<h2 id="三地址模式与-spring-cloud-原生接入">三、地址模式与 Spring Cloud 原生接入</h2>
+<div class="table-wrap"><table><thead><tr><th>discovery.mode</th><th>实例来源</th><th>URL 配置</th></tr></thead><tbody><tr><td>SPRING_CLOUD</td><td>宿主 DiscoveryClient / ServiceInstanceListSupplier → 标准 Spring Cloud LoadBalancer</td><td>不填 url，填写 service-id</td></tr><tr><td>DIRECT（默认）</td><td>固定 HTTP 地址</td><td>必填 url</td></tr><tr><td>PLATFORM_REGISTRY</td><td>本平台 InstanceDirectory；旧名称 REGISTRY 仍兼容</td><td>不填 url，配置平台 discovery 参数</td></tr></tbody></table></div>
+<p>SPRING_CLOUD 的注册中心连接由宿主的原生发现 starter 管理；客户端直接使用原生服务记录。平台目录模式的注册记录不等同于 Spring Cloud 原生服务记录，两端必须使用同一体系。服务端原生注册配置见 <a href="server-http.html">HTTP 服务端</a>。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-report-openfeign-1-0a2b36a3bfa0.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-report-openfeign-1-0a2b36a3bfa0.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant S as 平台HTTP服务
+    participant R as 原生注册中心
+    participant D as 宿主DiscoveryClient
+    participant L as Spring Cloud LoadBalancer
+    participant F as 平台Feign客户端
+    participant K as 采集SDK
+    S-&gt;&gt;R: 原生starter注册实际HTTP端口、维持健康
+    K-&gt;&gt;F: 上报EvidenceEvent
+    F-&gt;&gt;L: 按service-id选择实例
+    L-&gt;&gt;D: 获取实例列表（缓存策略由宿主配置）
+    D-&gt;&gt;R: 发现可用实例（方式由发现实现决定）
+    R--&gt;&gt;D: 原生服务记录
+    D--&gt;&gt;L: 可用实例
+    L--&gt;&gt;F: 目标HTTP地址
+    F-&gt;&gt;S: POST /evidence + 应用身份
+    S--&gt;&gt;K: ACCEPTED / DUPLICATE + caseId
+    S-&gt;&gt;R: 关闭时注销</code></pre></details>
+<h3 id="boot原生-consul-示例">Boot：原生 Consul 示例</h3>
+<p>第二节依赖已经包含 Spring Cloud LoadBalancer；业务宿主还需原生注册发现 starter。示例使用与本工程版本配套的 Consul：</p>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-cloud-starter-consul-discovery&lt;/artifactId&gt;
+  &lt;version&gt;3.1.4&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<div class="code-label">yaml</div><pre tabindex="0"><code>spring:
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:127.0.0.1}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        register: false # 仅发现平台；业务自身需要注册时按宿主要求配置
+        query-passing: true
+reconcile:
+  enabled: true
+  config: classpath:reconcile.json
+validation:
+  transport:
+    type: OPENFEIGN
+    openfeign:
+      service-id: reconcile-evidence # 等于服务端的原生服务名
+      token: ${RECONCILE_APP_TOKEN}
+      connect-timeout-ms: 1000
+      read-timeout-ms: 3000
+      discovery:
+        mode: SPRING_CLOUD</code></pre>
+<p>必须删除 <code>openfeign.url</code>，也不能混入平台目录的 <code>discovery.type/server-address/service-name/group</code> 等参数。原生认证、命名空间、实例缓存等由各 starter 的 <code>spring.cloud.*</code> 配置管理；客户端与平台必须处于可互相发现的服务范围。</p>
+<p>已有 Nacos、Eureka 等宿主应用，可复用其与当前 Spring Cloud 版本兼容的原生 DiscoveryClient / LoadBalancer；平台不另建一套注册客户端。各原生 provider 的兼容性与真实集群连通性需要部署验收，本次原生 Consul 在 HTTP 协议桩上完成注册发现验证。</p>
+<p>本地不运行注册中心时，可使用官方 SimpleDiscoveryClient 验证原生选址链：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>spring:
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            reconcile-evidence:
+              - uri: http://127.0.0.1:9080</code></pre>
+<p>这只是静态实例列表，不提供远端注册或健康摘除。继续设置 <code>mode: SPRING_CLOUD</code> 和 <code>service-id</code>，不要再填 <code>url</code>；联调时不引入远端发现 starter。</p>
+<h3 id="boot直连配置">Boot：直连配置</h3>
+<div class="code-label">yaml</div><pre tabindex="0"><code>reconcile:
+  enabled: true
+  config: classpath:reconcile.json
+validation:
+  transport:
+    type: OPENFEIGN
+    openfeign:
+      url: http://127.0.0.1:9080
+      token: ${RECONCILE_APP_TOKEN}
+      connect-timeout-ms: 1000
+      read-timeout-ms: 3000
+      discovery:
+        mode: DIRECT</code></pre>
+<p>无需自行声明 EvidenceTransport，也无需扫描整套业务包的 Feign。已有自定义 EvidenceTransport 时自动配置不覆盖；避免同时装配其他主通道。</p>
+<h2 id="四普通-spring-5">四、普通 Spring 5</h2>
+<div class="code-label">java</div><pre tabindex="0"><code>package example.reporting;
+
+import io.reconcile.openfeign.OpenFeignTransportAutoConfiguration;
+import org.springframework.boot.autoconfigure.http.HttpMessageConvertersAutoConfiguration;
+import org.springframework.cloud.openfeign.FeignAutoConfiguration;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
+
+/** 由普通 Spring 主容器导入，不需要启动 SpringApplication。 */
+@Configuration
+@Import({HttpMessageConvertersAutoConfiguration.class,
+         org.springframework.cloud.loadbalancer.config.LoadBalancerAutoConfiguration.class,
+         org.springframework.cloud.loadbalancer.config.BlockingLoadBalancerClientAutoConfiguration.class,
+         FeignAutoConfiguration.class,
+         OpenFeignTransportAutoConfiguration.class})
+public class FeignReportingConfiguration {
+}</code></pre>
+<p>SPRING_CLOUD 模式还需宿主提供 <code>DiscoveryClient</code> Bean 或完整实例供应器配置；上述配置负责标准负载均衡装配，不能凭空连接注册中心。普通 Spring 原生发现与直连都已通过真实 HTTP 测试。</p>
+<p>Environment 提供 validation.transport.* 属性；已有 placeholder 解析器需生效。再按 <a href="module-spring.html">普通 Spring 采集</a> 加载 CollectionOptions 和 CollectionConfiguration，Feign 自动配置已经提供通道 Bean，不再声明 HTTP Bean。</p>
+<h2 id="五平台目录模式platformregistry">五、平台目录模式（PLATFORM_REGISTRY）</h2>
+<p>增加一个注册模块，例如 Consul：</p>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.reconcile&lt;/groupId&gt;
+  &lt;artifactId&gt;validation-discovery-consul&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  transport:
+    type: OPENFEIGN
+    openfeign:
+      token: ${RECONCILE_APP_TOKEN}
+      connect-timeout-ms: 1000
+      read-timeout-ms: 3000
+      discovery:
+        mode: PLATFORM_REGISTRY
+        type: CONSUL
+        server-address: http://127.0.0.1:8500
+        service-name: reconcile-evidence
+        namespace: default
+        group: DEFAULT_GROUP
+        refresh-ms: 5000
+        max-stale-ms: 30000</code></pre>
+<p>删除 openfeign.url，保留 Boot 的 reconcile 配置。平台按 <a href="server-http.html">HTTP 服务端注册</a> 公布实例。支持五种通用注册中心，SOFARegistry/Tars Registry 不支持；它们不是任意 Spring Cloud 服务发现配置的别名。</p>
+<h2 id="六隔离与参数">六、隔离与参数</h2>
+<div class="table-wrap"><table><thead><tr><th>属性</th><th>默认/要求</th></tr></thead><tbody><tr><td>validation.transport.type</td><td>明确设置 OPENFEIGN 才启用</td></tr><tr><td>openfeign.url</td><td>DIRECT 必填，其他模式禁止填写</td></tr><tr><td>openfeign.service-id</td><td>SPRING_CLOUD 必填，原生服务名</td></tr><tr><td>openfeign.token</td><td>应用 HTTP 令牌，必填</td></tr><tr><td>connect-timeout-ms</td><td>默认 1000，正数毫秒</td></tr><tr><td>read-timeout-ms</td><td>默认 3000，正数毫秒</td></tr><tr><td>discovery.mode</td><td>DIRECT / SPRING_CLOUD / PLATFORM_REGISTRY（兼容 REGISTRY）</td></tr><tr><td>discovery</td><td>平台目录模式需与服务端目录一致；SPRING_CLOUD 仅填写 mode</td></tr></tbody></table></div>
+<p>专属 Feign contextId 隔离配置。Feign 自身不重试、不跟随重定向；SDK 统一控制投递。PLATFORM_REGISTRY 的 DiscoveryFeignClient 改写实际目标，地址选择由平台 InstanceDirectory 完成，不依赖宿主 Spring Cloud LoadBalancer。空目录时失败，内部逻辑占位主机不会被用于实际发送。SPRING_CLOUD 使用官方 FeignBlockingLoadBalancerClient，并复用宿主 LoadBalancerClient 和 LoadBalancerClientFactory；不创建平台目录。无可用实例返回 503，由 SDK 按既有投递策略处理。</p>
+<h2 id="七平台与回执">七、平台与回执</h2>
+<p>服务端不需要 OpenFeign Server 模块，复用 <a href="server-http.html">validation-server 的 HTTP 入口</a>。ACCEPTED / DUPLICATE 为平台接收回执，id 为 caseId。普通 4xx 透出拒绝原因类型，不输出敏感正文。TLS 使用真实 HTTPS 服务及信任链。</p>
+<h2 id="八联调与验收">八、联调与验收</h2>
+<ol><li>平台先发布计划，再启动对应服务端入口；客户端采用双方约定的地址模式和身份。</li><li>使用本应用下载的 <code>reconcile.json</code>，通过 Spring 代理调用带 <code>@ReconcileCapture(binding = &quot;实际绑定ID&quot;)</code> 的业务方法，或调用 <code>Collector.capture</code>。</li><li>两侧使用相同业务操作和限次项，平台最终应显示 MATCH；新一组请求人为制造不同结果，应显示 DIFF。</li><li>只发一侧，等待计划截止及调度完成后检查 MISSING；完整重投相同事件应去重。</li><li>在“对账结果”检查真实数据、规则结论，在“异常分析”查看失败规则；结果与传输回执分别确认。</li></ol>
+<p><a href="onboarding.html">限额限次完整联调样例</a> 提供发布计划、两侧数据、查询与验收步骤。手工 JSON 的明文 matchKey 与 SDK RULE 生成的摘要键不能混用；每轮实验更换 runId 和 eventId，双方共享同一 runId。</p>
+<h2 id="九常见问题与运行边界">九、常见问题与运行边界</h2>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>处理方式</th></tr></thead><tbody><tr><td>没有数据</td><td>检查采样、binding、Spring 代理边界、SDK captureFailed / failed / dropped</td></tr><tr><td>两侧分别成为 MISSING</td><td>核对归组维度、关联键、stage 和 runId；appId 是计划归属，不是各自系统名</td></tr><tr><td>认证或授权拒绝</td><td>核对认证身份、凭据、计划 sources 对 side 的授权及租户映射</td></tr><tr><td>409 内容冲突</td><td>相同 eventId 的正文、observedAt 必须保持不变</td></tr><tr><td>无健康实例</td><td>检查注册目录维度、监听地址和 advertise-host；不能登记通配监听地址</td></tr><tr><td>SPRING_CLOUD 启动失败</td><td>检查 service-id、删除 url 和平台目录参数，保证 LoadBalancer 装配且未禁用发现</td></tr><tr><td>REGISTRY 配置启动失败</td><td>核对插件依赖和支持矩阵；删除固定 address / url，不自动退回直连</td></tr><tr><td>发送成功但一直 WAIT</td><td>检查平台调度与规则执行；通道确认不等于比对通过</td></tr></tbody></table></div>
+<p>默认采集是 ASYNC + DROP_AND_COUNT，队列满会丢弃并计数；可配置 SYNC 或 CALLER_RUNS，但会增加提交线程耗时。快照序列化仍在业务线程完成。SDK 不保证进程崩溃后补发；没有客户端 Outbox。详见 <a href="sdk.html">SDK 投递与隔离</a>。</p><nav class="reading-links" aria-label="继续阅读"><a href="onboarding.html">业务接入总流程</a><a href="reporting-modules.html">选择上报通道</a></nav><footer>来源：validation-transport-openfeign/README.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

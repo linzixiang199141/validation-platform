@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant MQ as 业务消息或CDC Topic
+    participant C as 独立源采集器
+    participant P as 平台接收入口
+    participant D as 平台存储
+    MQ->>C: 原始事件、稳定事件标识和时间
+    C->>C: 源过滤、字段映射、关联键和确定性采样
+    C->>P: 固定eventId及observedAt的EvidenceEvent
+    P->>D: 认证授权、幂等、证据和任务事务落库
+    D-->>P: 提交成功
+    P-->>C: ACCEPTED或DUPLICATE
+    C-->>MQ: 消费成功，提交进度
+    Note over C,P: 超时/格式错误/冲突/授权失败均重投，不伪造成功

@@ -1,0 +1,45 @@
+# OAP 10.1.0：将 rules 子项合并到现有 alarm-settings.yml；不要覆盖已有规则和 hooks。
+rules:
+  reconcile_evidence_errors_rule:
+    expression: sum(meter_reconcile_evidence_errors > 0) >= 2
+    period: 5
+    silence-period: 10
+    tags: {level: WARNING}
+    message: '对账平台 {name} 五分钟窗口内至少两个采样点发生证据接收错误'
+  reconcile_dead_work_rule:
+    expression: sum(meter_reconcile_dead_work > 0) >= 1
+    period: 5
+    silence-period: 10
+    tags: {level: CRITICAL}
+    message: '对账平台 {name} 出现规则任务死信，请查询平台任务并补偿'
+  reconcile_message_retries_rule:
+    expression: sum(meter_reconcile_message_retries > 10) >= 2
+    period: 5
+    silence-period: 10
+    tags: {level: WARNING}
+    message: '对账平台 {name} 多个采样点内部消息重试增多'
+# 此片段不配置 webhook；接入现有 OAP hooks 后才会向外通知。
+  reconcile_business_case_timeout_rule:
+    expression: sum(meter_reconcile_business_case_timeout_all > 0) >= 1
+    period: 5
+    silence-period: 10
+    tags: {level: WARNING}
+    message: '对账平台 {name} 出现对账缺数超时，请进入结果页按时间和状态排查'
+  reconcile_business_task_timeout_rule:
+    expression: sum(meter_reconcile_business_task_timeout_all > 0) >= 1
+    period: 5
+    silence-period: 10
+    tags: {level: WARNING}
+    message: '对账平台 {name} 出现校验任务缺报告超时，请进入结果页按时间和状态排查'
+  reconcile_business_rule_timeouts_rule:
+    expression: sum(meter_reconcile_business_rule_timeouts_all > 0) >= 1
+    period: 5
+    silence-period: 10
+    tags: {level: WARNING}
+    message: '对账平台 {name} 规则报告包含超时原因，请进入结果页按时间和状态排查'
+  reconcile_business_differences_rule:
+    expression: sum(meter_reconcile_business_differences_all > 0) >= 1
+    period: 5
+    silence-period: 10
+    tags: {level: WARNING}
+    message: '对账平台 {name} 出现已完成对账差异，请进入结果页按时间和状态排查'

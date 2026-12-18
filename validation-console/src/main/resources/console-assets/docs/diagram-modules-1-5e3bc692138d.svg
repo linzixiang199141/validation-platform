@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1297.6325 690" width="1297.6325" height="690" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="B" x1="76.615" y1="70" x2="76.615" y2="660" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="S" x1="235.77999999999997" y1="70" x2="235.77999999999997" y2="660" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="T" x1="417.17499999999995" y1="70" x2="417.17499999999995" y2="660" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="P" x1="630.8035" y1="70" x2="630.8035" y2="660" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="D" x1="838.1334999999999" y1="70" x2="838.1334999999999" y2="660" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="E" x1="1029.9025" y1="70" x2="1029.9025" y2="660" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="U" x1="1199.125" y1="70" x2="1199.125" y2="660" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="B" data-to="S" data-label="触发采集点，提供实际结果和依据" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="76.615" y1="90" x2="235.77999999999997" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="156.1975" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">触发采集点，提供实际结果和依据</text>
+</g>
+<g class="message" data-from="S" data-to="S" data-label="采样、提取关联键、固定快照" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="235.77999999999997,130 265.78,130 265.78,150 235.77999999999997,150" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="273.78" y="140" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">采样、提取关联键、固定快照</text>
+</g>
+<g class="message" data-from="S" data-to="T" data-label="按配置同步或异步提交" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="235.77999999999997" y1="200" x2="417.17499999999995" y2="200" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="326.47749999999996" y="190" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">按配置同步或异步提交</text>
+</g>
+<g class="message" data-from="T" data-to="P" data-label="HTTP、OpenFeign、RPC或RocketMQ上报" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="417.17499999999995" y1="240" x2="630.8035" y2="240" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="523.98925" y="230" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP、OpenFeign、RPC或RocketMQ上报</text>
+</g>
+<g class="message" data-from="P" data-to="D" data-label="认证后按租户写入，幂等归组" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="630.8035" y1="280" x2="838.1334999999999" y2="280" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="734.4685" y="270" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">认证后按租户写入，幂等归组</text>
+</g>
+<g class="message" data-from="P" data-to="P" data-label="数据满足执行条件触发校验，到期检查缺失" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="630.8035,320 660.8035,320 660.8035,340 630.8035,340" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="668.8035" y="330" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">数据满足执行条件触发校验，到期检查缺失</text>
+</g>
+<g class="message" data-from="P" data-to="E" data-label="加载平台规则与采集数据" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="630.8035" y1="390" x2="1029.9025" y2="390" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="830.353" y="380" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">加载平台规则与采集数据</text>
+</g>
+<g class="message" data-from="E" data-to="E" data-label="取值、转换、判断、生成逐规则结果" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="1029.9025,430 1059.9025,430 1059.9025,450 1029.9025,450" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="1067.9025" y="440" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">取值、转换、判断、生成逐规则结果</text>
+</g>
+<g class="message" data-from="E" data-to="P" data-label="通过、差异或无法比较等结果" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="1029.9025" y1="500" x2="630.8035" y2="500" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="830.353" y="490" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">通过、差异或无法比较等结果</text>
+</g>
+<g class="message" data-from="P" data-to="D" data-label="保存执行结果、差异与处理状态" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="630.8035" y1="540" x2="838.1334999999999" y2="540" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="734.4685" y="530" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">保存执行结果、差异与处理状态</text>
+</g>
+<g class="message" data-from="U" data-to="P" data-label="查询实例、异常和统计" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="1199.125" y1="580" x2="630.8035" y2="580" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="914.96425" y="570" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">查询实例、异常和统计</text>
+</g>
+<g class="message" data-from="P" data-to="U" data-label="返回当前身份可访问的数据" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="630.8035" y1="620" x2="1199.125" y2="620" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="914.96425" y="610" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">返回当前身份可访问的数据</text>
+</g>
+<g class="actor" data-id="B" data-label="业务代码" data-type="participant">
+  <rect x="30" y="30" width="93.22999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="76.615" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">业务代码</text>
+</g>
+<g class="actor" data-id="S" data-label="Spring适配与SDK" data-type="participant">
+  <rect x="163.23" y="30" width="145.09999999999997" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="235.77999999999997" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Spring适配与SDK</text>
+</g>
+<g class="actor" data-id="T" data-label="客户端传输模块" data-type="participant">
+  <rect x="348.3299999999999" y="30" width="137.69" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="417.17499999999995" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">客户端传输模块</text>
+</g>
+<g class="actor" data-id="P" data-label="平台入口与validation-server" data-type="participant">
+  <rect x="526.02" y="30" width="209.56699999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="630.8035" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">平台入口与validation-server</text>
+</g>
+<g class="actor" data-id="D" data-label="validation-store" data-type="participant">
+  <rect x="775.5869999999999" y="30" width="125.09300000000002" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="838.1334999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">validation-store</text>
+</g>
+<g class="actor" data-id="E" data-label="validation-engine与算子" data-type="participant">
+  <rect x="940.68" y="30" width="178.44499999999996" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1029.9025" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">validation-engine与算子</text>
+</g>
+<g class="actor" data-id="U" data-label="工作台" data-type="participant">
+  <rect x="1159.125" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1199.125" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">工作台</text>
+</g>
+</svg>

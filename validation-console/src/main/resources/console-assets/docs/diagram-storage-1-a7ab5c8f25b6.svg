@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 587.4359999999999 1597.2000000000003" width="587.4359999999999" height="1597.2000000000003" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="UI" data-to="CFG" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="编辑并保存" points="329.4028333333333,76.9 329.4028333333333,112.9 263.258,112.9 263.258,193.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="UI" data-to="PREVIEW" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="样例试算，未发布不写运行结果" points="388.58716666666663,76.9 388.58716666666663,112.9 454.732,112.9 454.73199999999997,193.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CFG" data-to="PLAN" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="发布时重新校验并冻结" points="230.57833333333332,230.10000000000002 230.57833333333332,266.1 167.89149999999998,266.1 167.89149999999998,346.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CFG" data-to="SDK" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="下载 reconcile.json" points="295.93766666666664,230.10000000000002 295.93766666666664,266.1 358.62449999999995,266.1 358.62449999999995,346.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SDK" data-to="API" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="采样后上报 OPEN / RESULT" points="358.62449999999995,383.3 358.62449999999995,487.6000000000001 285.06966666666665,487.6000000000001 285.06966666666665,499.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PLAN" data-to="API" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="应到侧、身份与固定规则" points="167.89149999999998,383.3 167.89149999999998,487.6000000000001 241.4463333333333,487.6000000000001 241.4463333333333,499.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="DATA" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="同事务去重与归组" points="263.258,536.5 263.258,652.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DATA" data-to="TASK" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="数据齐全创建任务" points="233.78933333333333,689.6999999999999 233.78933333333333,725.6999999999999 190.29049999999998,725.6999999999999 190.29049999999998,805.9999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DATA" data-to="QUEUE" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="登记实例截止时间" points="292.72666666666663,689.6999999999999 292.72666666666663,878.8999999999999 336.22549999999995,878.8999999999999 336.22549999999995,947.1999999999998 284.08166666666665,947.1999999999998 284.08166666666665,959.1999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TASK" data-to="QUEUE" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="登记派发与任务截止时间" points="190.29049999999998,842.8999999999999 190.29049999999998,947.1999999999998 242.4343333333333,947.1999999999998 242.4343333333333,959.1999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="QUEUE" data-to="ENGINE" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="DISPATCH队列" points="242.4343333333333,996.0999999999998 242.4343333333333,1032.1 147.67200000000003,1032.1 147.672,1112.3999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ENGINE" data-to="RESULT" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="完整任务报告" points="147.672,1149.3 147.67200000000003,1265.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RESULT" data-to="SUMMARY" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="147.67200000000003,1302.5 147.67200000000003,1338.5 241.4463333333333,1338.5 241.4463333333333,1350.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="QUEUE" data-to="SUMMARY" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="DEADLINE队列按ID检查缺边或超时" points="284.08166666666665,996.0999999999998 284.08166666666665,1270.2 378.844,1270.2 378.844,1338.5 285.06966666666665,1338.5 285.06966666666665,1350.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SUMMARY" data-to="ISSUE" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="263.258,1387.4 263.258,1411.4 130.471,1411.4 130.471,1435.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SUMMARY" data-to="HISTORY" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="263.258,1387.4 263.258,1411.4 396.04499999999996,1411.4 396.04499999999996,1435.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ISSUE" data-to="READ" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="130.471,1472.3000000000002 130.471,1496.3000000000002 263.258,1496.3000000000002 263.258,1520.3000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="HISTORY" data-to="READ" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="396.04499999999996,1472.3000000000002 396.04499999999996,1496.3000000000002 263.258,1496.3000000000002 263.258,1520.3000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="UI" data-to="CFG" data-label="编辑并保存">
+  <rect x="224.258" y="119.9" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="262.783" y="135.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">编辑并保存</text>
+</g>
+<g class="edge-label" data-from="UI" data-to="PREVIEW" data-label="样例试算，未发布不写运行结果">
+  <rect x="362.732" y="119.9" width="183.97000000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="454.71700000000004" y="135.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">样例试算，未发布不写运行结果</text>
+</g>
+<g class="edge-label" data-from="CFG" data-to="PLAN" data-label="发布时重新校验并冻结">
+  <rect x="99.39149999999997" y="273.1" width="136.45000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="167.61649999999997" y="288.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">发布时重新校验并冻结</text>
+</g>
+<g class="edge-label" data-from="CFG" data-to="SDK" data-label="下载 reconcile.json">
+  <rect x="303.12449999999995" y="273.1" width="110.90800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="358.57849999999996" y="288.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">下载 reconcile.json</text>
+</g>
+<g class="edge-label" data-from="SDK" data-to="API" data-label="采样后上报 OPEN / RESULT">
+  <rect x="280.12449999999995" y="426.30000000000007" width="156.64599999999996" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="358.44749999999993" y="441.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">采样后上报 OPEN / RESULT</text>
+</g>
+<g class="edge-label" data-from="PLAN" data-to="API" data-label="应到侧、身份与固定规则">
+  <rect x="93.39149999999997" y="426.30000000000007" width="148.33" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="167.55649999999997" y="441.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">应到侧、身份与固定规则</text>
+</g>
+<g class="edge-label" data-from="API" data-to="DATA" data-label="同事务去重与归组">
+  <rect x="206.758" y="579.5" width="112.69000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="263.103" y="594.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">同事务去重与归组</text>
+</g>
+<g class="edge-label" data-from="DATA" data-to="TASK" data-label="数据齐全创建任务">
+  <rect x="133.79049999999998" y="732.6999999999999" width="112.69000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="190.13549999999998" y="747.8499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">数据齐全创建任务</text>
+</g>
+<g class="edge-label" data-from="DATA" data-to="QUEUE" data-label="登记实例截止时间">
+  <rect x="279.7255" y="885.8999999999999" width="112.69000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="336.07050000000004" y="901.0499999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">登记实例截止时间</text>
+</g>
+<g class="edge-label" data-from="TASK" data-to="QUEUE" data-label="登记派发与任务截止时间">
+  <rect x="115.79049999999997" y="885.8999999999999" width="148.33" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="189.95549999999997" y="901.0499999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">登记派发与任务截止时间</text>
+</g>
+<g class="edge-label" data-from="QUEUE" data-to="ENGINE" data-label="DISPATCH队列">
+  <rect x="100.67200000000003" y="1039.1" width="93.68200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="147.51300000000003" y="1054.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">DISPATCH队列</text>
+</g>
+<g class="edge-label" data-from="ENGINE" data-to="RESULT" data-label="完整任务报告">
+  <rect x="103.172" y="1192.3" width="88.93" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="147.637" y="1207.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">完整任务报告</text>
+</g>
+<g class="edge-label" data-from="QUEUE" data-to="SUMMARY" data-label="DEADLINE队列按ID检查缺边或超时">
+  <rect x="279.344" y="1277.2" width="198.22600000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="378.457" y="1292.3500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">DEADLINE队列按ID检查缺边或超时</text>
+</g>
+<g class="node" data-id="UI" data-label="原工作台 / Vue工作台" data-shape="rectangle">
+  <rect x="270.2185" y="40" width="177.55299999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="358.995" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">原工作台 / Vue工作台</text>
+</g>
+<g class="node" data-id="CFG" data-label="6张 managed 配置管理表" data-shape="rectangle">
+  <rect x="165.219" y="193.2" width="196.078" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="263.258" y="211.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">6张 managed 配置管理表</text>
+</g>
+<g class="node" data-id="PREVIEW" data-label="平台规则引擎" data-shape="rectangle">
+  <rect x="389.29699999999997" y="193.2" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="454.73199999999997" y="211.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">平台规则引擎</text>
+</g>
+<g class="node" data-id="PLAN" data-label="5张已发布方案与规则表" data-shape="rectangle">
+  <rect x="69.11149999999999" y="346.40000000000003" width="197.55999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="167.89149999999998" y="364.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">5张已发布方案与规则表</text>
+</g>
+<g class="node" data-id="SDK" data-label="业务采集SDK" data-shape="rectangle">
+  <rect x="294.6715" y="346.40000000000003" width="127.90599999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="358.62449999999995" y="364.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">业务采集SDK</text>
+</g>
+<g class="node" data-id="API" data-label="平台接收入口" data-shape="rectangle">
+  <rect x="197.82299999999998" y="499.6000000000001" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="263.258" y="518.0500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">平台接收入口</text>
+</g>
+<g class="node" data-id="DATA" data-label="实例 / 证据 / 事件去重" data-shape="rectangle">
+  <rect x="174.85199999999998" y="652.8" width="176.81199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="263.258" y="671.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">实例 / 证据 / 事件去重</text>
+</g>
+<g class="node" data-id="TASK" data-label="validation_task" data-shape="rectangle">
+  <rect x="124.85549999999998" y="805.9999999999999" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="190.29049999999998" y="824.4499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_task</text>
+</g>
+<g class="node" data-id="QUEUE" data-label="durable_work" data-shape="rectangle">
+  <rect x="200.78699999999998" y="959.1999999999998" width="124.94200000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="263.258" y="977.6499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">durable_work</text>
+</g>
+<g class="node" data-id="ENGINE" data-label="平台内置 / Lua / 扩展执行器" data-shape="rectangle">
+  <rect x="40" y="1112.3999999999999" width="215.344" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="147.672" y="1130.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">平台内置 / Lua / 扩展执行器</text>
+</g>
+<g class="node" data-id="RESULT" data-label="validation_check_result" data-shape="rectangle">
+  <rect x="55.56100000000002" y="1265.6" width="184.22199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="147.67200000000003" y="1284.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_check_result</text>
+</g>
+<g class="node" data-id="SUMMARY" data-label="更新实例认定" data-shape="rectangle">
+  <rect x="197.82299999999998" y="1350.5" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="263.258" y="1368.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">更新实例认定</text>
+</g>
+<g class="node" data-id="ISSUE" data-label="异常主表 + 处理历史" data-shape="rectangle">
+  <rect x="44.288" y="1435.4" width="172.36599999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="130.471" y="1453.8500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">异常主表 + 处理历史</text>
+</g>
+<g class="node" data-id="HISTORY" data-label="认定流水 + 当时证据关联 + 当时任务快照" data-shape="rectangle">
+  <rect x="244.654" y="1435.4" width="302.782" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="396.04499999999996" y="1453.8500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">认定流水 + 当时证据关联 + 当时任务快照</text>
+</g>
+<g class="node" data-id="READ" data-label="查询接口 / 排查与处理" data-shape="rectangle">
+  <rect x="171.51749999999998" y="1520.3000000000002" width="183.481" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="263.258" y="1538.7500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">查询接口 / 排查与处理</text>
+</g>
+</svg>

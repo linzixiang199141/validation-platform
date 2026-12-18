@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2466.4609999999993 331.1783333333334" width="2466.4609999999993" height="331.1783333333334" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="288.68899999999996,110.75333333333333 336.68899999999996,110.75333333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="467.55899999999997,110.75333333333334 479.55899999999997,110.75333333333334 479.55899999999997,65.45 1169.4519999999998,65.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="467.55899999999997,110.75333333333334 479.55899999999997,110.75333333333334 479.55899999999997,143.2575 792.406,143.2575" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="467.55899999999997,110.75333333333334 479.55899999999997,110.75333333333334 479.55899999999997,267.9941666666667 491.55899999999997,267.9941666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="622.429,267.9941666666667 646.429,267.9941666666667 646.429,255.68833333333333 670.429,255.68833333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="622.429,267.9941666666667 646.429,267.9941666666667 646.429,143.2575 792.406,143.2575" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="622.429,267.9941666666667 646.429,267.9941666666667 646.429,128.24 2233.3469999999998,128.24" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="927.722,143.2575 975.722,143.2575" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="2233.3469999999998,115.51500000000001 2221.3469999999998,115.51500000000001 2221.3469999999998,78.44999999999999 1341.9619999999998,78.44999999999999 1341.9619999999998,138.3375 1195.512,138.3375" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="T" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="951.722,255.68833333333333 963.722,255.68833333333333 963.722,149.40750000000003 975.722,149.40750000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1195.512,149.40750000000003 1207.512,149.40750000000003 1207.512,159.8275 1515.1919999999998,159.8275" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="V" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1195.512,149.40750000000003 1207.512,149.40750000000003 1207.512,149.96500000000003 1365.9619999999998,149.96500000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="N" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1195.512,149.40750000000003 1207.512,149.40750000000003 1207.512,214.865 1219.512,214.865" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="N" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="规则和原因下钻" points="1350.3819999999998,214.865 1503.1919999999998,214.865 1503.1919999999998,165.97750000000002 1515.1919999999998,165.97750000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="L" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1646.062,159.8275 1670.062,159.8275 1670.062,164.13166666666666 1694.0619999999997,164.13166666666666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1329.9619999999998,65.45 1670.062,65.45 1670.062,164.13166666666666 1694.0619999999997,164.13166666666666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="T" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="951.722,255.68833333333333 963.722,255.68833333333333 963.722,164.13166666666666 1694.0619999999997,164.13166666666666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1962.0169999999996,164.13166666666666 2010.0169999999996,164.13166666666666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="H" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="2185.3469999999998,164.13166666666666 2209.3469999999998,164.13166666666666 2209.3469999999998,128.24 2233.3469999999998,128.24" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="H" data-to="FH" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="2185.3469999999998,164.13166666666666 2209.3469999999998,164.13166666666666 2209.3469999999998,207.14 2233.3469999999998,207.14" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="N" data-to="L" data-label="规则和原因下钻">
+  <rect x="1394.3819999999998" y="198.865" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1444.7869999999998" y="214.01500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">规则和原因下钻</text>
+</g>
+<g class="node" data-id="A" data-label="业务 SDK / RPC / ROCKETMQ 采集" data-shape="rectangle">
+  <rect x="40" y="92.30333333333334" width="248.68899999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="164.34449999999998" y="110.75333333333334" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">业务 SDK / RPC / ROCKETMQ 采集</text>
+</g>
+<g class="node" data-id="B" data-label="平台接收证据" data-shape="rectangle">
+  <rect x="336.68899999999996" y="92.30333333333334" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="402.12399999999997" y="110.75333333333334" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">平台接收证据</text>
+</g>
+<g class="node" data-id="E" data-label="validation_evidence" data-shape="cylinder">
+  <rect x="1169.4519999999998" y="47" width="160.51" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="1169.4519999999998" y1="47" x2="1169.4519999999998" y2="83.9" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="1329.9619999999998" y1="47" x2="1329.9619999999998" y2="83.9" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="1249.7069999999999" cy="83.9" rx="80.255" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="1249.7069999999999" cy="47" rx="80.255" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1249.7069999999999" y="65.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_evidence</text>
+</g>
+<g class="node" data-id="C" data-label="validation_case" data-shape="cylinder">
+  <rect x="792.406" y="124.8075" width="135.316" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="792.406" y1="124.8075" x2="792.406" y2="161.7075" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="927.722" y1="124.8075" x2="927.722" y2="161.7075" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="860.064" cy="161.7075" rx="67.658" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="860.064" cy="124.8075" rx="67.658" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="860.064" y="143.2575" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_case</text>
+</g>
+<g class="node" data-id="R" data-label="平台执行规则" data-shape="rectangle">
+  <rect x="491.55899999999997" y="249.54416666666668" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="556.9939999999999" y="267.9941666666667" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">平台执行规则</text>
+</g>
+<g class="node" data-id="T" data-label="validation_task / validation_check_result" data-shape="cylinder">
+  <rect x="670.429" y="237.23833333333334" width="281.293" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="670.429" y1="237.23833333333334" x2="670.429" y2="274.1383333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="951.722" y1="237.23833333333334" x2="951.722" y2="274.1383333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="811.0754999999999" cy="274.1383333333333" rx="140.6465" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="811.0754999999999" cy="237.23833333333334" rx="140.6465" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="811.0754999999999" y="255.68833333333333" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_task / validation_check_result</text>
+</g>
+<g class="node" data-id="F" data-label="validation_finding" data-shape="cylinder">
+  <rect x="2233.3469999999998" y="109.79000000000002" width="144.20800000000003" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="2233.3469999999998" y1="109.79000000000002" x2="2233.3469999999998" y2="146.69000000000003" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="2377.555" y1="109.79000000000002" x2="2377.555" y2="146.69000000000003" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="2305.4509999999996" cy="146.69000000000003" rx="72.10400000000001" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="2305.4509999999996" cy="109.79000000000002" rx="72.10400000000001" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2305.4509999999996" y="128.24" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_finding</text>
+</g>
+<g class="node" data-id="Q" data-label="有权限的场景和时间窗查询" data-shape="rectangle">
+  <rect x="975.722" y="130.9575" width="219.78999999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1085.617" y="149.40750000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">有权限的场景和时间窗查询</text>
+</g>
+<g class="node" data-id="L" data-label="对账结果列表" data-shape="rectangle">
+  <rect x="1515.1919999999998" y="141.3775" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1580.6269999999997" y="159.8275" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">对账结果列表</text>
+</g>
+<g class="node" data-id="V" data-label="结果看板" data-shape="rectangle">
+  <rect x="1365.9619999999998" y="131.51500000000001" width="101.22999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1416.5769999999998" y="149.96500000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">结果看板</text>
+</g>
+<g class="node" data-id="N" data-label="异常原因分析" data-shape="rectangle">
+  <rect x="1219.512" y="196.41500000000002" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1284.947" y="214.865" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">异常原因分析</text>
+</g>
+<g class="node" data-id="D" data-label="实例详情：各侧数据与实际/预期值" data-shape="rectangle">
+  <rect x="1694.0619999999997" y="145.68166666666667" width="267.9549999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1828.0394999999996" y="164.13166666666666" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">实例详情：各侧数据与实际/预期值</text>
+</g>
+<g class="node" data-id="H" data-label="人工认定与重验关联" data-shape="rectangle">
+  <rect x="2010.0169999999996" y="145.68166666666667" width="175.32999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2097.682" y="164.13166666666666" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">人工认定与重验关联</text>
+</g>
+<g class="node" data-id="FH" data-label="validation_finding_history" data-shape="cylinder">
+  <rect x="2233.3469999999998" y="188.69" width="193.114" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="2233.3469999999998" y1="188.69" x2="2233.3469999999998" y2="225.59" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="2426.461" y1="188.69" x2="2426.461" y2="225.59" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="2329.9039999999995" cy="225.59" rx="96.557" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="2329.9039999999995" cy="188.69" rx="96.557" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="2329.9039999999995" y="207.14" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_finding_history</text>
+</g>
+</svg>

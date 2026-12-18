@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java SDK 详解 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav" open><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a aria-current="page" href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#选择接入方式">选择接入方式</a><a class="level-2" href="#普通-spring-xml">普通 Spring XML</a><a class="level-2" href="#普通-spring-java-配置">普通 Spring Java 配置</a><a class="level-2" href="#spring-boot">Spring Boot</a><a class="level-2" href="#上下文关联新老逻辑共享一个键">上下文关联：新老逻辑共享一个键</a><a class="level-2" href="#规则关联双边无法传上下文">规则关联：双边无法传上下文</a><a class="level-2" href="#无注解-aop">无注解 AOP</a><a class="level-2" href="#单边新增逻辑与计算依据">单边新增逻辑与计算依据</a><a class="level-2" href="#写入结果与事务">写入结果与事务</a><a class="level-2" href="#消息和查询接入">消息和查询接入</a><a class="level-2" href="#采样异常与容量">采样、异常与容量</a><a class="level-2" href="#上报模式与线程池策略">上报模式与线程池策略</a><a class="level-3" href="#业务隔离与时间边界">业务隔离与时间边界</a><a class="level-3" href="#监控字段">监控字段</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 接入业务应用</div><p class="page-summary">Spring XML、JavaConfig、Boot、注解、事务和线程池。</p><h1 id="sdk-接入">SDK 接入</h1>
+<p>首次接入先阅读 <a href="onboarding.html">业务系统接入指南</a>，按步骤完成场景发布、依赖配置、采集与联调。本文提供进阶配置说明。</p>
+<p>业务侧只配置采集、关联和传输，无需实现 <code>RuleValidator</code>，无需声明 <code>ValidatorRegistry</code> 或校验服务 Bean。单边验证也一样：将实际结果及当时的校验依据上报，由平台规则计算预期并生成结果。所有内置规则、脚本和 Java 扩展均在服务端执行。规则发布示例见 <a href="rules.html">平台规则</a>。</p>
+<h2 id="选择接入方式">选择接入方式</h2>
+<div class="table-wrap"><table><thead><tr><th>方式</th><th>使用方修改</th><th>适用位置</th></tr></thead><tbody><tr><td>注解 AOP</td><td>公共入口加作用域注解，双边方法加采集注解</td><td>Spring 管理的限额限次方法</td></tr><tr><td>配置式 AOP</td><td>配置类名、方法签名、绑定；业务方法不加注解</td><td>能定位稳定 Bean 方法的现有系统</td></tr><tr><td>显式 SDK</td><td>调用 Collector.capture</td><td>需要额外计算依据、非 Spring 或特殊时机</td></tr><tr><td>已有消息</td><td>消费端把消息映射为结果事件，保留稳定消息 ID</td><td>复用现有 ROCKETMQ 数据，避免主流程改造</td></tr><tr><td>已有查询/批量结果</td><td>调用方取数后逐条 capture</td><td>回填与补偿；SDK 不主动扫业务库</td></tr><tr><td>直接 RocketMQ/HTTP</td><td>按 EvidenceEvent 协议上报</td><td>不希望引入采集 AOP 的应用</td></tr></tbody></table></div>
+<p>关联键获取支持 CONTEXT 和 RULE；比对规则在平台配置。注解采集不会自动调用新逻辑，也不会自动隔离写操作。</p>
+<h2 id="普通-spring-xml">普通 Spring XML</h2>
+<p>引入 <code>io.reconcile:validation-spring:1.0.0-SNAPSHOT</code>。该模块只依赖采集 SDK 和普通 Spring，不带 Boot、Web 容器、MyBatis 或数据源。</p>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.reconcile&lt;/groupId&gt;
+  &lt;artifactId&gt;validation-spring&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<p>在业务父工程用 dependencyManagement 固定现有 Spring 全家桶版本。提供 <code>reconcile.json</code>，格式见 <code>validation-examples/src/main/resources/reconcile.json</code>。</p>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;bean id=&quot;collectionOptions&quot;
+      class=&quot;io.reconcile.spring.config.CollectionOptionsLoader&quot;
+      factory-method=&quot;load&quot;&gt;
+  &lt;constructor-arg value=&quot;classpath:reconcile.json&quot;/&gt;
+&lt;/bean&gt;
+
+&lt;!-- platformClient 为配置好服务地址、应用令牌和超时的 HttpJsonClient。 --&gt;
+&lt;bean id=&quot;evidenceTransport&quot; class=&quot;io.reconcile.sdk.transport.HttpEvidenceTransport&quot;&gt;
+  &lt;constructor-arg ref=&quot;platformClient&quot;/&gt;
+  &lt;constructor-arg value=&quot;/evidence&quot;/&gt;
+&lt;/bean&gt;
+
+&lt;import resource=&quot;classpath:META-INF/reconcile/collection.xml&quot;/&gt;</code></pre>
+<p>只在主 Spring 容器导入一次。Spring MVC 的 DispatcherServlet 子容器不重复导入，业务服务 Bean 应由拥有 Advisor 的容器创建。已有自动代理创建器时，可直接声明 Collector/Publisher/CaptureAdvisor 三个 Bean，复用原有代理创建器，避免重复代理。</p>
+<h2 id="普通-spring-java-配置">普通 Spring Java 配置</h2>
+<p>使用相同 <code>validation-spring</code> 依赖：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Configuration
+@Import(CollectionConfiguration.class)
+public class AppCollectionConfiguration {
+    @Bean
+    public CollectionOptions collectionOptions() throws IOException {
+        return CollectionOptionsLoader.load(
+            new ClassPathResource(&quot;reconcile.json&quot;));
+    }
+
+    @Bean
+    public EvidenceTransport evidenceTransport(HttpJsonClient platformClient) {
+        return new HttpEvidenceTransport(platformClient, &quot;/evidence&quot;);
+    }
+}</code></pre>
+<p>XML 与 Java 配置选择一种，不要同时导入。兼容性测试使用 JDK 8；为了允许 Spring 3.2 扫描，Spring 接入模块编译为 Java 7 字节码，但整个 SDK 运行环境仍要求 Java 8。</p>
+<h2 id="spring-boot">Spring Boot</h2>
+<p>引入 <code>io.reconcile:validation-spring-boot-starter:1.0.0-SNAPSHOT</code>，提供一个 EvidenceTransport Bean：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>reconcile:
+  enabled: true
+  config: classpath:reconcile.json</code></pre>
+<div class="code-label">java</div><pre tabindex="0"><code>@Bean
+public EvidenceTransport evidenceTransport(HttpJsonClient platformClient) {
+    return new HttpEvidenceTransport(platformClient, &quot;/evidence&quot;);
+}</code></pre>
+<p>starter 自动创建 Collector、关联解析器、发送队列和 Advisor。默认不开启，开启但缺少发送通道会启动失败，避免业务误认为已接入。也可自行提供 CollectionOptions 或 ReconcileKeyResolver Bean 替换默认行为。当前交付验证 Boot 2.7/JDK 8；未声称兼容 Boot 3/4。</p>
+<h2 id="上下文关联新老逻辑共享一个键">上下文关联：新老逻辑共享一个键</h2>
+<div class="code-label">java</div><pre tabindex="0"><code>@ReconcileScope(scene = &quot;LIMIT_CHECK&quot;)
+public LimitResult check(LimitInput snapshot) {
+    shadowExecutor.execute(() -&gt; newLimitService.calculate(snapshot));
+    return oldLimitService.calculate(snapshot);
+}
+
+// oldLimitService 是独立 Spring Bean。
+@ReconcileCapture(binding = &quot;limit-old&quot;)
+public LimitResult calculate(LimitInput snapshot) { ... }
+
+// newLimitService 是另一个独立 Spring Bean。
+@ReconcileCapture(binding = &quot;limit-new&quot;)
+public NewLimitResult calculate(LimitInput snapshot) { ... }</code></pre>
+<p><code>shadowExecutor</code> 使用 <code>new ContextAwareExecutor(existingExecutor)</code>，内部采用阿里 TransmittableThreadLocal（TTL）。SDK 已携带 TTL 依赖，无需安装 Java Agent。任务提交时捕获关联键，执行时恢复，结束或异常时还原工作线程原值。业务需在两边分流前固定当时已用次数和配置，避免新老读取不同时间的数据。</p>
+<p>普通 Spring / Spring MVC 和 Spring Boot 使用相同的 Bean 配置：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Bean(name = &quot;shadowExecutor&quot;)
+public Executor shadowExecutor(@Qualifier(&quot;businessExecutor&quot;) Executor businessExecutor) {
+    return new ContextAwareExecutor(businessExecutor);
+}</code></pre>
+<p><code>businessExecutor</code> 是使用方已有的线程池 Bean，其容量、拒绝策略和关闭由使用方管理。普通 Spring XML 也可以直接构造包装器：</p>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;bean id=&quot;shadowExecutor&quot; class=&quot;io.reconcile.sdk.context.ContextAwareExecutor&quot;&gt;
+    &lt;constructor-arg ref=&quot;businessExecutor&quot;/&gt;
+&lt;/bean&gt;</code></pre>
+<p>需要 <code>submit/Callable/Future</code> 时使用 TTL 的 ExecutorService 包装入口：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>ExecutorService shadowPool = TtlExecutors.getTtlExecutorService(existingExecutorService);
+try (CorrelationScope scope = CorrelationScope.open(&quot;LIMIT_CHECK&quot;)) {
+    Future&lt;NewLimitResult&gt; candidate = shadowPool.submit(
+        () -&gt; newLimitService.calculate(snapshot));
+}</code></pre>
+<p><code>CompletableFuture.supplyAsync/runAsync</code> 必须显式传入包装后的执行器。Spring <code>@Async</code> 指定 <code>@Async(&quot;shadowExecutor&quot;)</code> 并启用异步代理。异步方法需经过 Spring 代理调用；类内自调用不会触发异步代理。TTL 在每次实际提交时捕获上下文，延后触发的回调不能假定保留最初注册时的上下文。</p>
+<p>关联上下文只放不可变的场景 ID 和关联键。SDK 禁用了新建线程时的隐式继承，所有跨线程关联都经包装后的任务传播；直接使用原线程池或 <code>new Thread</code> 不在本接入方式的传播范围内。包装器同时传播应用中其他 TTL 变量，其可变对象需要业务自行处理快照。</p>
+<p>跨 HTTP/ROCKETMQ 用 <code>ContextCarrier.inject(headers)</code> 写入专用附件，在接收端通过 <code>try (CorrelationScope scope = ContextCarrier.restore(headers))</code> 恢复。过滤器/监听器需接到实际框架入口；ThreadLocal 不会自行跨进程传播。</p>
+<p>一个入口若有多个独立限次项，需要每项单独作用域或使用含 itemId 的规则键，不能将同侧多个终态结果塞进同一个实例。</p>
+<h2 id="规则关联双边无法传上下文">规则关联：双边无法传上下文</h2>
+<p>以下字段仅演示映射方式，按业务实际 DTO 配置：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;bindingId&quot;: &quot;limit-old&quot;,
+  &quot;appId&quot;: &quot;trade-source&quot;,
+  &quot;sceneId&quot;: &quot;LIMIT_CHECK&quot;,
+  &quot;planId&quot;: &quot;limit-config&quot;,
+  &quot;runId&quot;: &quot;default&quot;,
+  &quot;side&quot;: &quot;BASELINE&quot;,
+  &quot;stage&quot;: &quot;CALCULATION&quot;,
+  &quot;correlationMode&quot;: &quot;RULE&quot;,
+  &quot;keyPaths&quot;: {
+    &quot;operation&quot;: &quot;/args/0/requestId&quot;,
+    &quot;item&quot;: &quot;/args/0/limitRuleId&quot;
+  },
+  &quot;keyTransforms&quot;: {&quot;operation&quot;: &quot;STRING&quot;},
+  &quot;resultPath&quot;: &quot;/result&quot;,
+  &quot;contextPath&quot;: &quot;/context&quot;,
+  &quot;sampleRate&quot;: 1.0
+}</code></pre>
+<p>新侧可分别映射 <code>/args/0/bizRequestNo</code> 和 <code>/args/0/ruleCode</code>，但统一名称仍是 <code>operation/item</code>。SDK 对规范化对象计算摘要。字段为空/缺失/对象值会失败并增加 captureFailed，不能生成随机键掩盖关联失败。</p>
+<p>JSON Pointer 遵循 <code>/字段/子字段</code>，不是 SpEL，不执行任意方法；<code>STRING/DECIMAL</code> 为显式键类型转换。复杂查库映射可自定义 ReconcileKeyResolver，但它只解析关联键，不做结果校验。</p>
+<h2 id="无注解-aop">无注解 AOP</h2>
+<p>在同一 reconcile.json 增加完整方法签名；以下包名需要替换成真实业务类名：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;scopes&quot;: {
+    &quot;com.example.limit.LimitFacade#check(com.example.limit.LimitInput)&quot;: &quot;LIMIT_CHECK&quot;
+  },
+  &quot;methods&quot;: {
+    &quot;com.example.limit.OldLimitService#calculate(com.example.limit.LimitInput)&quot;: {
+      &quot;binding&quot;: &quot;limit-old&quot;, &quot;timing&quot;: &quot;RETURN&quot;
+    },
+    &quot;com.example.limit.NewLimitService#calculate(com.example.limit.LimitInput)&quot;: {
+      &quot;binding&quot;: &quot;limit-new&quot;, &quot;timing&quot;: &quot;RETURN&quot;
+    }
+  }
+}</code></pre>
+<p>必须保留前述 bindings 配置。签名含参数类型以区分重载。私有方法、final 方法和同 Bean 的 this 内部调用不能依靠代理采集，需要调整调用边界或使用显式 SDK。SDK 本身不修改业务方法实现。</p>
+<h2 id="单边新增逻辑与计算依据">单边新增逻辑与计算依据</h2>
+<div class="code-label">java</div><pre tabindex="0"><code>Map&lt;String, Object&gt; evidence = new HashMap&lt;&gt;();
+evidence.put(&quot;usedTimes&quot;, usedTimesAtDecision);
+evidence.put(&quot;requestedTimes&quot;, requestedTimes);
+evidence.put(&quot;limitTimes&quot;, configuredLimitAtDecision);
+
+collector.capture(&quot;limit-new&quot;, new Object[0], actualResult,
+                  evidence, null, stableEventId);</code></pre>
+<p>平台按 <code>/results/CANDIDATE/evidence/usedTimes</code> 等路径取值。若直接用 AOP 采集，可把 <code>contextPath</code> 配成 <code>/args/0</code> 的必要快照或其子字段；生产只保留必要依据，避免整个请求携带无关敏感信息。</p>
+<h2 id="写入结果与事务">写入结果与事务</h2>
+<div class="code-label">java</div><pre tabindex="0"><code>@ReconcileCapture(binding = &quot;limit-committed&quot;, timing = CaptureTiming.AFTER_COMMIT)
+public PersistResult apply(...) { ... }</code></pre>
+<p>此绑定的 stage 配为 COMMITTED。切面方法返回时固定快照，Spring 事务提交后才按配置投递（异步入队或同步等待），回滚不发。没有活动事务时记录 captureFailed，不把返回值冒充已提交结果。</p>
+<p>若事务与采集在同一方法，事务 Advisor 必须在外层，例如 <code>@EnableTransactionManagement(order = 0)</code>，本采集 Advisor order 为 100。也可让外层事务方法调用独立采集 Bean。客户端不提供 Outbox 或消息表，默认提交后使用内存队列发送。可选开启 <a href="file-buffer.html">文件缓冲</a>，提交后同步落盘再后台补传；业务提交与落盘之间仍有崩溃漏报窗口。单轮发送按配置有限重试或降级；文件模式保留未确认数据并继续后续轮次补传，不进行客户端消息落库和扫表补发。</p>
+<h2 id="消息和查询接入">消息和查询接入</h2>
+<p><code>BusinessIngressExamples</code> 提供可编译示例。RULE 模式从消息/记录提取关联键，消息重投必须复用原始 eventId，并配置 <code>observedAtPath</code>（例如 <code>/args/0/eventTime</code>）读取消息中稳定的 Unix 毫秒时间；结果和依据也必须保持不变。否则重新采集得到的新时间会使同一个事件内容冲突。查询回填使用“批次+记录标识+侧”的稳定事件标识。</p>
+<p>Collector.capture 对未采样请求返回 true，不代表发生发送。已采样请求在默认 ASYNC 模式下返回 true 表示本地接收，不表示平台落库；SYNC 或 CALLER_RUNS 实际执行时返回 true 表示收到传输确认。ROCKETMQ 的确认仍不等于平台落库。已有业务消息若要求消费 ACK 与平台落库一致，消费线程直接调用 EvidenceTransport.send 并确认 ACCEPTED/DUPLICATE 后再 ACK；选择 ROCKETMQ 转发时 Broker 确认也只是下一跳接收。不能把本地排队成功当作端到端可靠确认。</p>
+<h2 id="采样异常与容量">采样、异常与容量</h2>
+<ul><li>双边绑定的 appId/sceneId/planId/runId/stage、关联键和 sampleRate 必须一致，side 分别配置。</li><li>SDK 按稳定关联键确定性采样，灰度采用哪套业务结果由使用方流量逻辑决定，SDK 不自动切换业务。</li><li>默认 ASYNC + DROP_AND_COUNT：编排队列满时返回 false，增加 dropped 和 failed；可以配置 CALLER_RUNS，由提交线程执行投递编排并等待结果。</li><li>采集根及完整事件默认各不超过 1 MiB、嵌套不超过 32 层，可调低上限。超限整条拒绝；最大重试次数和投递等待时间均有限，失败记录指标，不输出业务 payload。</li><li>入口声明可通过平台 <code>/cases/open</code> 完成，用于检测全部结果缺失；当前 AOP 默认只上报结果，没有自动发送入口声明。未声明且两边都没上报的平台无法发现该样本。</li><li>指标：queued 本地排队、delivered 通道确认、failed 最终丢弃、fallback 降级次数、captureFailed 采集/关联失败。将这些计数接到使用方现有监控。</li></ul>
+<h2 id="上报模式与线程池策略">上报模式与线程池策略</h2>
+<p>配置放在 <code>reconcile.json</code> 顶层。普通 Spring XML、Java 配置、Spring Boot 使用同一套字段；工作台“样例与采集配置 → 采集隔离与上报”可以配置并生成它们。旧配置缺少这些字段时采用默认值。</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;deliveryMode&quot;: &quot;ASYNC&quot;,
+  &quot;overflowPolicy&quot;: &quot;DROP_AND_COUNT&quot;,
+  &quot;workerThreads&quot;: 2,
+  &quot;queueCapacity&quot;: 1024,
+  &quot;sendAttempts&quot;: 3,
+  &quot;sendTimeoutMs&quot;: 3000,
+  &quot;maxSnapshotBytes&quot;: 1048576,
+  &quot;maxSnapshotDepth&quot;: 32,
+  &quot;shutdownTimeoutMs&quot;: 10000
+}</code></pre>
+<p>以上仅展示投递配置，实际文件保留既有 <code>bindings</code>、<code>methods</code>、<code>scopes</code>。</p>
+<div class="table-wrap"><table><thead><tr><th>配置项</th><th>含义与范围</th></tr></thead><tbody><tr><td>deliveryMode</td><td>ASYNC：默认，后台等待发送确认；SYNC：提交线程等待发送确认</td></tr><tr><td>overflowPolicy</td><td>仅 ASYNC 编排队列满时生效。DROP_AND_COUNT：丢弃并计数；CALLER_RUNS：提交线程执行编排并等待结果</td></tr><tr><td>workerThreads</td><td>编排池、传输隔离池各自的固定线程数，1～64；SYNC 不创建编排工作线程</td></tr><tr><td>queueCapacity</td><td>两个池各自的队列容量，1～100000</td></tr><tr><td>sendAttempts</td><td>最多尝试次数，1～10，首次发送包含在内；同一 eventId 重试使用独立快照</td></tr><tr><td>sendTimeoutMs</td><td>开始投递编排后的总等待预算，1～60000ms；包含传输池排队、调用、重试和退避，不含前面的快照和异步编排队列等待</td></tr><tr><td>maxSnapshotBytes</td><td>采集根或完整事件序列化的 UTF-8 上限，1024～1048576 字节；达到上限不截断，超限拒绝</td></tr><tr><td>maxSnapshotDepth</td><td>序列化对象/数组层数上限，4～128，包含包装层</td></tr><tr><td>shutdownTimeoutMs</td><td>关闭时编排队列排空预算，0～60000ms；之后取消剩余任务并计数</td></tr></tbody></table></div>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-sdk-1-9c928fce0afe.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-sdk-1-9c928fce0afe.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+    A[业务方法执行一次] --&gt; B[返回时固定关联键和结果快照]
+    B --&gt; C{上报时机}
+    C --&gt;|RETURN| D{deliveryMode}
+    C --&gt;|AFTER_COMMIT| T[事务提交回调]
+    T --&gt; D
+    C --&gt;|事务回滚或方法失败| X[不发送提交结果]
+    D --&gt;|SYNC| S[提交线程编排并等待]
+    D --&gt;|ASYNC| Q{编排池能否接受}
+    Q --&gt;|能| W[后台线程编排]
+    Q --&gt;|队列满| P{overflowPolicy}
+    P --&gt;|DROP_AND_COUNT| F[丢弃并计数 返回 false]
+    P --&gt;|CALLER_RUNS| S
+    W --&gt; N[有界传输池 执行 RocketMQ / HTTP]
+    S --&gt; N
+    N --&gt; R[确认成功 / 失败 / 总等待超时]
+    R --&gt; M[更新投递指标]</code></pre></details>
+<p><code>CALLER_RUNS</code> 中的“调用线程”通常是业务请求线程，也可能是事务提交回调或消息消费线程，不特指 Java main 线程。SYNC 和 CALLER_RUNS 均会增加该线程耗时。底层阻塞网络调用仍在传输隔离池；该池饱和直接拒绝并计数，不继续退回业务线程执行网络调用。</p>
+<p>Java 配置方式：使用方提供 <code>CollectionOptions</code> Bean；XML 导入 <code>META-INF/reconcile/collection.xml</code> 读取同一 Bean；Boot 可以使用相同 Bean，也可以通过 <code>reconcile.config</code> 指向统一 JSON 文件。这里没有新增 YAML 字段绑定或运行中动态改池能力，修改配置后重建容器/发送器生效。</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Bean
+public CollectionOptions collectionOptions() throws IOException {
+    CollectionOptions options = CollectionOptionsLoader.load(
+        new ClassPathResource(&quot;reconcile.json&quot;));
+    options.deliveryMode = DeliveryOptions.DeliveryMode.ASYNC;
+    options.overflowPolicy = DeliveryOptions.OverflowPolicy.CALLER_RUNS;
+    options.workerThreads = 4;
+    options.queueCapacity = 2048;
+    return options;
+}</code></pre>
+<h3 id="业务隔离与时间边界">业务隔离与时间边界</h3>
+<ul><li>AOP 保护采集准备、采集执行和上下文关闭中的普通运行时异常；保留业务原返回对象与原异常。JVM 致命错误不作吞掉承诺。</li><li>快照必须在业务方法返回时固定，不能把可变入参和返回对象留给后台读取。默认异步隔离的是投递；采集序列化仍有业务线程开销。</li><li>采样为 0 直接跳过；CONTEXT 模式先按关联键采样再序列化。RULE 模式需要先固定有界采集根以解析关联字段，再做采样，同时兼容自定义解析器读取根内其他字段。</li><li>字节限制覆盖整个 args/result/context 采集根和完整事件，深度/字节超限拒绝，未额外提供集合元素数限额。Getter 自身的耗时不受发送预算控制，采集对象应使用已计算好的普通 DTO，避免 getter 内查库或触发懒加载。</li><li>发送超时停止等待并请求取消，不保证强制终止忽略中断的网络客户端，也不代表远端没有接收。不立即以新任务重试该超时事件；配置 RocketMQ/HTTP 原生超时，保证被占用的传输线程最终释放。</li><li>双池均有界，但 CALLER_RUNS/SYNC 的并发调用者仍由宿主应用管理。传输池耗尽会产生 transportRejected。默认异步、队列满丢弃优先保护业务请求耗时。</li><li>关闭后的新请求始终拒绝，不触发 CALLER_RUNS。关闭超时会中断仍在执行的任务，未开始的编排任务计入 failed；不承诺在进程退出前全部送达。</li></ul>
+<h3 id="监控字段">监控字段</h3>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>含义</th></tr></thead><tbody><tr><td>queued</td><td>成功提交到异步编排池的数量，包含直接分配工作线程的事件，不等于平台接收</td></tr><tr><td>synchronous / callerRuns</td><td>显式同步次数 / 异步满队列回退次数，不代表成功</td></tr><tr><td>delivered</td><td>编排器在预算内收到传输确认的事件数量</td></tr><tr><td>failed</td><td>投递未确认总数，包含拒绝、超时、重试失败和投递快照失败；不含未采样与 prepare 阶段采集失败</td></tr><tr><td>dropped</td><td>编排队列满后丢弃数量，failed 的子集</td></tr><tr><td>timedOut</td><td>编排等待预算耗尽数量，failed 的子集；远端可能已接收</td></tr><tr><td>transportRejected / closedRejected</td><td>传输隔离池拒绝 / 关闭后拒绝数量，failed 的子集</td></tr><tr><td>captureFailed / snapshotRejected</td><td>采集失败 / 其中字节或深度超限数量；不能和 failed 简单求和</td></tr><tr><td>sampledOut</td><td>正常未采样数量</td></tr><tr><td>fallback</td><td>使用备用通道次数，沿用原有降级通道统计</td></tr><tr><td>queueSize() / activeTransportCount()</td><td>当前编排队列长度 / 当前执行传输调用数，区分排队和客户端持续占用</td></tr></tbody></table></div>
+<p>采集丢弃率、超时率和缺边率一起观察。自动 AOP 不把 publish 返回值抛给业务；需要从 SDK 指标发现上报缺口，不能只看平台 DIFF 数量。</p>
+<p>消息实现及部署以 <a href="rocketmq.html">RocketMQ 接入</a> 为准，包含原生客户端、定时消息、确认语义及 HTTP 降级。</p>
+<p>OpenFeign、六种 RPC 的独立客户端/服务端模块与租户隔离部署见 <a href="transports-tenancy.html">多协议接入与租户隔离</a>。</p><nav class="reading-links" aria-label="继续阅读"><a href="low-intrusion.html">上一篇：低侵入数据采集</a><a href="quick-onboarding.html">下一篇：向导与统一客户端</a></nav><footer>来源：docs/SDK接入.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

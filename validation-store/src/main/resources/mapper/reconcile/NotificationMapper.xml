@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.reconcile.store.mapper.NotificationMapper">
+<select id="subscription" resultType="io.reconcile.api.model.NotificationModels$Subscription">SELECT subscription_id,app_id,scene_id,title,channel_ref,target_digest,event_types,window_ms,enabled,revision,updated_by,updated_at FROM notification_subscription WHERE subscription_id=#{id}</select>
+<select id="lockSubscription" resultType="io.reconcile.api.model.NotificationModels$Subscription">SELECT subscription_id,app_id,scene_id,title,channel_ref,target_digest,event_types,window_ms,enabled,revision,updated_by,updated_at FROM notification_subscription WHERE subscription_id=#{id} FOR UPDATE</select>
+<select id="subscriptions" resultType="io.reconcile.api.model.NotificationModels$Subscription">SELECT subscription_id,app_id,scene_id,title,channel_ref,target_digest,event_types,window_ms,enabled,revision,updated_by,updated_at FROM notification_subscription WHERE app_id=#{app} AND scene_id=#{scene} ORDER BY subscription_id</select>
+<insert id="insertSubscription">INSERT INTO notification_subscription(subscription_id,app_id,scene_id,title,channel_ref,target_digest,event_types,window_ms,enabled,revision,updated_by,updated_at) VALUES(#{subscriptionId},#{appId},#{sceneId},#{title},#{channelRef},#{targetDigest},#{eventTypes},#{windowMs},#{enabled},#{revision},#{updatedBy},#{updatedAt})</insert>
+<update id="updateSubscription">UPDATE notification_subscription SET title=#{title},channel_ref=#{channelRef},target_digest=#{targetDigest},event_types=#{eventTypes},window_ms=#{windowMs},enabled=#{enabled},revision=#{revision},updated_by=#{updatedBy},updated_at=#{updatedAt} WHERE subscription_id=#{subscriptionId}</update>
+<insert id="insertDelivery">INSERT INTO notification_delivery(delivery_id,subscription_id,subscription_revision,app_id,scene_id,channel_ref,target_digest,event_type,resolution,window_end,event_count,first_at,last_at,sealed,delivered_at,created_at) VALUES(#{deliveryId},#{subscriptionId},#{subscriptionRevision},#{appId},#{sceneId},#{channelRef},#{targetDigest},#{eventType},#{resolution},#{windowEnd},#{eventCount},#{firstAt},#{lastAt},#{sealed},#{deliveredAt},#{createdAt})</insert>
+<insert id="insertEvent">INSERT INTO notification_event(event_id,delivery_id,case_id,event_seq,source_key,status,resolution,occurred_at) VALUES(#{eventId},#{deliveryId},#{caseId},#{eventSeq},#{sourceKey},#{status},#{resolution},#{occurredAt})</insert>
+<select id="lockDelivery" resultType="io.reconcile.api.model.NotificationModels$Delivery">SELECT delivery_id,subscription_id,subscription_revision,app_id,scene_id,channel_ref,target_digest,event_type,resolution,window_end,event_count,first_at,last_at,sealed,delivered_at,created_at FROM notification_delivery WHERE delivery_id=#{id} FOR UPDATE</select>
+<sql id="projection">d.*,w.state,w.attempts,w.last_error,w.available_at</sql>
+<sql id="joined">notification_delivery d LEFT JOIN durable_work w ON w.work_id=CONCAT('notify:',d.delivery_id) AND w.queue_name='NOTIFICATION'</sql>
+<select id="delivery" resultType="io.reconcile.api.model.NotificationModels$Delivery">SELECT <include refid="projection"/> FROM <include refid="joined"/> WHERE d.delivery_id=#{id}</select>
+<update id="append">UPDATE notification_delivery SET event_count=event_count+1,first_at=LEAST(first_at,#{at}),last_at=GREATEST(last_at,#{at}) WHERE delivery_id=#{id} AND sealed=FALSE</update>
+<update id="seal">UPDATE notification_delivery SET sealed=TRUE WHERE delivery_id=#{id}</update>
+<update id="delivered">UPDATE notification_delivery SET delivered_at=#{at} WHERE delivery_id=#{id}</update>
+<select id="event" resultType="io.reconcile.api.model.NotificationModels$Event">SELECT * FROM notification_event WHERE event_id=#{id}</select>
+<select id="events" resultType="io.reconcile.api.model.NotificationModels$Event">SELECT * FROM notification_event WHERE delivery_id=#{id}<if test="after != null"> AND event_id&gt;#{after}</if> ORDER BY event_id LIMIT #{limit}</select>
+<select id="list" resultType="io.reconcile.api.model.NotificationModels$Delivery" timeout="5">SELECT <include refid="projection"/> FROM <include refid="joined"/> WHERE d.app_id=#{q.appId} AND d.scene_id=#{q.sceneId} AND d.created_at&gt;=#{q.fromAt} AND d.created_at&lt;#{q.toAt}
+<if test="q.state != null">AND w.state=#{q.state}</if>
+<if test="q.beforeAt != null">AND (d.created_at&lt;#{q.beforeAt} OR (d.created_at=#{q.beforeAt} AND d.delivery_id&lt;#{q.beforeId}))</if>
+ORDER BY d.created_at DESC,d.delivery_id DESC LIMIT 51</select>
+</mapper>

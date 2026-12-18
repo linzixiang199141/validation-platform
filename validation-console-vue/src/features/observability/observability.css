@@ -1,0 +1,128 @@
+/* 结果工作区独立样式；使用本地样式和 SVG 属性，兼容当前控制台 CSP。 */
+.obs-workspace small {
+  color: #687b91;
+}
+.obs-table-wrap {
+  overflow: auto;
+}
+.obs-table-wrap table {
+  min-width: 850px;
+  width: 100%;
+}
+.obs-table-wrap td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  max-width: 320px;
+}
+.obs-id {
+  display: block;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-family: monospace;
+}
+.obs-table-wrap .obs-id {
+  max-width: 180px;
+  font-size: 11px;
+}
+.obs-line {
+  display: block;
+}
+.obs-status {
+  display: inline-block;
+  border-radius: 5px;
+  background: #edf2f8;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.obs-status[data-state="DIFF"],
+.obs-status[data-state="ERROR"],
+.obs-status[data-state="MISSING"] {
+  background: #fff0ee;
+  color: #a43d45;
+}
+.obs-status[data-state="PASS"],
+.obs-status[data-state="MATCH"] {
+  background: #eaf6ee;
+  color: #237447;
+}
+.obs-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.obs-kpis article {
+  border: 1px solid #dce5f0;
+  border-radius: 10px;
+  padding: 18px;
+  background: #f8fafd;
+}
+.obs-kpis strong {
+  display: block;
+  font-size: 30px;
+  color: #233b5b;
+  margin: 8px 0;
+}
+.obs-distribution {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.obs-distribution button {
+  text-align: left;
+  flex: 1;
+  min-width: 135px;
+}
+.obs-distribution strong {
+  display: block;
+  font-size: 24px;
+}
+.obs-sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.obs-evidence,
+.obs-check {
+  border: 1px solid #dce5f0;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+.obs-detail pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow: auto;
+  background: #f4f7fb;
+  color: #233249;
+  padding: 12px;
+  border-radius: 6px;
+}
+.obs-detail details,
+.obs-workspace details {
+  margin: 14px 0;
+}
+.obs-detail summary,
+.obs-workspace summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.obs-detail li {
+  overflow-wrap: anywhere;
+}
+.obs-chart {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+}
+@media (max-width: 850px) {
+  .obs-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .obs-sides {
+    grid-template-columns: 1fr;
+  }
+}

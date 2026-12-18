@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant P as 平台负责人
+    participant B as 业务接入方
+    participant S as 采集组件
+    participant T as 所选上报通道
+    participant V as 平台服务端
+    P->>V: 发布计划、授权身份、启用接收入口
+    B->>S: 下载采集配置，装配普通Spring或Boot
+    B->>T: 配置一个主通道，选择地址模式
+    S->>T: 固定采集事件与关联键
+    T->>V: HTTP / Feign / RPC / RocketMQ 上报
+    V->>V: 接收存储、关联比对、展示结果

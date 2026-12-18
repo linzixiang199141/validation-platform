@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>运行监控与告警 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav" open><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a aria-current="page" href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一能力与数据流">一、能力与数据流</a><a class="level-3" href="#prometheus-拉取时序">Prometheus 拉取时序</a><a class="level-3" href="#平台主动推送时序">平台主动推送时序</a><a class="level-3" href="#当前采集内容">当前采集内容</a><a class="level-2" href="#二启用与组合">二、启用与组合</a><a class="level-3" href="#spring-boot-平台配置">Spring Boot 平台配置</a><a class="level-3" href="#maven-打包与-idea">Maven 打包与 IDEA</a><a class="level-3" href="#普通-spring-spring-mvc">普通 Spring / Spring MVC</a><a class="level-3" href="#主动推送到-prometheus-collector">主动推送到 Prometheus / Collector</a><a class="level-3" href="#通道选择故障与存活检测">通道选择、故障与存活检测</a><a class="level-2" href="#三prometheusgrafanaalertmanager">三、Prometheus、Grafana、Alertmanager</a><a class="level-3" href="#抓取配置">抓取配置</a><a class="level-3" href="#指标名称与统计口径">指标名称与统计口径</a><a class="level-3" href="#对账业务指标">对账业务指标</a><a class="level-3" href="#计数流程与幂等口径">计数流程与幂等口径</a><a class="level-3" href="#看板业务口径">看板业务口径</a><a class="level-3" href="#看板配置">看板配置</a><a class="level-3" href="#告警与通知">告警与通知</a><a class="level-2" href="#四apache-skywalking">四、Apache SkyWalking</a><a class="level-3" href="#agent-与平台启动">Agent 与平台启动</a><a class="level-3" href="#oap-聚合与告警">OAP 聚合与告警</a><a class="level-2" href="#五验证与边界">五、验证与边界</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 部署与运维</div><p class="page-summary">Prometheus/Grafana/Alertmanager 和 SkyWalking 的接入配置。</p><h1 id="监控平台接入">监控平台接入</h1>
+<h2 id="一能力与数据流">一、能力与数据流</h2>
+<p>平台提供 Prometheus 拉取、OTLP/HTTP 主动推送及 Apache SkyWalking 三种后端，可以单选或组合。Prometheus 接收拉取或 OTLP 数据后，Grafana 和 Alertmanager 继续承担展示及告警。业务应用仍通过已有 SDK、HTTP、RPC 或 RocketMQ 上报对账数据，无需因平台增加监控而修改采集方式。</p>
+<div class="table-wrap"><table><thead><tr><th>模块</th><th>职责</th><th>依赖与启用</th></tr></thead><tbody><tr><td><code>validation-monitoring-api</code></td><td>通用后端 SPI、插件发现、复合注册表与生命周期</td><td>普通 Java / Spring 可用，无 Boot 依赖</td></tr><tr><td><code>validation-monitoring-prometheus</code></td><td>指标导出，供 Prometheus 拉取</td><td>平台默认打包；开关默认关闭</td></tr><tr><td><code>validation-monitoring-otlp</code></td><td>官方 OpenTelemetry 桥接，后台 OTLP/HTTP 主动发送</td><td>平台默认打包；显式选择 OTLP 后才启动线程</td></tr><tr><td><code>validation-monitoring-skywalking</code></td><td>官方 Micrometer toolkit 将指标交给 Agent</td><td>按 profile 引入，必须加载 Agent</td></tr><tr><td><code>validation-server.monitoring</code></td><td>统一埋点目录、业务调用统计、抓取鉴权与 Spring 装配</td><td>所有入口共享一套实例</td></tr></tbody></table></div>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-monitoring-1-53c391d06ddb.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-monitoring-1-53c391d06ddb.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant B as 业务系统
+    participant P as 对账平台
+    participant M as 内存指标与通用适配层
+    participant PR as Prometheus
+    participant G as Grafana
+    participant A as Alertmanager
+    participant S as SkyWalking Agent
+    participant O as OAP与SkyWalking UI
+    B-&gt;&gt;P: HTTP/RPC/RocketMQ上报数据
+    P-&gt;&gt;P: 幂等入库、规则执行、提交结果
+    P-&gt;&gt;M: 记录次数、耗时、重试与已提交结果变更
+    PR-&gt;&gt;M: 携带独立凭据抓取 /internal/prometheus
+    M--&gt;&gt;PR: 进程内运行指标
+    G-&gt;&gt;PR: 查询运行看板
+    PR-&gt;&gt;A: 规则命中，进入分组与抑制流程
+    M-&gt;&gt;S: 同一次打点交给官方Meter适配器
+    S-&gt;&gt;O: Agent周期异步发送
+    O-&gt;&gt;O: MAL聚合、看板、告警规则</code></pre></details>
+<p>运行指标属于平台运维数据，对账明细和处理状态仍由平台数据库与结果页面管理。<code>result_changes</code> 统计已提交的状态变更，同一实例可多次计数，不能当作当前异常数、去重业务量或准确差异率。监控数据不能代替对账结果持久化。</p>
+<h3 id="prometheus-拉取时序">Prometheus 拉取时序</h3>
+<p>选择 <code>PROMETHEUS</code> 时，由 Prometheus 定时发起 HTTP 请求，平台只读取内存中的聚合指标；Grafana 查询 Prometheus。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-monitoring-2-47c46983bf78.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-monitoring-2-47c46983bf78.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant B as 对账处理线程
+    participant M as 内存指标
+    participant H as 平台指标接口
+    participant P as Prometheus
+    participant G as Grafana
+    B-&gt;&gt;M: 更新计数和耗时
+    Note over B,M: 业务线程不发送监控网络请求
+    loop 每个抓取周期
+        P-&gt;&gt;H: GET /internal/prometheus，携带令牌
+        H-&gt;&gt;M: 读取当前指标快照
+        M--&gt;&gt;H: Counter、Gauge、Histogram
+        H--&gt;&gt;P: 返回指标文本
+        P-&gt;&gt;P: 存储时间序列，计算告警
+    end
+    G-&gt;&gt;P: PromQL 查询指定时间范围
+    P--&gt;&gt;G: 返回趋势与统计</code></pre></details>
+<h3 id="平台主动推送时序">平台主动推送时序</h3>
+<p>选择 <code>OTLP</code> 时，由平台独立后台线程定时发送快照。接收端可直接使用 Prometheus，也可以使用 Collector 转发；两个地址选一个。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-monitoring-3-a621480363ec.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-monitoring-3-a621480363ec.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant B as 对账处理线程
+    participant M as 内存指标
+    participant E as OTLP 后台发送器
+    participant R as Prometheus 或 Collector
+    B-&gt;&gt;M: 更新计数和耗时
+    Note over B,M: 业务线程不等待上报完成
+    loop 每个推送周期
+        E-&gt;&gt;M: 采集累计指标和当前心跳
+        M--&gt;&gt;E: 返回指标快照
+        E-&gt;&gt;R: POST OTLP/HTTP Protobuf
+        alt 接收成功
+            R--&gt;&gt;E: 成功响应
+        else 网络异常或接收失败
+            R--&gt;&gt;E: 错误或等待超时
+            E-&gt;&gt;E: 可重试错误进行有界重试
+            Note over M,E: 后续周期继续采集累计值，Gauge 中间值不补发
+        end
+    end
+    Note over M,R: 进程宕机可能丢失未发送指标，精确账目以数据库为准</code></pre></details>
+<h3 id="当前采集内容">当前采集内容</h3>
+<div class="table-wrap"><table><thead><tr><th>内容</th><th>维度与口径</th></tr></thead><tbody><tr><td>调用次数</td><td>证据接收、登记实例、报告、查询、处理、任务执行；成功/重复/冲突/忙/拒绝/错误</td></tr><tr><td>调用耗时与并发</td><td>按固定操作分类，包含存储耗时</td></tr><tr><td>后台任务与消息</td><td>执行成功/重试/死信，到期检查、内部消息发送与消费重试</td></tr><tr><td>结果变更</td><td>WAIT、MATCH、PASS、DIFF、MISSING、UNCOMPARABLE、ERROR、OBSERVED；仅提交后计数</td></tr><tr><td>对账业务</td><td>去重实例/数据侧、收齐、超时、迟到补齐、任务报告、规则结果、完成结论、问题处理及阶段耗时</td></tr><tr><td>租户拒绝</td><td>只使用部署预先配置的租户标签，不接受任意用户输入</td></tr></tbody></table></div>
+<p>不把 caseId、eventId、matchKey、traceId、原始报文或异常文本放入指标标签。指标抓取不扫描数据库；网络发送由监控系统抓取、OTLP 后台发送器或 Agent 异步承担。进程重启会重置内存计数，宕机窗口可能缺失运行指标。</p>
+<h2 id="二启用与组合">二、启用与组合</h2>
+<h3 id="spring-boot-平台配置">Spring Boot 平台配置</h3>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    monitoring:
+      enabled: true
+      backends: [PROMETHEUS, SKYWALKING]
+      token: ${VALIDATION_MONITORING_TOKEN}</code></pre>
+<ul><li>仅 Prometheus：<code>backends: [PROMETHEUS]</code>，设置至少 32 字符的独立令牌。</li><li>仅 SkyWalking：<code>backends: [SKYWALKING]</code>，不需要监控令牌，Prometheus 路径返回 404。</li><li>主动推送：<code>backends: [OTLP]</code>，配置 <code>push.endpoint</code> 和唯一 <code>push.instance-id</code>；无需拉取 token。</li><li>拉取加推送：<code>backends: [PROMETHEUS, OTLP]</code>，需要拉取 token 及推送配置。</li><li>多后端：还可加入 SKYWALKING，一次埋点分别交给各后端。</li><li>全部关闭：<code>enabled: false</code>；不创建监控后端，也不校验插件可用性。</li></ul>
+<p>环境变量 <code>VALIDATION_MONITORING_ENABLED=true</code>、<code>VALIDATION_MONITORING_BACKENDS=PROMETHEUS,SKYWALKING</code> 与上述配置等价。配置在启动时读取，调整后重启应用。选了未打包的插件、拼错后端名称、缺少 SkyWalking Agent，均会明确启动失败。</p>
+<h3 id="maven-打包与-idea">Maven 打包与 IDEA</h3>
+<div class="code-label">bash</div><pre tabindex="0"><code># 默认包带 Prometheus；此 profile 额外打包 SkyWalking 适配器。
+mvn -s config/maven-settings.xml -pl validation-server-distribution -am \
+  -Pmonitoring-skywalking -DskipTests package</code></pre>
+<p>IDEA 启动 <code>ServerApplication</code> 时，先在 Maven 面板勾选 <code>monitoring-skywalking</code> 并重新导入，再配置 JVM 的 <code>-javaagent</code>。profile 只引入依赖；运行开关仍需显式打开。默认部署不需要安装 SkyWalking Agent。</p>
+<h3 id="普通-spring-spring-mvc">普通 Spring / Spring MVC</h3>
+<p>三个监控适配模块都不依赖 Boot。以下 Bean 可放进已有平台 Spring 配置中：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Configuration
+public class MonitoringConfiguration {
+    @Bean(destroyMethod = &quot;close&quot;)
+    public PlatformMetrics platformMetrics() {
+        return new PlatformMetrics(MonitoringBackends.open(
+                Arrays.asList(&quot;PROMETHEUS&quot;, &quot;SKYWALKING&quot;)));
+    }
+
+    @Bean(name = &quot;prometheusMetricsFilter&quot;)
+    public PrometheusMetricsFilter prometheusMetricsFilter(
+            PlatformMetrics metrics, Environment env) {
+        return new PrometheusMetricsFilter(metrics,
+                env.getRequiredProperty(&quot;validation.server.monitoring.token&quot;));
+    }
+}</code></pre>
+<p>代码类型分别位于 <code>io.reconcile.monitoring.MonitoringBackends</code>、<code>io.reconcile.server.monitoring</code> 和 Spring 标准包。使用 <code>DelegatingFilterProxy</code> 将 <code>prometheusMetricsFilter</code> 注册在业务认证过滤器之前；过滤器内部只匹配专用路径。将同一 <code>PlatformMetrics</code> 注入平台 <code>ValidationService.setOperationalMetrics</code>；多租户通过 <code>TenantResources.setOperationalMetrics</code> 向各服务及 Worker 传递，并将同一实例交给 <code>TenantRegistry</code>。现有 Boot 平台已完成这些装配，无需再建第二套 Bean。</p>
+<p>适配器本身可用 <code>MonitoringBackends.open(types, factories)</code> 显式工厂方式装配，不依赖 Spring 扫包。新增监控厂商实现 <code>MonitoringBackendFactory</code> 与 <code>MonitoringBackend</code>，在 <code>META-INF/services/io.reconcile.monitoring.spi.MonitoringBackendFactory</code> 登记工厂即可；核心业务埋点不变。</p>
+<h3 id="主动推送到-prometheus-collector">主动推送到 Prometheus / Collector</h3>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    monitoring:
+      enabled: true
+      backends: [OTLP]
+      push:
+        endpoint: http://127.0.0.1:9090/api/v1/otlp/v1/metrics
+        instance-id: reconcile-node-01
+        service-name: reconcile-platform
+        interval: 15s
+        timeout: 5s
+        # 若接收端认证由代理负责，可传自定义请求头：
+        # headers:
+        #   Authorization: ${OTLP_AUTHORIZATION}</code></pre>
+<p>环境变量支持 <code>VALIDATION_MONITORING_BACKENDS=OTLP</code>、<code>VALIDATION_MONITORING_PUSH_ENDPOINT</code>、<code>VALIDATION_MONITORING_PUSH_INSTANCE_ID</code>、<code>VALIDATION_MONITORING_PUSH_SERVICE_NAME</code>、<code>VALIDATION_MONITORING_PUSH_INTERVAL</code>、<code>VALIDATION_MONITORING_PUSH_TIMEOUT</code>。地址从平台所在机器解析，容器不可误填宿主 <code>127.0.0.1</code>。</p>
+<p>直连使用 Prometheus 完整指标路径 <code>/api/v1/otlp/v1/metrics</code>；经 Collector 使用 <code>/v1/metrics</code>。普通 Java/Spring 显式 SPI 装配见 <a href="monitoring-otlp.html">OTLP 模块</a>。不采用 Pushgateway，也不将逐业务事件同步发往监控服务器。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-monitoring-4-f200611498f1.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-monitoring-4-f200611498f1.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart LR
+    A[对账业务与提交回调] --&gt; M[Micrometer 内存指标]
+    P[Prometheus] --&gt;|PROMETHEUS：HTTP拉取| M
+    M --&gt;|OTLP：后台周期发送| C[Collector 可选]
+    C --&gt;|OTLP转发| P
+    M --&gt;|OTLP也可直连| P
+    G[Grafana选择拉取或推送通道] --&gt;|PromQL查询| P
+    P --&gt; N[Alertmanager]</code></pre></details>
+<p>Prometheus 侧使用 <code>deploy/monitoring/prometheus-otlp.yml</code>，并开启接收器：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>prometheus --config.file=prometheus-otlp.yml --web.enable-otlp-receiver</code></pre>
+<p>模板基于 Prometheus 3.5.0，明确配置 <code>otlp.translation_strategy: UnderscoreEscapingWithSuffixes</code>，保持 Counter <code>_total</code>、Timer <code>_seconds</code> 和直方图 <code>_bucket</code> 名称。资源 <code>service.name</code> 映射为 job，<code>service.instance.id</code> 映射为 instance；默认服务名 <code>reconcile-platform</code> 对应已有面板。修改服务名时同步修改看板和告警 job 筛选。</p>
+<h3 id="通道选择故障与存活检测">通道选择、故障与存活检测</h3>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>平台 backends</th><th>网络方向</th><th>抓取入口</th></tr></thead><tbody><tr><td>拉取</td><td>PROMETHEUS</td><td>Prometheus → 对账平台</td><td>开放，要求独立 token</td></tr><tr><td>推送</td><td>OTLP</td><td>对账平台 → Collector/Prometheus</td><td>关闭，无需 token</td></tr><tr><td>两者同时</td><td>PROMETHEUS, OTLP</td><td>两条路径同时工作</td><td>开放，要求独立 token</td></tr></tbody></table></div>
+<p>Grafana 顶部新增“采集通道”单选；拉取兼容原来没有 <code>monitoring_transport</code> 标签的历史数据，推送选择 PUSH。不能将两份相同业务事实直接相加。原 <code>platform-alerts.yml</code> 只选拉取通道，<code>platform-alerts-push.yml</code> 只选推送通道；同时接入时选定一份主业务告警模板。</p>
+<p>纯推送没有平台 scrape target，因此不能使用平台 <code>up == 0</code> 判断故障。心跳 <code>reconcile_platform_monitoring_heartbeat</code> 为指标采集时的平台 Unix 秒时间；使用 <code>time() - 心跳</code> 判断过期，<code>absent_over_time(...[5m])</code> 判断整个平台长期无数据/从未接通。单个节点在多节点中永久消失还需按部署预期节点配置逐实例 absent，无法凭已消失的指标自动推导节点清单。平台与监控机器需保持时钟同步。</p>
+<p>发送器使用累计 Counter/Histogram、独立后台周期和有界超时；瞬时故障下一周期可发送进程内仍保留的累计量，不创建客户端消息表。服务进程宕机仍可能丢失未发送指标；Gauge 中间波动也不能补回。故障期间不能将没有新告警误判为没有新差异。</p>
+<p>Collector 示例在 <code>deploy/monitoring/otel-collector.yml</code>：部署 Contrib 发行版并给 <code>file_storage</code> 挂持久卷，设置 <code>PROMETHEUS_OTLP_ENDPOINT</code> 为完整 Prometheus 接收 URL。发送队列有限、重试有截止；可缓解已进入 Collector 队列后的网络/重启风险，不保证业务数据零丢失。业务精确统计仍依赖平台持久结果。模板不默认配置人员通知或公共网络认证，接部署现有 TLS/认证代理。</p>
+<h2 id="三prometheusgrafanaalertmanager">三、Prometheus、Grafana、Alertmanager</h2>
+<h3 id="抓取配置">抓取配置</h3>
+<p><code>deploy/monitoring/prometheus.yml</code> 配置 15 秒抓取、固定 job <code>reconcile-platform</code>、规则文件及 Alertmanager 地址。将监控令牌写入部署密钥文件 <code>/etc/prometheus/secrets/reconcile-monitoring-token</code>，内容与平台配置相同。</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>curl -H &quot;Authorization: Bearer ${VALIDATION_MONITORING_TOKEN}&quot; \
+  http://127.0.0.1:9080/internal/prometheus
+
+promtool check config /etc/prometheus/prometheus.yml
+promtool check rules /etc/prometheus/platform-alerts.yml
+amtool check-config /etc/alertmanager/alertmanager.yml</code></pre>
+<p>平台端点与业务 API 共用监听端口。无凭据返回 401，非 GET 返回 405，未选该后端返回 404；监控令牌不能用于平台管理或业务接口。跨机器使用部署层 TLS 和访问控制。容器中的 <code>127.0.0.1</code> 指容器自身，抓取地址与 Alertmanager 地址必须改为实际可达地址。多实例逐一抓取，避免只抓负载均衡地址导致计数跳变。</p>
+<h3 id="指标名称与统计口径">指标名称与统计口径</h3>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>标签</th><th>含义</th></tr></thead><tbody><tr><td><code>reconcile_platform_operations_total</code></td><td>operation、outcome</td><td>服务调用完成次数；SUCCESS / DUPLICATE / CONFLICT / BUSY / REJECTED / ERROR</td></tr><tr><td><code>reconcile_platform_operation_duration_seconds</code></td><td>operation、le</td><td>接收、报告、查询、分析、执行耗时的固定桶与 sum/count；包含该操作内的数据库访问</td></tr><tr><td><code>reconcile_platform_inflight</code></td><td>operation</td><td>当前执行中调用数，成功和失败都会释放</td></tr><tr><td><code>reconcile_platform_result_changes_total</code></td><td>status</td><td>已提交结果变更次数；包括 WAIT/MATCH/PASS/DIFF/MISSING/ERROR 等</td></tr><tr><td><code>reconcile_platform_work_total</code></td><td>event</td><td>内部调度消息发送/消费成功与重试、数据库任务重试/死信、到期检查、轮询异常</td></tr><tr><td><code>reconcile_platform_tenant_rejections_total</code></td><td>tenant</td><td>启动时已配置租户的本节点配额拒绝次数，执行 SQL 前计数</td></tr></tbody></table></div>
+<p>固定 operation 包括 EVIDENCE、OPEN_CASE、REPORT、QUERY_CASE、QUERY_FINDING、HANDLE_FINDING、RESULT_LIST、RESULT_DETAIL、RESULT_ANALYSIS、DISPATCH。状态码 409 归为 CONFLICT，但还可能表示场景状态冲突，不应把所有 409 都解释成事件编号冲突。</p>
+<p>关键约束：</p>
+<ul><li>抓取只读取私有内存指标，不调用原 <code>POST /metrics</code> 的数据库 COUNT。</li><li>成功、重复、冲突在事务入口返回后计数；结果变更用事务提交回调计数，失败回滚不计成功。</li><li>同一个实例可能先 WAIT、后 MISSING、再 PASS；变更计数不能当作当前差异实例数或差异率。</li><li>进程重启会重置运行计数；事务提交到更新内存之间崩溃可能缺一笔运行指标。精确账目以持久结果为准。</li><li>DISPATCH 是一次执行尝试的耗时，包含已完成任务的幂等跳过；不等于纯规则计算耗时。</li><li>不加入 eventId、caseId、matchKey、traceId、用户输入、错误消息等高基数标签；场景级业务分析查询平台数据。</li><li>证据指标从进入 ValidationService 开始；网络断开、签名认证失败等发生在此之前，不计入 EVIDENCE。Broker 消费积压、客户端丢弃和 JVM/连接池监控尚需补接。</li></ul>
+<h3 id="对账业务指标">对账业务指标</h3>
+<p>业务指标由 <code>validation-server</code> 的 <code>BusinessMetrics</code> 集中定义，复用同一监控开关和所选监控后端。无需使用方补写打点、增加数据库表或改采集 SDK。以下为 Prometheus 名称；SkyWalking Counter 去掉 <code>_total</code>，Timer 单位改为毫秒。</p>
+<p><strong>数据接收与收齐</strong>（标签 <code>validation_type</code>：PAIR_COMPARE / SINGLE_VALIDATE / OBSERVE_ONLY）：</p>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>具体含义</th></tr></thead><tbody><tr><td><code>reconcile_business_case_created_total</code></td><td>新实例首次落库数量，含 <code>openCase</code> 先声明的实例</td></tr><tr><td><code>reconcile_business_evidence_accepted_total</code></td><td>实例每侧首次成功落库数量；相同事件重投、换 eventId 重发相同侧都不增加</td></tr><tr><td><code>reconcile_business_evidence_execution_error_total</code></td><td>首次接收的数据侧携带 <code>executionError</code> 的数量</td></tr><tr><td><code>reconcile_business_evidence_late_total</code></td><td>首次入库时已超过实例等数截止时间的数据侧数量，以平台时钟判断</td></tr><tr><td><code>reconcile_business_case_ready_total</code></td><td>第一次收齐计划所有侧的实例数；单边校验收到唯一必需侧也算收齐</td></tr><tr><td><code>reconcile_business_case_ready_late_total</code></td><td>首次收齐晚于截止时间的实例数，不依赖到期检查是否已经执行</td></tr><tr><td><code>reconcile_business_case_timeout_total</code></td><td>到期检查首次将实例判为 MISSING 的数量；全部缺失也支持，但必须事先声明实例</td></tr><tr><td><code>reconcile_business_missing_sides_total</code></td><td>首次判 MISSING 时缺失的数据侧总数；一个实例缺两侧增加 2</td></tr><tr><td><code>reconcile_business_case_late_recovery_total</code></td><td>已判 MISSING 的实例后来收齐所有侧的数量；恢复收齐不等于校验通过</td></tr></tbody></table></div>
+<p><strong>校验任务与结果</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>标签</th><th>具体含义</th></tr></thead><tbody><tr><td><code>reconcile_business_task_created_total</code></td><td>validation_type</td><td>首次创建任务数；一个实例可有多个执行器任务</td></tr><tr><td><code>reconcile_business_task_reported_total</code></td><td>validation_type</td><td>首份完整、鉴权及摘要校验通过的报告数量</td></tr><tr><td><code>reconcile_business_task_timeout_total</code></td><td>validation_type</td><td>到期检查首次将任务标为 TIMEOUT；时限包含排队、执行、报告传输，不能解释为纯规则运行超时</td></tr><tr><td><code>reconcile_business_task_report_late_total</code></td><td>validation_type</td><td>首份报告到达晚于任务截止时间，无需等待到期检查</td></tr><tr><td><code>reconcile_business_task_late_recovery_total</code></td><td>validation_type</td><td>已 TIMEOUT 的任务收到首份合法报告；重投不重复计</td></tr><tr><td><code>reconcile_business_check_results_total</code></td><td>validation_type、executor_type、status、required</td><td>被平台首次接受的每条规则结果；PASS / FAIL / SKIP / UNCOMPARABLE / ERROR，必需与可选分开</td></tr><tr><td><code>reconcile_business_rule_timeouts_total</code></td><td>validation_type、cause</td><td>被接受的 ERROR 规则结果，且 reasonCode 为 SCRIPT_TIMEOUT / VALIDATOR_TIMEOUT / RULE_DEADLINE_EXCEEDED；第三方自定义原因不展开</td></tr><tr><td><code>reconcile_business_case_completed_total</code></td><td>validation_type、status</td><td>所有侧及所有任务报告首次到齐后的唯一结论：MATCH / PASS / DIFF / UNCOMPARABLE / ERROR；仅观测为 OBSERVED</td></tr></tbody></table></div>
+<p><code>case_completed</code> 不统计只有 MISSING 或缺报告 TIMEOUT 的实例，它们由超时指标反映；补报后第一次到齐才记完成。规则已回 ERROR 也属于完成，和一直没回报告的任务不同。OBSERVED 单独展示，不能算质量通过。规则结果包含可选规则，实例结论仍按现有必需规则汇总。</p>
+<p><strong>问题处理与耗时</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>标签</th><th>具体含义</th></tr></thead><tbody><tr><td><code>reconcile_business_finding_created_total</code></td><td>validation_type</td><td>实例首次创建问题记录的数量，后续状态变更不重复创建</td></tr><tr><td><code>reconcile_business_finding_reopened_total</code></td><td>validation_type</td><td>原本已处理的问题因新的异常状态自动重开</td></tr><tr><td><code>reconcile_business_finding_handled_total</code></td><td>resolution</td><td>人工处理状态真正变化次数，OPEN / FIXED / EXPECTED / IGNORED；只改备注、重复提交相同状态不计。FIXED 仍要求通过重验</td></tr><tr><td><code>reconcile_business_stage_duration_seconds</code></td><td>validation_type、phase、le</td><td>平台阶段耗时直方图，提供 <code>_bucket</code>、<code>_sum</code>、<code>_count</code></td></tr><tr><td><code>reconcile_business_rule_execution_seconds</code></td><td>executor_type、le</td><td>平台 BUILTIN / SCRIPT / EXTENSION 单条规则入口实际调用耗时，含取值、快照复制和规则执行，不含报告入库；重试为新尝试，幂等跳过不计</td></tr></tbody></table></div>
+<p>阶段 <code>phase</code> 分为：EVIDENCE_WAIT（首次声明/首侧到达到收齐）、TASK_REPORT（创建任务到报告）、CASE_COMPLETION（首次登记到全部报告到齐，含迟到等待）、CASE_DEADLINE_LAG（真正判缺数时距离截止的延迟）、TASK_DEADLINE_LAG（真正判缺报告时距离截止的延迟）。最后两项只观察<strong>实际判超时的检查</strong>，不是所有调度任务的延迟；将它们和迟到数量一起观察。</p>
+<h3 id="计数流程与幂等口径">计数流程与幂等口径</h3>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-monitoring-5-b9c0599d0482.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-monitoring-5-b9c0599d0482.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+    A[收到实例声明或单侧数据] --&gt; B{鉴权与幂等校验}
+    B --&gt;|重复或冲突| C[仅记录调用结果]
+    B --&gt;|新数据| D[事务内创建实例或新增数据侧]
+    D --&gt; E{所有声明侧已齐全}
+    E --&gt;|是| F[收齐计数与等待耗时
+曾MISSING则记录补齐恢复]
+    E --&gt;|否| G[等待到期检查]
+    G --&gt;|截止且仍缺侧| H[首次MISSING
+超时与缺侧计数]
+    F --&gt; I[创建校验任务
+仅观测直接OBSERVED]
+    I --&gt; J{报告到达或任务到期}
+    J --&gt;|首次合法报告| K[任务报告与规则结果计数]
+    J --&gt;|截止仍无报告| L[首次TIMEOUT计数]
+    L --&gt;|迟到合法报告| K
+    K --&gt; M{所有报告到齐}
+    M --&gt;|是| N[唯一完成结论与总耗时]
+    H --&gt; O[创建或更新问题记录]
+    N --&gt; O
+    O --&gt; P[人工处理状态变更计数]
+    D -.事务提交后.-&gt; Q[内存指标注册表]
+    K -.事务提交后.-&gt; Q
+    P -.事务提交后.-&gt; Q
+    Q --&gt; R[Prometheus或SkyWalking]</code></pre></details>
+<p>所有业务计数及阶段耗时在<strong>事务提交后</strong>更新。回滚不计、重复到期消息不计、同一侧换 eventId 不多计、相同报告重投不多计。规则执行耗时属于尝试指标，可能执行成功但报告事务失败，因此其次数可以大于首次接受的规则结果数量。</p>
+<p>到期后补齐但到期检查尚未执行：计入 <code>case_ready_late</code>，不凭空增加 <code>case_timeout</code> 或 <code>case_late_recovery</code>。两个指标分别反映实际到达时效和已判超时后的恢复。超时后恢复不会扣减历史超时计数，也不会自动将问题标为 FIXED。</p>
+<h3 id="看板业务口径">看板业务口径</h3>
+<div class="table-wrap"><table><thead><tr><th>看板</th><th>计算方式</th></tr></thead><tbody><tr><td>新增对账量、首次接收数据量、收齐量</td><td>对对应 Counter 使用 <code>increase(...[窗口])</code> 或 <code>rate</code>，按 validation_type 分开</td></tr><tr><td>完成结论分布</td><td><code>case_completed</code> 按 status 聚合，OBSERVED 单列</td></tr><tr><td>有效判定中的差异率</td><td>DIFF / (MATCH + PASS + DIFF)，不把 ERROR / UNCOMPARABLE 算一致</td></tr><tr><td>完成实例有效判定覆盖率</td><td>(MATCH + PASS + DIFF) / (MATCH + PASS + DIFF + ERROR + UNCOMPARABLE)</td></tr><tr><td>收齐实例迟到比例</td><td><code>case_ready_late / case_ready</code>，同一收齐事件分类，分母为 0 时无数据</td></tr><tr><td>超时与迟到恢复</td><td>缺数、缺报告、规则超时和恢复分别画图，不相加为一个“业务失败数”</td></tr><tr><td>P95 / P99 等待与处理耗时</td><td>用对应 phase 的直方图；多节点先合并桶再计算分位数</td></tr><tr><td>新问题与处理流转</td><td>展示新增、自动重开、人工处理状态变更增量</td></tr></tbody></table></div>
+<p>以上是<strong>窗口内完成/收齐事件</strong>的运行趋势，不能冒充“某日创建实例的最终成功率”。不使用 <code>超时数 - 恢复数</code> 推算当前未恢复数量，也不使用 <code>新增问题 - 处理次数</code> 推算未处理存量：事件可能跨窗口，问题也可能重开。当前异常、未处理明细仍从结果/问题页面查看；大规模精确存量与场景分析由持久增量聚合承接，不在监控抓取时全表 COUNT。</p>
+<p>业务标签只取固定验证类型、执行器类型、规则状态及处理状态。当前业务指标是平台范围，不支持按租户/场景筛选；场景和租户明细仍由鉴权后的平台页面查询。后续增加白名单维度时需单独限定数量，不能直接将任意 sceneId、checkId、金额、用户标识作为标签。</p>
+<h3 id="看板配置">看板配置</h3>
+<p>已有 <code>grafana-dashboard.json</code> 支持手动导入并选择数据源。自动供给使用：</p>
+<ol><li><code>grafana/datasources.yml</code> 放到 Grafana provisioning/datasources，配置 <code>RECONCILE_PROMETHEUS_URL</code>。</li><li><code>grafana/dashboards.yml</code> 放到 provisioning/dashboards。</li><li><code>grafana/dashboard-provisioned.json</code> 放到 <code>/var/lib/grafana/dashboards/reconcile/</code>。</li></ol>
+<p>两份 JSON 是同一看板，顶部选择采集通道，默认拉取；主动上报切为推送。自动供给版使用固定 datasource UID <code>reconcile-prometheus</code>。只选一种安装方式，避免同 UID 重复。面板覆盖接收速率、失败、重复/冲突、P95 耗时、并发、重试、租户拒绝与结果变更，并增加对账吞吐、完成结论、差异率、覆盖率、缺数/任务/规则超时、迟到恢复、规则结果、问题处理和阶段 P95/P99。Prometheus Timer 单位为秒。</p>
+<h3 id="告警与通知">告警与通知</h3>
+<p><code>platform-alerts.yml</code> 提供：目标不可用、接收错误、内部 MQ 重试增多、死信、租户过载、结果查询变慢，以及业务缺数、任务缺报告、规则超时、差异率升高和完成实例错误。<code>alertmanager.yml</code> 配置分组、首次等待、重复提醒和目标故障抑制；默认 <code>discard</code> 接收器不发送外部通知。</p>
+<p>部署时在 <code>receivers</code> 加入文件内提供的 webhook 配置，将主路由和 critical 子路由的 receiver 都改成 <code>operations-webhook</code>，通过密钥文件注入地址。<code>send_resolved: true</code> 发送恢复消息。阈值按吞吐与 SLO 调整，先确认错误与恢复各触发一次，再接正式通知渠道。平台不会直接承担 Alertmanager 的通知重试队列。</p>
+<h2 id="四apache-skywalking">四、Apache SkyWalking</h2>
+<h3 id="agent-与平台启动">Agent 与平台启动</h3>
+<p>当前适配使用官方 <code>apm-toolkit-micrometer-registry:9.3.0</code>，与项目 Micrometer 1.9.17 共同编译验证；真实 Agent 验收使用 Java Agent 9.3.0。OAP 配置模板按照 10.1.0 MAL/MQE 语法编写，不表示任意 OAP 版本都兼容。</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>export SW_AGENT_NAME=reconcile-platform
+export SW_AGENT_INSTANCE_NAME=reconcile-node-01
+export SW_AGENT_COLLECTOR_BACKEND_SERVICES=oap.internal:11800
+# Meter 总容量还要包含 Agent 其他插件；按配置租户数留出预算。
+export SW_METER_MAX_METER_SIZE=2000
+
+java -javaagent:/opt/skywalking-agent/skywalking-agent.jar \
+  -jar validation-server-distribution/target/validation-server-distribution-1.0.0-SNAPSHOT-exec.jar \
+  --validation.server.monitoring.enabled=true \
+  --validation.server.monitoring.backends=SKYWALKING</code></pre>
+<p>保留完整 Agent 发行包及 <code>activations/apm-toolkit-meter-activation-9.3.0.jar</code>，启用 Agent 的 Meter 功能。每个进程使用唯一 instance 名称。OAP 地址、TLS、认证、发送周期由 Agent 管理，凭据通过部署配置注入。默认 Agent 周期为 20 秒；启动探针只验证 toolkit 增强生效，<strong>不能证明 OAP 网络可达、容量够用或指标已入库</strong>，部署仍需检查 Agent 日志和 OAP 数据。</p>
+<p>仅加 toolkit Maven 依赖会得到空实现，平台启动检查会拒绝这种情况。Agent 9.3 的 Meter 为进程级存储，注册表关闭不代表 Agent 移除指标；适配器同一类加载器只允许成功创建一次，变更配置使用 JVM 重启，不能依靠 Spring 容器热刷新。一个 JVM 部署多个平台应用时需隔离为不同进程，避免同名指标共享。</p>
+<h3 id="oap-聚合与告警">OAP 聚合与告警</h3>
+<ol><li>复制 <code>deploy/monitoring/skywalking/reconcile-platform.yaml</code> 到 OAP <code>config/meter-analyzer-config/</code>。</li><li>将 <code>reconcile-platform</code> 追加到原有 <code>SW_METER_ANALYZER_ACTIVE_FILES</code> 列表，保留现有文件；确保 receiver-meter 启用。</li><li>将 <code>alarm-rules.yml</code> 的 rules 子项合并到已有 <code>alarm-settings.yml</code>，保留原有规则和 hooks。</li><li>重启/部署 OAP 后检查配置解析日志，在 UI 查询 <code>meter_reconcile_*</code> 指标。</li></ol>
+<p>Counter 输入名称不带 Prometheus 的 <code>_total</code>；用 <code>increase(&quot;PT1M&quot;)</code> 求窗口增量。Timer <code>_sum</code> 单位为毫秒，不能直接套用 Prometheus 秒阈值。当前模板提供次数与耗时总量，窗口均值用 <code>duration_ms / duration_count</code>（分母为 0 时不显示）；未提供 SkyWalking P95 面板，不将累计 max 冒充 P95。</p>
+<div class="table-wrap"><table><thead><tr><th>OAP 指标</th><th>看板选择</th><th>用途</th></tr></thead><tbody><tr><td><code>meter_reconcile_operations</code></td><td>实例，operation/outcome 标签</td><td>调用增量、重复、冲突与错误</td></tr><tr><td><code>meter_reconcile_inflight</code></td><td>实例，operation 标签</td><td>正在执行的操作数</td></tr><tr><td><code>meter_reconcile_duration_count</code> / <code>meter_reconcile_duration_ms</code></td><td>实例，operation 标签</td><td>执行次数与毫秒耗时总量</td></tr><tr><td><code>meter_reconcile_work</code></td><td>实例，event 标签</td><td>重试、死信和任务完成</td></tr><tr><td><code>meter_reconcile_result_changes</code></td><td>实例，status 标签</td><td>已提交结果变更趋势</td></tr><tr><td><code>meter_reconcile_tenant_rejections</code></td><td>实例，tenant 标签</td><td>配置租户过载信号</td></tr><tr><td><code>meter_reconcile_evidence_errors</code> / <code>meter_reconcile_dead_work</code> / <code>meter_reconcile_message_retries</code></td><td>实例，标量</td><td>告警专用聚合</td></tr></tbody></table></div>
+<p>业务 Counter 对应 OAP 名为 <code>meter_reconcile_business_*</code>（与上表同义且不带 <code>_total</code>），保留有限的 validation_type/status 等标签。阶段耗时为 <code>meter_reconcile_business_stage_duration_count</code> / <code>meter_reconcile_business_stage_duration_ms</code>，规则尝试耗时为 <code>meter_reconcile_business_rule_execution_count</code> / <code>meter_reconcile_business_rule_execution_ms</code>；窗口均值用 ms/count。另有 <code>_all</code> 后缀的缺数、任务超时、规则超时及差异完成量标量供告警，不能和带标签指标重复求和。</p>
+<p>在 SkyWalking UI 的 GENERAL 服务实例仪表盘中添加上述指标，通过 Labelled 指标组件选择标签。模板提供接收错误、死信、消息重试、业务缺数、任务/规则超时和新增差异告警，通知复用公司现有 OAP hooks；默认片段不带人员地址。未生成假定兼容所有 UI 版本的 dashboard JSON。Agent 自动链路追踪取决于对应 HTTP/RPC/数据库插件，平台接入的是运行指标，不承诺所有自定义业务代码自动产生 Span。</p>
+<h2 id="五验证与边界">五、验证与边界</h2>
+<p>OTLP 测试额外覆盖真实本机 HTTP + Protobuf、累计值、秒单位及显式桶、网络失败恢复、慢网络不阻塞业务、重复关闭、配置绑定与纯推送关闭抓取。自动化另覆盖业务侧重复/并发上报、观测幂等、缺数及任务超时重复检查、迟到补齐/补报、唯一完成量、问题重开、事务回滚与 Worker 纯规则计时。自动化覆盖原有监控鉴权、事务回滚不计成功、并发幂等、多租户共享指标、双后端分发、关闭清理、缺插件与缺 Agent 拦截、逗号分隔配置绑定。测试使用隔离 H2 和随机 HTTP 端口，不操作本地业务数据库。</p>
+<p>真实 Prometheus 本机集成验收已验证两个独立实例通过 OTLP 入库，检查 <code>job/instance</code>、累计计数、秒单位直方图及其经典桶、推送心跳和通道标签。可通过以下命令复现，测试使用临时 TSDB 及随机回环端口，结束后关闭独立进程：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>mvn -B -s config/maven-settings.xml -pl validation-examples -am \
+  -Dtest=OtlpPrometheusIntegrationTest \
+  -Dsurefire.failIfNoSpecifiedTests=false \
+  -Dprometheus.binary=/本机路径/prometheus test</code></pre>
+<p>未提供 <code>prometheus.binary</code> 时此项集成测试跳过；普通监控回归测试仍执行。Collector 持久队列模板尚未进行实际部署验收。</p>
+<p>真实 Agent 的独立 JVM 验收入口为 <code>validation-monitoring-skywalking/src/test/java/io/reconcile/monitoring/skywalking/SkyWalkingAgentProbe.java</code>；它验证增强后的计数、毫秒计时及禁止热重建。验收过程不连接业务 OAP、不发送通知。普通回归测试不加 Agent，专门覆盖缺 Agent 时的拒绝行为。</p>
+<p>实际 Prometheus/Grafana/Alertmanager 部署、OAP 入库及 UI/告警端到端验收需在目标监控环境完成；仓库部署物料不能代替环境联调。仅凭本地单测不声明生产容量达标。</p>
+<p>后续事项：SDK 丢弃/重试指标接出、RocketMQ Broker 积压 exporter、持久业务聚合看板、业务异常认领与通知闭环。客户端不使用本地消息表，对账明细保留在平台存储。</p>
+<p>平台任务重试耗尽事件包括 <code>DISPATCH_DEAD</code>、<code>DEADLINE_DEAD</code>、<code>MQ_SEND_DEAD</code>、<code>NOTIFICATION_DEAD</code>，均通过 <code>reconcile_platform_work_total</code> 上报。查询和补投方法见 <a href="work-operations.html">失败任务与补投</a>。这些计数不是数据库当前死信存量。</p><nav class="reading-links" aria-label="继续阅读"><a href="transports-tenancy.html">上一篇：协议入口与租户配置</a><a href="capacity.html">下一篇：容量与隔离</a></nav><footer>来源：docs/监控平台接入.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

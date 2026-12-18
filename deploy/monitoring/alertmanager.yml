@@ -1,0 +1,26 @@
+# 默认接收器不发送通知。将运维 webhook 配置合并到 receivers 后切换 receiver。
+global:
+  resolve_timeout: 5m
+route:
+  receiver: discard
+  group_by: [alertname, job, instance, tenant]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['severity="critical"']
+      receiver: discard
+      group_wait: 10s
+      repeat_interval: 1h
+inhibit_rules:
+  - source_matchers: ['alertname="ReconcilePlatformUnavailable"']
+    target_matchers: ['severity="warning"']
+    equal: [job, instance]
+receivers:
+  - name: discard
+# 对接真实渠道时，在 receivers 添加以下配置，并修改上面的 receiver：
+#  - name: operations-webhook
+#    webhook_configs:
+#      - url_file: /etc/alertmanager/secrets/operations-webhook-url
+#        send_resolved: true
+#        max_alerts: 100

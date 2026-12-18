@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文件缓冲与异步补传 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav" open><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a aria-current="page" href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一解决什么问题">一、解决什么问题</a><a class="level-2" href="#二数据怎么流转">二、数据怎么流转</a><a class="level-3" href="#写入与切割">写入与切割</a><a class="level-3" href="#实时上报与整段删除">实时上报与整段删除</a><a class="level-3" href="#小批量发送与有界并发">小批量发送与有界并发</a><a class="level-3" href="#重启与异常处理">重启与异常处理</a><a class="level-3" href="#旧目录升级">旧目录升级</a><a class="level-2" href="#三怎么开启">三、怎么开启</a><a class="level-3" href="#java普通-springspring-mvcboot">Java：普通 Spring、Spring MVC、Boot</a><a class="level-3" href="#python">Python</a><a class="level-3" href="#go">Go</a><a class="level-3" href="#参数对应">参数对应</a><a class="level-2" href="#四如何监控与排查">四、如何监控与排查</a><a class="level-2" href="#五部署和可靠性边界">五、部署和可靠性边界</a><a class="level-2" href="#六代码与验证入口">六、代码与验证入口</a><a class="level-3" href="#本地验证范围">本地验证范围</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 接入业务应用</div><p class="page-summary">Java、Python、Go 断网暂存、重启恢复、配额和持久化边界。</p><h1 id="文件缓冲与异步补传">文件缓冲与异步补传</h1>
+<h2 id="一解决什么问题">一、解决什么问题</h2>
+<p>业务采集完成后，网络或平台暂时不可用，内存队列无法保证重启后补传。开启文件缓冲后，SDK <strong>先持久保存采集快照，再由后台上报；收到有效回执才删除文件</strong>。</p>
+<p>Java（普通 Spring、Spring MVC、Boot）、Python、Go 均支持。默认关闭，复用各 SDK 已有的 HTTP、RPC 或 RocketMQ 通道，不要求接入方建表，不扫描业务数据库。这里是采集事件的可靠投递，不在 SDK 执行对账规则。</p>
+<div class="table-wrap"><table><thead><tr><th>接入路线</th><th>本次范围</th></tr></thead><tbody><tr><td>SDK 文件缓冲 + 异步补传</td><td>已实现，可选启用</td></tr><tr><td>CDC / 已有表变更采集</td><td>仅保留扩展方向，本次不新增实现，不要求监听 binlog</td></tr><tr><td>复用存量业务 MQ</td><td>仅保留扩展方向，本次不新增源连接或消息映射能力；仓库原有模块保持原样</td></tr></tbody></table></div>
+<h2 id="二数据怎么流转">二、数据怎么流转</h2>
+<p><strong>一个场景一组滚动文件，不是一条事件一个文件。</strong> 分组键为 <code>tenantId + appId + sceneId</code>。同场景不同实例各用自己的缓冲目录。文件名使用组合键的 SHA-256 摘要作为前缀，不直接拼接业务标识，避免路径穿越和标识泄露。</p>
+<div class="code-label">text</div><pre tabindex="0"><code>实例专属目录/
+  .identity                      # 目录格式和稳定归属
+  .lock                          # 进程独占锁
+  场景组合摘要-段ID.active         # 正在追加，也可以同步补传
+  场景组合摘要-历史段ID.sealed      # 已封口，等待剩余记录确认
+  场景组合摘要-历史段ID.ack         # 该段的持久连续确认位置</code></pre>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-file-buffer-1-aee161d00b38.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-file-buffer-1-aee161d00b38.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+    A[业务结果采样并冻结事件] --&gt; B{文件缓冲开关}
+    B --&gt;|关闭| M[原有有界内存投递]
+    B --&gt;|开启| C[按租户、应用、场景定位活动段]
+    C --&gt; D{目录配额、场景配额、磁盘余量}
+    D --&gt;|允许| E{下一条完整记录是否超过单段上限}
+    E --&gt;|否| F[顺序追加当前 active 段]
+    E --&gt;|是| G[旧段封口 sealed 并创建新段]
+    G --&gt; F
+    F --&gt; H[后台每 10ms 批量刷盘]
+    H --&gt; I[返回本地持久接收成功]
+    H --&gt; J[固定发送者按段读取有界批次]
+    J --&gt; V[HTTP批量或其他通道逐条发送]
+    T[达到滚动时间或句柄上限] --&gt; G
+    R[重启校验目录归属和分段] --&gt; S[按持久确认位置恢复]
+    S --&gt; J
+    V --&gt; K{逐条回执及批次完整性校验}
+    K --&gt;|失败| L[保留当前记录并延后该段]
+    L --&gt; J
+    K --&gt;|成功| N[推进连续确认位置并批量保存]
+    N --&gt; O{已封口且整段全部确认}
+    O --&gt;|否| J
+    O --&gt;|是| P[强制保存确认位置再删除整段]
+    D --&gt;|不允许| Q{容量不足策略}
+    Q --&gt;|REJECT| U[拒绝本次采集并计数]
+    Q --&gt;|DIRECT_SEND| M</code></pre></details>
+<h3 id="写入与切割">写入与切割</h3>
+<ol><li>固定 <code>eventId / observedAt / matchKey / side / result / input / evidence</code>。补传不重跑业务、不查当前库重新取值。</li><li>检查单条大小、目录总配额、场景累计配额、数据段数量、磁盘余量、刷盘等待数量。</li><li>同场景顺序追加。下一条完整记录放不下时，先封口旧段，再写新段；单段默认 <strong>100 MiB（104857600 字节）</strong>，可配置。</li><li>每条记录是 <code>4 字节正文长度 + 32 字节 SHA-256 + 事件 JSON</code>，文件内偏移确定顺序；记录不跨文件拆分。单条 JSON 默认最多 1 MiB。</li><li>独立线程默认每 10ms 合并刷盘；提交者等待对应批次 <code>fsync/Sync/force</code> 成功后返回，不等待网络。并发调用可以共享一次刷盘；单线程逐条等待仍可能一批只有一条。</li><li>活动段从创建起默认 <strong>60 秒</strong>封口。最多打开 <strong>64 个活动段追加句柄</strong>，超出时先封口最早创建的活动段。所有场景共用固定后台线程，不按场景建线程。</li></ol>
+<h3 id="实时上报与整段删除">实时上报与整段删除</h3>
+<p><strong>边写边上报，不等文件写满。</strong> 网络线程只读取已经完整刷盘的记录，每次按段轮转读取一个有界批次，网络期间不持有文件状态锁。</p>
+<ul><li><code>ACCEPTED / DUPLICATE</code> 表示平台接收确认。Java RocketMQ 通道的 <code>BROKER_ACCEPTED</code> 表示 Broker 确认。这些都是上报确认，<strong>不要求等到最终对账 PASS</strong>。</li><li>确认位置只能连续前进，不能越过同段失败记录；失败默认 5 秒后再试该段。其他场景或其他分段仍可发送，<strong>不承诺同一场景跨分段的严格发送顺序</strong>。</li><li>默认连续确认 256 条或持续发送超过 1 秒，保存一次确认位置。空闲活动段在后续发送、封口回收时保存，崩溃时最后一批可能重发。</li><li><strong>只有“文件已封口 + 所有记录已确认 + 最终确认位置持久化”才删除数据段</strong>。删除数据后同步目录，再删除确认文件并再次同步目录。</li><li>活动段即使当前记录全部确认，也保留至大小/时间滚动、句柄淘汰、显式 flush 或关闭封口；不会因为每条发送成功就创建下一个小文件。</li><li><code>.lock/.identity</code> 一直保留；成功段不留归档；未确认段和隔离段不自动过期删除。</li></ul>
+<h3 id="小批量发送与有界并发">小批量发送与有界并发</h3>
+<p>三种 SDK 默认开启文件批量补传，<strong>每目录 2 个发送工作线程、每批最多 64 条 / 正文合计 256 KiB</strong>。只取已经刷盘的数据，有几条就发几条，不等待凑满，也不等待文件达到 100 MiB。</p>
+<div class="table-wrap"><table><thead><tr><th>边界</th><th>行为</th></tr></thead><tbody><tr><td>同一个文件</td><td>同时最多一个发送任务，按文件内顺序处理</td></tr><tr><td>不同文件</td><td>最多 <code>sendWorkers</code> 个并行发送；可以属于不同场景，也可以是同场景的不同分段</td></tr><tr><td>内存</td><td>每个发送者仅保留当前有界批次，不加载整段；大于批次字节目标的合法单条独立发送，仍受单条上限约束</td></tr><tr><td>原生 HTTP</td><td><code>POST /evidence/batch</code> 一次网络请求发送多条，返回等长逐条回执</td></tr><tr><td>RPC / MQ / 未实现批量能力的自定义或组合通道</td><td>每批内部仍逐条调用原通道；不同分段并行，不宣称一次 RPC/MQ 发送整批</td></tr><tr><td>部分失败</td><td>例如 A/B 成功、C 失败：保存 A/B 的连续确认位置，D 及以后标记未尝试；下轮从 C 开始</td></tr><tr><td>回执缺失、错序、事件 ID 不符</td><td>整个响应无效，不推进确认；可能重发平台已接收数据，由原 eventId 幂等</td></tr><tr><td>网络故障 / 超时</td><td>本轮有限重试，仍失败则原文件保留，按跨轮间隔再补传</td></tr><tr><td>永久拒绝</td><td>不越过失败项、不删文件；等待修复授权/配置/数据，其他文件可继续</td></tr></tbody></table></div>
+<p>Java 实际网络并发还受 <code>DeliveryOptions.workerThreads</code> 的传输隔离池限制；调高 <code>sendWorkers</code> 而不调整传输池，不会自动增加网络并发。Python/Go 自定义通道必须支持并发调用并设置超时或响应 context。后台线程数按实例固定，不按场景或事件数量扩张。</p>
+<p><strong>先更新服务端，再开启 HTTP 批量。</strong> 旧服务端没有 <code>/evidence/batch</code> 时，将 Java <code>batchEnabled</code> / Python <code>batch_enabled</code> / Go <code>BatchEnabled</code> 设为 false，继续单条 <code>/evidence</code>。本次不探测错误后自动改通道。已有分段文件格式不变，可直接续传。</p>
+<p>服务端按请求顺序逐条执行原 <code>submitEvidence</code>，保留租户上下文、来源授权、限额、幂等与独立事务；没有新增业务数据库表，也没有整批事务或一批全部成功的假设。HTTP 原始请求上限 2 MiB、条数上限 256，批量主要减少网络往返，不减少每条数据的事务和规则任务数量。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-file-buffer-2-2b0fb5c7409f.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-file-buffer-2-2b0fb5c7409f.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant F as 文件发送者
+    participant P as HTTP批量入口
+    participant S as 原事件接收服务
+    participant D as 平台数据库
+    F-&gt;&gt;F: 同段读取已刷盘的 A/B/C/D
+    F-&gt;&gt;P: 上报原事件批次与原 eventId
+    P-&gt;&gt;S: A / B 逐条鉴权与去重
+    S-&gt;&gt;D: 分别提交独立事务
+    D--&gt;&gt;P: A / B 已接收
+    P-&gt;&gt;S: 处理 C
+    S--&gt;&gt;P: C 失败
+    P--&gt;&gt;F: A/B成功，C失败，D未尝试
+    F-&gt;&gt;F: 校验全部回执，只推进到 B
+    F-&gt;&gt;F: 保留文件，延后从 C 补传
+    F-&gt;&gt;P: 重试 C/D
+    P-&gt;&gt;S: 逐条接收 C/D
+    S-&gt;&gt;D: 分别提交事务
+    P--&gt;&gt;F: C/D成功
+    F-&gt;&gt;F: 保存确认位置，已封口且全确认才删文件</code></pre></details>
+<p>HTTP 请求沿用认证头 <code>Authorization: Bearer &lt;应用令牌&gt;</code>，正文为 <code>{&quot;events&quot;: [原事件, 原事件]}</code>；响应示例：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;items&quot;: [
+    {&quot;index&quot;: 0, &quot;eventId&quot;: &quot;event-a&quot;, &quot;receipt&quot;: {&quot;id&quot;: &quot;case-a&quot;, &quot;status&quot;: &quot;ACCEPTED&quot;}, &quot;errorCode&quot;: 0, &quot;retryable&quot;: false},
+    {&quot;index&quot;: 1, &quot;eventId&quot;: &quot;event-b&quot;, &quot;receipt&quot;: null, &quot;errorCode&quot;: 503, &quot;retryable&quot;: true},
+    {&quot;index&quot;: 2, &quot;eventId&quot;: &quot;event-c&quot;, &quot;receipt&quot;: null, &quot;errorCode&quot;: 424, &quot;retryable&quot;: true}
+  ]
+}</code></pre>
+<p><code>index + eventId</code> 同时用于响应关联，不能只按 eventId 建 Map（同一事件可能重复写入队列）。<code>receipt.id</code> 是平台实例标识，不是原 eventId。<code>retryable</code> 描述错误性质；永久拒绝也不能自动删除已持久接收的数据。</p>
+<h3 id="重启与异常处理">重启与异常处理</h3>
+<div class="table-wrap"><table><thead><tr><th>情况</th><th>实际行为</th></tr></thead><tbody><tr><td>进程重启</td><td>启动时扫描一次目录，逐条流式校验分段，不把整个 100 MiB 文件加载进内存；旧活动段封口，按确认位置恢复</td></tr><tr><td>平台已接收但确认位置未落盘</td><td>使用原 <code>eventId</code> 重发，服务端必须幂等</td></tr><tr><td>确认文件长度或摘要损坏</td><td>从该段头部重发，不猜测向前跳过</td></tr><tr><td>确认位置不在记录边界</td><td>整段隔离，避免跳过业务数据</td></tr><tr><td>帧截断、摘要损坏、事件无法解析</td><td>整段保留为 <code>.bad</code>，继续其他段；不删除不完整尾部，不自动补造数据，需人工核查</td></tr><tr><td>网络故障或无效回执</td><td>当前记录保留，延后该段；同段后续记录等待，其他段继续</td></tr><tr><td>401/403/409 等永久拒绝</td><td>持续保留等待凭据、授权或数据问题修复；不自动跳过或迁移失败记录</td></tr><tr><td>文件/字节/场景额度、磁盘余量或刷盘等待数超限</td><td>按 <code>REJECT / DIRECT_SEND</code> 处理本次新数据，原积压保留</td></tr><tr><td>追加或刷盘异常</td><td>不报持久成功，停止后续追加和补传/回收；可能留下完整或部分数据，恢复存储后重启盘点</td></tr><tr><td>删除中途崩溃</td><td>确认文件允许识别全确认段；已删数据遗留的确认文件启动时清理，不会清理未确认数据</td></tr><tr><td>关闭</td><td>先刷盘封口，再停止启动新发送；未确认段供重启恢复，线程退出前保留目录锁</td></tr></tbody></table></div>
+<p><code>DIRECT_SEND</code> 只提交到已有有界异步内存队列，即使原内存策略是 <code>CALLER_RUNS</code>，此分支也不会在业务线程跑网络。内存队列满则拒绝并计数；直发降级不具有文件持久补偿保证。</p>
+<p>内容配额统计数据段实际长度，包含隔离段；不含文件系统块开销、目录项和每段最多两个 40 字节确认文件。写前额外保留 4 KiB 元数据余量，磁盘余量检查不能阻止其他进程同时耗尽磁盘，因此仍处理实际 IO 失败。</p>
+<h3 id="旧目录升级">旧目录升级</h3>
+<p>新分段格式与之前“一事件一文件”不兼容，SDK 会明确拒绝旧格式目录，不自动删除或忽略原 <code>.pending</code> 文件。<strong>先用原 SDK 补传清空、停止实例并保留旧目录，再给新 SDK 配置一个新的专属目录。</strong> 即使旧目录只剩管理文件，格式标识也不同，不能直接复用。</p>
+<h2 id="三怎么开启">三、怎么开启</h2>
+<h3 id="java普通-springspring-mvcboot">Java：普通 Spring、Spring MVC、Boot</h3>
+<p>Spring 三种接入复用 <code>CollectionOptions.fileBuffer</code>。使用下面的本地配置 Bean；已有同名 Bean 时合并到该 Bean，不要重复声明。普通 Spring 导入已有 <code>CollectionConfiguration</code> 或 XML；Boot 保留 <code>reconcile.enabled=true</code>。</p>
+<div class="code-label">java</div><pre tabindex="0"><code>import io.reconcile.sdk.buffer.FileBufferOptions;
+import io.reconcile.sdk.capture.DeliveryOptions;
+import io.reconcile.spring.config.CollectionOptions;
+import io.reconcile.spring.config.CollectionOptionsLoader;
+import org.springframework.context.annotation.Bean;
+import org.springframework.core.io.ClassPathResource;
+
+@Bean
+public CollectionOptions collectionOptions() throws Exception {
+    CollectionOptions options = CollectionOptionsLoader.load(
+        new ClassPathResource(&quot;reconcile.json&quot;));
+    options.deliveryMode = DeliveryOptions.DeliveryMode.ASYNC;
+    options.fileBuffer.enabled = true;
+    options.fileBuffer.directory = System.getenv(&quot;RECONCILE_BUFFER_DIRECTORY&quot;);
+    options.fileBuffer.queueIdentity = &quot;prod.platform-a.tenant-a.trade.instance-01&quot;;
+    options.fileBuffer.maxBytes = 256L * 1024 * 1024;
+    options.fileBuffer.maxFiles = 10000; // 数据段数量，不是事件数量
+    options.fileBuffer.segmentMaxBytes = 100L * 1024 * 1024;
+    options.fileBuffer.segmentRollIntervalMs = 60000;
+    options.fileBuffer.flushIntervalMs = 10;
+    options.fileBuffer.maxUnflushedRecords = 1024;
+    options.fileBuffer.maxOpenFiles = 64;
+    options.fileBuffer.maxSceneBytes = 256L * 1024 * 1024;
+    options.fileBuffer.sendWorkers = 2;
+    options.fileBuffer.batchEnabled = true; // 先升级服务端；旧端设为 false
+    options.fileBuffer.batchMaxRecords = 64;
+    options.fileBuffer.batchMaxBytes = 256 * 1024;
+    options.fileBuffer.checkpointRecords = 256;
+    options.fileBuffer.checkpointIntervalMs = 1000;
+    options.fileBuffer.minFreeBytes = 512L * 1024 * 1024;
+    options.fileBuffer.retryIntervalMs = 5000;
+    options.fileBuffer.overflowPolicy = FileBufferOptions.OverflowPolicy.REJECT;
+    options.validate();
+    return options;
+}</code></pre>
+<p>非 Spring 应用在 <code>DeliveryOptions.fileBuffer</code> 填相同参数，继续使用 <code>ReconcileClient.create(bindings, transport, options)</code>。不新增 transport 实现。</p>
+<p>纯 XML 项目可继续用 <code>CollectionOptionsLoader.load(Resource)</code> 加载<strong>本地合并后的配置文件</strong>，在原 <code>bindings/methods/scopes</code> 旁加入以下字段。XML Bean 图见 <a href="module-spring.html">普通 Spring 接入</a>。</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;deliveryMode&quot;: &quot;ASYNC&quot;,
+  &quot;fileBuffer&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;directory&quot;: &quot;/data/reconcile/instance-01&quot;,
+    &quot;queueIdentity&quot;: &quot;prod.platform-a.tenant-a.trade.instance-01&quot;,
+    &quot;maxBytes&quot;: 268435456,
+    &quot;maxFiles&quot;: 10000,
+    &quot;segmentMaxBytes&quot;: 104857600,
+    &quot;segmentRollIntervalMs&quot;: 60000,
+    &quot;flushIntervalMs&quot;: 10,
+    &quot;maxUnflushedRecords&quot;: 1024,
+    &quot;maxOpenFiles&quot;: 64,
+    &quot;maxSceneBytes&quot;: 268435456,
+    &quot;sendWorkers&quot;: 2,
+    &quot;batchEnabled&quot;: true,
+    &quot;batchMaxRecords&quot;: 64,
+    &quot;batchMaxBytes&quot;: 262144,
+    &quot;checkpointRecords&quot;: 256,
+    &quot;checkpointIntervalMs&quot;: 1000,
+    &quot;minFreeBytes&quot;: 536870912,
+    &quot;retryIntervalMs&quot;: 5000,
+    &quot;overflowPolicy&quot;: &quot;REJECT&quot;
+  }
+}</code></pre>
+<p>以上 JSON 是追加字段示例，不能替换已有采集绑定。目录和实例身份属于部署配置，平台生成的采集配置不包含 <code>fileBuffer</code>，平台也拒绝通过规则设计启用它。</p>
+<h3 id="python">Python</h3>
+<div class="code-label">python</div><pre tabindex="0"><code>import os
+from reconcile_sdk import ReconcileClient, DeliveryOptions, FileBufferOptions, FileOverflowPolicy
+
+client = ReconcileClient.from_config(
+    &quot;reconcile.json&quot;,  # HTTP 地址、凭据沿用 RECONCILE_URL / RECONCILE_TOKEN。
+    delivery=DeliveryOptions(
+        file_buffer=FileBufferOptions(
+            directory=os.environ[&quot;RECONCILE_BUFFER_DIRECTORY&quot;],
+            queue_identity=&quot;prod.platform-a.tenant-a.trade.instance-01&quot;,
+            max_bytes=256 * 1024 * 1024,
+            max_files=10000,
+            segment_max_bytes=100 * 1024 * 1024,
+            segment_roll_interval=60.0,
+            flush_interval=0.01,
+            max_unflushed_records=1024,
+            max_open_files=64,
+            max_scene_bytes=256 * 1024 * 1024,
+            send_workers=2,
+            batch_enabled=True,
+            batch_max_records=64,
+            batch_max_bytes=256 * 1024,
+            checkpoint_records=256,
+            checkpoint_interval=1.0,
+            min_free_bytes=512 * 1024 * 1024,
+            retry_interval=5.0,
+            overflow=FileOverflowPolicy.REJECT,
+        )
+    ),
+)
+# 原有 client.capture(...) / observe / 采集适配器调用不变。
+# 退出时 client.close()；False 可能仅表示仍有持久文件等待下次启动补传。</code></pre>
+<p><code>from_rpc_config</code> 同样接受 <code>delivery</code>。Python 使用自定义通道时必须配置有限网络超时，SDK 无法强行结束忽略超时的 Python 调用；线程未退出时不会提前释放目录锁。</p>
+<h3 id="go">Go</h3>
+<div class="code-label">go</div><pre tabindex="0"><code>options := reconcile.DefaultDeliveryOptions()
+options.FileBuffer = reconcile.DefaultFileBufferOptions(
+    os.Getenv(&quot;RECONCILE_BUFFER_DIRECTORY&quot;),
+    &quot;prod.platform-a.tenant-a.trade.instance-01&quot;,
+)
+options.FileBuffer.SegmentMaxBytes = 100 * 1024 * 1024
+options.FileBuffer.SegmentRollInterval = time.Minute
+options.FileBuffer.FlushInterval = 10 * time.Millisecond
+options.FileBuffer.SendWorkers = 2
+options.FileBuffer.BatchEnabled = true
+options.FileBuffer.BatchMaxRecords = 64
+options.FileBuffer.BatchMaxBytes = 256 * 1024
+options.FileBuffer.MaxOpenFiles = 64
+options.FileBuffer.MaxSceneBytes = 256 * 1024 * 1024
+options.FileBuffer.Overflow = reconcile.FileReject
+client, err := reconcile.NewClient(&quot;reconcile.json&quot;, transport, options)
+if err != nil {
+    return err
+}
+// 原有 Capture/Observe 调用不变；transport 可继续使用 HTTP 或已有 RPC 适配。</code></pre>
+<p>文件模式只允许 <code>ASYNC</code>。Go 自定义 transport 必须响应传入 context；<code>Close</code> 时未排空文件会报告错误，但文件保留，不代表被丢弃。</p>
+<h3 id="参数对应">参数对应</h3>
+<div class="table-wrap"><table><thead><tr><th>含义</th><th>Java</th><th>Python</th><th>Go</th><th>默认</th></tr></thead><tbody><tr><td>开关</td><td><code>fileBuffer.enabled</code></td><td><code>file_buffer</code> 非 None</td><td><code>FileBuffer</code> 非 nil</td><td>关闭</td></tr><tr><td>专属目录</td><td><code>directory</code></td><td><code>directory</code></td><td><code>Directory</code></td><td>显式提供绝对路径</td></tr><tr><td>稳定归属</td><td><code>queueIdentity</code></td><td><code>queue_identity</code></td><td><code>QueueIdentity</code></td><td>显式提供</td></tr><tr><td>总容量</td><td><code>maxBytes</code></td><td><code>max_bytes</code></td><td><code>MaxBytes</code></td><td>256 MiB</td></tr><tr><td>数据段数</td><td><code>maxFiles</code></td><td><code>max_files</code></td><td><code>MaxFiles</code></td><td>10000</td></tr><tr><td>单段大小</td><td><code>segmentMaxBytes</code></td><td><code>segment_max_bytes</code></td><td><code>SegmentMaxBytes</code></td><td>100 MiB</td></tr><tr><td>时间滚动</td><td><code>segmentRollIntervalMs</code></td><td><code>segment_roll_interval</code></td><td><code>SegmentRollInterval</code></td><td>60 秒</td></tr><tr><td>批量刷盘周期</td><td><code>flushIntervalMs</code></td><td><code>flush_interval</code></td><td><code>FlushInterval</code></td><td>10ms</td></tr><tr><td>等待刷盘事件数</td><td><code>maxUnflushedRecords</code></td><td><code>max_unflushed_records</code></td><td><code>MaxUnflushedRecords</code></td><td>1024</td></tr><tr><td>活动段句柄</td><td><code>maxOpenFiles</code></td><td><code>max_open_files</code></td><td><code>MaxOpenFiles</code></td><td>64</td></tr><tr><td>固定发送者</td><td><code>sendWorkers</code></td><td><code>send_workers</code></td><td><code>SendWorkers</code></td><td>2，范围 1..16</td></tr><tr><td>原生批量开关</td><td><code>batchEnabled</code></td><td><code>batch_enabled</code></td><td><code>BatchEnabled</code></td><td>true；旧 HTTP 服务端设 false</td></tr><tr><td>批次最多条数</td><td><code>batchMaxRecords</code></td><td><code>batch_max_records</code></td><td><code>BatchMaxRecords</code></td><td>64，范围 1..256</td></tr><tr><td>批次正文目标</td><td><code>batchMaxBytes</code></td><td><code>batch_max_bytes</code></td><td><code>BatchMaxBytes</code></td><td>256 KiB，范围 1 KiB..1 MiB</td></tr><tr><td>场景额度</td><td><code>maxSceneBytes</code></td><td><code>max_scene_bytes</code></td><td><code>MaxSceneBytes</code></td><td>256 MiB</td></tr><tr><td>确认保存批次</td><td><code>checkpointRecords</code></td><td><code>checkpoint_records</code></td><td><code>CheckpointRecords</code></td><td>256 条</td></tr><tr><td>持续发送确认保存周期</td><td><code>checkpointIntervalMs</code></td><td><code>checkpoint_interval</code></td><td><code>CheckpointInterval</code></td><td>1 秒</td></tr><tr><td>空闲空间下限</td><td><code>minFreeBytes</code></td><td><code>min_free_bytes</code></td><td><code>MinFreeBytes</code></td><td>512 MiB</td></tr><tr><td>跨轮重试间隔</td><td><code>retryIntervalMs</code></td><td><code>retry_interval</code></td><td><code>RetryInterval</code></td><td>5 秒</td></tr><tr><td>无法落盘策略</td><td><code>overflowPolicy</code></td><td><code>overflow</code></td><td><code>Overflow</code></td><td>REJECT</td></tr></tbody></table></div>
+<p>Go 使用 <code>DefaultFileBufferOptions</code> 获取默认值；直接构造结构体的零值不会被当作无限配额。三个 SDK 均验证边界并在启动时拒绝错误配置。</p>
+<h2 id="四如何监控与排查">四、如何监控与排查</h2>
+<p>SDK 本地指标通过 Java <code>DeliveryMetrics</code>、Python <code>client.metrics.snapshot()</code>、Go <code>client.Metrics()</code> 暴露。由接入方已有监控将其接到 Prometheus / SkyWalking；平台进程无法自动读取业务机器的本地文件指标，本次没有假装它们已经出现在服务端看板。</p>
+<div class="table-wrap"><table><thead><tr><th>Java / Python 名称（Go 首字母大写）</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>filePersisted</code></td><td>counter</td><td>本进程确认落盘数量，不代表平台收到</td></tr><tr><td><code>fileRecovered</code></td><td>counter</td><td>启动恢复的未确认事件数</td></tr><tr><td><code>fileAcknowledged</code></td><td>counter</td><td>收到有效回执的事件数，不表示所在段已删除</td></tr><tr><td><code>fileRetries</code></td><td>counter</td><td>文件重新登记补传次数，不是数据丢失量</td></tr><tr><td><code>fileRejected</code></td><td>counter</td><td>未能确认落盘的次数，可能触发直发降级</td></tr><tr><td><code>fileDirectQueued</code></td><td>counter</td><td>降级到内存队列的次数，必须单独观察可靠性弱化</td></tr><tr><td><code>fileIoErrors</code></td><td>counter</td><td>本地文件操作异常次数</td></tr><tr><td><code>filePending</code></td><td>gauge</td><td>待发加在途事件数，不含隔离段</td></tr><tr><td><code>fileBufferedBytes</code></td><td>gauge</td><td>所有数据段内容字节，含隔离和不完整文件</td></tr><tr><td><code>fileRetainedFiles</code></td><td>gauge</td><td>所有保留的数据段数</td></tr><tr><td><code>fileQuarantined</code></td><td>gauge</td><td>需人工检查的隔离/不完整文件数</td></tr></tbody></table></div>
+<p>运行中禁止手工修改目录。隔离文件不会自动删除或直接重发：停止使用该目录的实例，备份文件，逐帧检查长度/摘要/JSON/来源，确认完整性后再用 SDK 正常上报原始事件；不完整记录需从权威业务数据补核。处理后移出专属目录，再启动重新盘点。当前没有隔离文件管理 UI 或自动修复工具。</p>
+<p>批量模式的 <code>delivered</code> 按已确认事件累计；<code>failed</code> 按本批未确认事件累计，包含服务端未尝试的后缀，不代表每条都访问过服务端。失败计数可能包含同一文件的多轮尝试，不能直接当成丢失事件数；使用积压、配额拒绝、直发降级和平台缺边情况综合判断。</p>
+<h2 id="五部署和可靠性边界">五、部署和可靠性边界</h2>
+<ul><li>目前文件模式面向 <strong>Linux/macOS 本地文件系统</strong>，要求独占锁、原子改名、文件及目录同步；不支持时启动失败。Windows、NFS、共享多写目录不作为已验证支持范围；默认内存模式不受影响。</li><li>每进程独占目录，预先准备挂载点和父目录；SDK 可创建最后一级私有目录。重启复用原目录和身份，跨语言文件格式标识不同，不混用同一缓冲目录。</li><li><code>queueIdentity</code> 由部署显式配置，包含环境、目标平台、租户、应用和实例；目标变化时必须更换身份。SDK 不推断隐藏在自定义 transport 中的目标地址。</li><li>文件只保存事件，不保存 transport 令牌或配置。事件内容本身可能包含业务敏感字段，采集白名单仍需收敛；本次不提供落盘加密，目录只给运行账户访问。</li><li>本地持久接收依赖真实磁盘同步，会增加业务采集或事务回调耗时；磁盘卡顿无法承诺硬实时上限。256 MiB 是 SDK 配额，不是等实例磁盘写满才降级。</li><li>本地文件不是业务事务的一部分。<code>AFTER_COMMIT</code> 可避免回滚数据上报，但业务提交后、快照落盘前仍有崩溃窗口；不承诺业务结果与采集零丢失原子提交。</li><li>文件缓冲可覆盖网络故障与同目录重启；不能覆盖本地磁盘损坏、目录被删除、容器临时盘随实例销毁。容器恢复需要稳定实例目录与持久卷。</li><li>关闭先刷盘封口再停止开始新补传，未确认文件留待重启。不要在有积压时关闭文件开关或换目录，否则旧文件不会被新实例自动消费。</li><li>补传保留旧观测时间，若超出平台保留/接收窗口或相关计划已下线，平台可能拒绝；先修复授权/计划/保留策略，不能改时间或结果来冒充新事件。补传最大积压时长必须与平台窗口一起规划。</li><li>SDK 落盘、Broker 接收、平台持久化、最终比对结论是四个不同阶段；两侧都未采集或都未上报的业务，平台仍无法凭空发现。</li></ul>
+<h2 id="六代码与验证入口">六、代码与验证入口</h2>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>能力</th></tr></thead><tbody><tr><td><code>validation-api/.../transport/EvidenceBatch.java</code></td><td>批量协议、完整回执校验和连续成功前缀</td></tr><tr><td><code>validation-server/.../service/ValidationService.java</code></td><td><code>submitEvidenceBatch</code> 顺序委托原单条接收入口</td></tr><tr><td><code>validation-sdk/.../buffer/FileEvidenceBuffer.java</code></td><td>Java 文件恢复、配额、摘要与补传；Publisher 复用已有网络隔离池</td></tr><tr><td><code>validation-sdk-python/src/reconcile_sdk/file_buffer.py</code></td><td>Python 可选文件队列和指标</td></tr><tr><td><code>validation-sdk-go/file_buffer.go</code></td><td>Go 文件队列、context 生命周期和平台锁适配</td></tr><tr><td><code>validation-examples/.../FileBufferTest.java</code></td><td>Java 断网、恢复、隔离、配额、快照及子进程硬退出测试</td></tr><tr><td><code>validation-sdk-python/tests/test_file_buffer.py</code></td><td>Python 相同故障测试，以及慢通道关闭锁保护</td></tr><tr><td><code>validation-sdk-go/file_buffer_test.go</code></td><td>Go 文件故障和子进程硬退出恢复；可运行竞争检测</td></tr></tbody></table></div>
+<p>验证顺序：使用可控失败通道采集 → 确认未确认事件和分段占用增加 → 关闭或终止进程 → 相同目录重启并恢复通道 → 确认原事件成功上报且文件回收 → 检查平台结果及重复事件幂等。</p>
+<h3 id="本地验证范围">本地验证范围</h3>
+<p>文件故障回归覆盖断网重启、子进程硬退出、配额、坏段保留、确认位置、大小切割、成功段回收与关闭锁保护；批量专项覆盖部分成功恢复、错序/缺失回执拒绝、并发上限、同段不重入、批次字节限制与真实 HTTP 路径。租户 HTTP 测试验证批次每条权限与幂等，首条失败之后不执行后续项。</p>
+<p>使用 <code>python3 scripts/benchmark-file-buffer.py</code> 可复现受控补传对照：预先持久化 256 条事件、4 个场景，每次模拟通道调用固定等待 20ms，分别运行单条单线程、批量单线程、批量双线程。记录发送调用数、确认条数和排空耗时。它用于验证网络往返减少和跨文件并发，不代表生产磁盘吞吐或真实数据库处理能力。</p>
+<p>文档网页由 <code>scripts/build-docs.py</code> 生成，架构图和时序图渲染为 SVG。服务启动后可在 <code>/studio/docs/file-buffer.html</code> 查看本页。尚未进行生产规模磁盘吞吐和断电测试。</p>
+<p>本机受控对照（256 条 / 4 个场景 / 每次调用模拟 20ms，计时含恢复与文件回收）：</p>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>通道调用次数</th><th>实测最大在途调用</th><th>排空耗时</th></tr></thead><tbody><tr><td>单条、1 个发送者</td><td>256</td><td>1</td><td>6.100 秒</td></tr><tr><td>批量、1 个发送者</td><td>4</td><td>1</td><td>0.129 秒</td></tr><tr><td>批量、2 个发送者</td><td>4</td><td>2</td><td>0.060 秒</td></tr></tbody></table></div>
+<p>该数据只证明本机模拟条件下减少往返、跨文件并行生效。真实吞吐仍取决于采集大小、磁盘同步、网络、服务端事务和数据库负载，不能据此推算生产容量。</p><nav class="reading-links" aria-label="继续阅读"><a href="client-delivery.html">上一篇：客户端可靠性边界</a></nav><footer>来源：docs/文件缓冲与异步补传.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

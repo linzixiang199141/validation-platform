@@ -1,0 +1,12 @@
+flowchart LR
+    P[Python Collector] --> PP[Python Publisher]
+    G[Go Collector] --> GP[Go Publisher]
+    PP --> R[gRPC / Thrift 通道]
+    GP --> R
+    R --> S[签名信封与真实平台 RPC 入口]
+    S --> A[来源认证与租户授权]
+    A --> D[证据持久化与幂等归组]
+    D --> E[平台规则执行与缺边处理]
+    E --> U[对账结果与异常分析]
+    S --> C[接收回执或明确错误]
+    C --> M[SDK 投递计数与有限重试]

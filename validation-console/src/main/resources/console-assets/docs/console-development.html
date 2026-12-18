@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原版工作台开发 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav" open><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a aria-current="page" href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#模块职责">模块职责</a><a class="level-2" href="#前端目录">前端目录</a><a class="level-2" href="#调用关系">调用关系</a><a class="level-2" href="#静态资源与部署">静态资源与部署</a><a class="level-2" href="#扩展功能">扩展功能</a><a class="level-2" href="#本地检查">本地检查</a><a class="level-2" href="#并行-vue-实现">并行 Vue 实现</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 架构与开发</div><p class="page-summary">ES modules 目录与边界。</p><h1 id="前端模块设计">前端模块设计</h1>
+<p>前端独立为 <code>validation-console</code> Maven 模块。原工作台的功能和服务接口保留，前端以浏览器原生 ES modules 按功能组织。服务端依赖其资源 JAR，构建和部署无需安装 Node；访问入口仍是 <code>/studio</code>。</p>
+<h2 id="模块职责">模块职责</h2>
+<div class="table-wrap"><table><thead><tr><th>Maven 模块</th><th>职责</th></tr></thead><tbody><tr><td>validation-console</td><td>页面、交互、状态、接口封装和样式</td></tr><tr><td>validation-designer</td><td>后端设计模型、配置生成、结构校验与样例试算</td></tr><tr><td>validation-server</td><td>静态资源入口、管理接口、持久化与发布</td></tr></tbody></table></div>
+<p>前端收集编辑内容并展示结果；算子目录、配置生成、规则执行、并发校验和发布由后端处理。普通 Spring 与 Boot 的采集 SDK 均不依赖前端模块。</p>
+<h2 id="前端目录">前端目录</h2>
+<p>以下目录位于 <code>validation-console/src/main/resources/console-assets/</code>：</p>
+<div class="code-label">text</div><pre tabindex="0"><code>index.html / style.css             页面与样式入口
+public-assets.txt                  可公开访问的静态资源精确清单
+styles/                            基础、布局、表单、规则、反馈、响应式样式
+src/
+  main.js                          初始化和顶层事件绑定
+  router.js                        页面选择与渲染装配
+  api/                             designer、scenes 接口封装
+  core/                            状态、认证、HTTP、请求协调和渲染通知
+  shared/                          DOM、表单、JSON、字段树、文件下载
+  features/
+    scene/                         场景与执行方式
+    capture/                       样例与采集配置
+    rules/                         规则工厂、目录、表达式编辑器、规则页面
+    preview/                       试算操作、报告页面、发布
+    management/                    场景列表、筛选、保存、复制、状态管理
+    history/                       历史查询、查看和恢复
+    artifacts/                     已发布配置和规则的查看、复制、下载
+    templates/                     限额限次初始样例</code></pre>
+<h2 id="调用关系">调用关系</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-console-development-1-8560fa9ca70d.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-console-development-1-8560fa9ca70d.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+  A[main.js 初始化] --&gt; B[router.js 页面装配]
+  B --&gt; C[features 功能页面]
+  C --&gt; D[actions 操作逻辑]
+  C --&gt; E[shared 公共组件]
+  D --&gt; F[api 接口封装]
+  F --&gt; G[core/http 认证与错误处理]
+  G --&gt; H[平台管理和试算接口]
+  D --&gt; I[状态更新与渲染通知]
+  I -.调用启动时注入的渲染函数.-&gt; B</code></pre></details>
+<p>所有依赖使用显式 <code>import/export</code>，不向 <code>window</code> 暴露状态和操作函数。功能模块通过渲染通知触发页面更新，避免反向导入路由形成循环。<code>core/state.js</code> 保存编辑草稿和试算状态，<code>management/state.js</code> 保存列表、当前服务端序号和历史状态；令牌仅保存在页面内存。</p>
+<p>HTTP URL、请求方法和响应解析集中在 <code>api/</code> 与 <code>core/http.js</code>，页面不直接调用 <code>fetch</code>。保存冲突保留用户编辑，失败后释放操作状态；发布先保存再使用服务端返回的序号，旧试算响应不会覆盖新编辑内容。</p>
+<h2 id="静态资源与部署">静态资源与部署</h2>
+<p><code>validation-server</code> 引入 <code>validation-console</code>，<code>ConsoleController</code> 从资源 JAR 读取页面。资源白名单来自 <code>public-assets.txt</code>，认证过滤器使用相同清单；不会公开整个 <code>/studio/**</code> 路径。清单外 GET 匿名返回 401，认证后仍被现有仅允许 POST 的动态请求策略拒绝（405）。所有业务管理接口继续鉴权。</p>
+<p>JavaScript 使用正确的 MIME 类型，保留 CSP 与 <code>nosniff</code>。当前采用不缓存策略，未实现压缩打包、内容哈希和 CDN 发布。前端已作为独立源码和构建模块，仍随平台服务共同部署。</p>
+<h2 id="扩展功能">扩展功能</h2>
+<ol><li>在 <code>features/</code> 新增功能目录，将页面与较复杂的异步操作分别放入 <code>page.js</code>、<code>actions.js</code>。</li><li>在 <code>api/</code> 增加对应接口；复用 <code>shared/</code> 组件、现有请求协调和错误反馈。</li><li>从 <code>router.js</code> 接入页面，需要跨页状态时定义明确的状态模块，避免模块之间循环依赖。</li><li>新增公开静态文件同步加入 <code>public-assets.txt</code>，样式由 <code>style.css</code> 显式引入。</li><li>运行模块检查和相关测试；涉及接口或静态入口时运行 Maven 回归。</li></ol>
+<h2 id="本地检查">本地检查</h2>
+<p>仓库根目录执行，前端检查使用 Node 18 及以上版本，无需安装 npm 依赖：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>node validation-console/scripts/check-modules.mjs
+node --test validation-console/tests/*.test.mjs
+mvn clean verify</code></pre>
+<p>也可进入 <code>validation-console</code> 执行 <code>npm run check</code>、<code>npm test</code>。模块检查覆盖 JS 语法、显式导入导出、可达性、循环依赖、接口调用分层以及资源清单。Maven 构建不自动执行 Node 测试，前端改动需单独执行以上命令。</p>
+<h2 id="并行-vue-实现">并行 Vue 实现</h2>
+<p><code>validation-console</code> 保留原实现；新增独立的 <code>validation-console-vue</code>，提供 Vue 3 + TypeScript 单文件组件，入口 <code>/studio-vue/</code>。两者共用后端配置数据，但前端源码、依赖、状态和静态资源目录彼此独立。详见 <a href="vue-development.html">Vue 工作台</a>。</p><nav class="reading-links" aria-label="继续阅读"><a href="vue-development.html">上一篇：Vue 开发</a><a href="docs-maintenance.html">下一篇：文档维护</a></nav><footer>来源：docs/前端模块设计.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant C as RPC客户端
+    participant S as 协议Server
+    participant A as AuthenticatedEvidenceEndpoint
+    participant V as ValidationService
+    C->>S: submit 已签名信封
+    S->>A: 交给统一EvidenceRpc
+    A->>A: 签名校验与可信principal
+    A->>V: 租户授权后提交固定事件
+    V->>V: 计划校验、幂等、持久化、调度登记
+    V-->>C: RpcReply 包含Receipt或拒绝状态

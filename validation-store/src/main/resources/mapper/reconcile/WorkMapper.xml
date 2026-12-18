@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.reconcile.store.mapper.WorkMapper">
+ <select id="schedulingSchema" resultType="map">SELECT work_bucket,next_claim_at,completed_at FROM durable_work WHERE 1=0</select>
+ <select id="body" resultType="string">SELECT payload_json FROM durable_work WHERE work_id=#{id}</select>
+ <insert id="insertWork">INSERT INTO durable_work(work_id,queue_name,payload_json,case_id,task_id,available_at,lease_until,attempts,state,work_bucket,next_claim_at,completed_at) VALUES(#{id},#{queue},#{body},#{caseId},#{taskId},#{at},0,0,'PENDING',#{bucket},#{at},0)</insert>
+ <select id="due" resultType="string">SELECT work_id FROM durable_work WHERE queue_name=#{queue} AND state='PENDING' AND available_at&lt;=#{now} AND lease_until&lt;=#{now} ORDER BY available_at LIMIT #{limit}</select>
+ <update id="claim">UPDATE durable_work SET lease_until=#{until},next_claim_at=#{until},lease_token=#{token},attempts=attempts+1 WHERE work_id=#{id} AND state='PENDING' AND available_at&lt;=#{now} AND lease_until&lt;=#{now}</update>
+ <select id="item" resultType="io.reconcile.store.queue.DurableQueue$Item">SELECT payload_json AS body,case_id,task_id,attempts FROM durable_work WHERE work_id=#{id}</select>
+ <update id="complete">UPDATE durable_work SET state='DONE',completed_at=#{now},lease_until=0,lease_token=NULL WHERE work_id=#{id} AND lease_token=#{token} AND state='PENDING'</update>
+ <update id="retry">UPDATE durable_work SET state=#{state},available_at=#{at},next_claim_at=#{at},completed_at=0,lease_until=0,last_error=#{error},lease_token=NULL WHERE work_id=#{id} AND lease_token=#{token} AND state='PENDING'</update>
+ <sql id="ids"><foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach></sql>
+ <select id="dueBatch" resultType="string" timeout="5">
+  SELECT work_id FROM durable_work
+  WHERE queue_name=#{queue} AND state='PENDING' AND next_claim_at&lt;=#{now}
+    AND available_at&lt;=#{now} AND lease_until&lt;=#{now}
+  <if test="from != 0 or to != 255">AND work_bucket BETWEEN #{from} AND #{to}</if>
+  ORDER BY next_claim_at,work_id LIMIT #{limit}
+  <if test="skipLocked">FOR UPDATE SKIP LOCKED</if>
+ </select>
+ <update id="claimBatch" timeout="5">
+  UPDATE durable_work SET lease_until=#{until},next_claim_at=#{until},lease_token=#{token},attempts=attempts+1
+  WHERE work_id IN <include refid="ids"/> AND state='PENDING' AND next_claim_at&lt;=#{now}
+    AND available_at&lt;=#{now} AND lease_until&lt;=#{now}
+ </update>
+ <select id="claimedBatch" resultType="io.reconcile.store.queue.DurableQueue$Item">
+  SELECT work_id AS id,payload_json AS body,case_id,task_id,attempts,lease_token AS token
+  FROM durable_work WHERE work_id IN <include refid="ids"/> AND lease_token=#{token} AND state='PENDING'
+  ORDER BY available_at,work_id
+ </select>
+ <update id="renewBatch" timeout="5">
+  UPDATE durable_work SET lease_until=#{until},next_claim_at=#{until}
+  WHERE state='PENDING' AND lease_until&gt;#{now} AND (
+   <foreach collection="items" item="item" separator=" OR ">(work_id=#{item.id} AND lease_token=#{item.token})</foreach>
+  )
+ </update>
+ <select id="expiredDone" resultType="string" timeout="5">
+  SELECT work_id FROM durable_work WHERE queue_name=#{queue} AND state='DONE'
+    AND completed_at&gt;0 AND completed_at&lt;#{before}
+  <if test="from != 0 or to != 255">AND work_bucket BETWEEN #{from} AND #{to}</if>
+  ORDER BY completed_at,work_id LIMIT #{limit}
+ </select>
+ <delete id="deleteDone" timeout="5">
+  DELETE FROM durable_work WHERE work_id IN <include refid="ids"/>
+    AND state='DONE' AND completed_at&gt;0 AND completed_at&lt;#{before}
+ </delete>
+ <select id="count" resultType="long">SELECT COUNT(*) FROM durable_work WHERE state=#{state}</select>
+</mapper>

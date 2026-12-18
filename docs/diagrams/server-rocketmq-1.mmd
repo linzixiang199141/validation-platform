@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant B as 业务SDK
+    participant Q as RocketMQ
+    participant C as 平台证据消费者
+    participant D as 平台事务存储
+    participant W as 调度Worker
+    B->>Q: 签名证据消息，稳定eventId
+    Q-->>B: Broker确认
+    Q->>C: 交付证据
+    C->>D: 验签授权、事件去重、落库及调度登记
+    D-->>C: 提交成功
+    C-->>Q: CONSUME_SUCCESS
+    D->>Q: 派发普通任务或deadline定时消息
+    Q->>W: 数据齐全执行或到期检查
+    W->>D: 写入比对结论、差异与统计

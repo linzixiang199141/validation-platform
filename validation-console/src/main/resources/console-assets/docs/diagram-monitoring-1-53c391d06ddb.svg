@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1435.142 580" width="1435.142" height="580" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="B" x1="76.615" y1="70" x2="76.615" y2="550" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="P" x1="216.615" y1="70" x2="216.615" y2="550" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="M" x1="394.305" y1="70" x2="394.305" y2="550" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="PR" x1="577.923" y1="70" x2="577.923" y2="550" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="G" x1="717.923" y1="70" x2="717.923" y2="550" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="A" x1="857.923" y1="70" x2="857.923" y2="550" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="S" x1="1025.239" y1="70" x2="1025.239" y2="550" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="O" x1="1215.526" y1="70" x2="1215.526" y2="550" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="B" data-to="P" data-label="HTTP/RPC/RocketMQ上报数据" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="76.615" y1="90" x2="216.615" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="146.615" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP/RPC/RocketMQ上报数据</text>
+</g>
+<g class="message" data-from="P" data-to="P" data-label="幂等入库、规则执行、提交结果" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="216.615,130 246.615,130 246.615,150 216.615,150" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="254.615" y="140" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">幂等入库、规则执行、提交结果</text>
+</g>
+<g class="message" data-from="P" data-to="M" data-label="记录次数、耗时、重试与已提交结果变更" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="216.615" y1="200" x2="394.305" y2="200" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="305.46000000000004" y="190" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">记录次数、耗时、重试与已提交结果变更</text>
+</g>
+<g class="message" data-from="PR" data-to="M" data-label="携带独立凭据抓取 /internal/prometheus" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="577.923" y1="240" x2="394.305" y2="240" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="486.11400000000003" y="230" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">携带独立凭据抓取 /internal/prometheus</text>
+</g>
+<g class="message" data-from="M" data-to="PR" data-label="进程内运行指标" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="394.305" y1="280" x2="577.923" y2="280" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="486.11400000000003" y="270" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">进程内运行指标</text>
+</g>
+<g class="message" data-from="G" data-to="PR" data-label="查询运行看板" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="717.923" y1="320" x2="577.923" y2="320" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="647.923" y="310" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">查询运行看板</text>
+</g>
+<g class="message" data-from="PR" data-to="A" data-label="规则命中，进入分组与抑制流程" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="577.923" y1="360" x2="857.923" y2="360" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="717.923" y="350" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">规则命中，进入分组与抑制流程</text>
+</g>
+<g class="message" data-from="M" data-to="S" data-label="同一次打点交给官方Meter适配器" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="394.305" y1="400" x2="1025.239" y2="400" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="709.772" y="390" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">同一次打点交给官方Meter适配器</text>
+</g>
+<g class="message" data-from="S" data-to="O" data-label="Agent周期异步发送" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="1025.239" y1="440" x2="1215.526" y2="440" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="1120.3825000000002" y="430" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Agent周期异步发送</text>
+</g>
+<g class="message" data-from="O" data-to="O" data-label="MAL聚合、看板、告警规则" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="1215.526,480 1245.526,480 1245.526,500 1215.526,500" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="1253.526" y="490" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">MAL聚合、看板、告警规则</text>
+</g>
+<g class="actor" data-id="B" data-label="业务系统" data-type="participant">
+  <rect x="30" y="30" width="93.22999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="76.615" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">业务系统</text>
+</g>
+<g class="actor" data-id="P" data-label="对账平台" data-type="participant">
+  <rect x="170" y="30" width="93.22999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="216.615" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">对账平台</text>
+</g>
+<g class="actor" data-id="M" data-label="内存指标与通用适配层" data-type="participant">
+  <rect x="303.23" y="30" width="182.14999999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="394.305" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">内存指标与通用适配层</text>
+</g>
+<g class="actor" data-id="PR" data-label="Prometheus" data-type="participant">
+  <rect x="525.38" y="30" width="105.086" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="577.923" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Prometheus</text>
+</g>
+<g class="actor" data-id="G" data-label="Grafana" data-type="participant">
+  <rect x="677.236" y="30" width="81.374" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="717.923" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Grafana</text>
+</g>
+<g class="actor" data-id="A" data-label="Alertmanager" data-type="participant">
+  <rect x="800.934" y="30" width="113.978" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="857.923" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Alertmanager</text>
+</g>
+<g class="actor" data-id="S" data-label="SkyWalking Agent" data-type="participant">
+  <rect x="954.912" y="30" width="140.654" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1025.239" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">SkyWalking Agent</text>
+</g>
+<g class="actor" data-id="O" data-label="OAP与SkyWalking UI" data-type="participant">
+  <rect x="1135.566" y="30" width="159.92" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1215.526" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">OAP与SkyWalking UI</text>
+</g>
+</svg>

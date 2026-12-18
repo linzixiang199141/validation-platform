@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant U as 接入方
+    participant W as 四步向导
+    participant P as 平台设计服务
+    participant E as 规则引擎
+    participant S as 业务SDK
+    U->>W: 填写来源、关联键、规则和等待时间
+    W->>P: 提交标准设计草稿
+    P->>P: 生成双方配置并核对关联键
+    P->>E: 执行真实样例和声明的预期
+    E-->>W: 实际值、预期值、逐项结论
+    U->>P: 保存并显式发布
+    U->>P: 按生产者下载已发布配置
+    U->>S: 加载配置并采集真实业务结果
+    S->>P: 上报证据

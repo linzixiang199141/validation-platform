@@ -1,0 +1,37 @@
+{
+  "appId": "trade-source",
+  "sceneId": "LIMIT_CHECK",
+  "planId": "limit-config",
+  "validationType": "PAIR_COMPARE",
+  "sources": {
+    "BASELINE": "trade-source",
+    "CANDIDATE": "trade-source"
+  },
+  "evidenceTimeoutMs": 30000,
+  "executors": {
+    "platform": {
+      "executorRef": "platform",
+      "principal": "platform",
+      "type": "BUILTIN",
+      "timeoutMs": 5000
+    }
+  },
+  "checks": [
+    {
+      "checkId": "LIMIT_DECISION_EQUAL",
+      "validatorId": "BUILTIN",
+      "executorRef": "platform",
+      "required": true,
+      "mode": "FIELD_COMPARE",
+      "params": {
+        "left": {
+          "path": "/results/BASELINE/result/allowed"
+        },
+        "right": {
+          "path": "/results/CANDIDATE/result/pass"
+        },
+        "operator": "EQUAL"
+      }
+    }
+  ]
+}

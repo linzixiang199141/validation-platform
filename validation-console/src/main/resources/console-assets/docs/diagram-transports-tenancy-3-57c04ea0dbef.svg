@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 843.983 550" width="843.983" height="550" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="A" x1="91.43499999999999" y1="70" x2="91.43499999999999" y2="520" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="MQ" x1="261.715" y1="70" x2="261.715" y2="520" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="L" x1="426.067" y1="70" x2="426.067" y2="520" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="D" x1="577.081" y1="70" x2="577.081" y2="520" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="W" x1="743.2855" y1="70" x2="743.2855" y2="520" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="A" data-to="MQ" data-label="alpha-evidence，身份签名＋固定eventId" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="91.43499999999999" y1="90" x2="261.715" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="176.575" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">alpha-evidence，身份签名＋固定eventId</text>
+</g>
+<g class="message" data-from="MQ" data-to="A" data-label="Broker接收确认" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="261.715" y1="130" x2="91.43499999999999" y2="130" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="176.575" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Broker接收确认</text>
+</g>
+<g class="message" data-from="MQ" data-to="L" data-label="alpha-evidence-consumer消费" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="261.715" y1="170" x2="426.067" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="343.89099999999996" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">alpha-evidence-consumer消费</text>
+</g>
+<g class="message" data-from="L" data-to="L" data-label="Topic、签名主体、tenantId一致性校验" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="426.067,210 456.067,210 456.067,230 426.067,230" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="464.067" y="220" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Topic、签名主体、tenantId一致性校验</text>
+</g>
+<g class="message" data-from="L" data-to="D" data-label="落库证据与平台待发调度事件" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="426.067" y1="280" x2="577.081" y2="280" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="501.574" y="270" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">落库证据与平台待发调度事件</text>
+</g>
+<g class="message" data-from="L" data-to="MQ" data-label="持久化成功后确认消费" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="426.067" y1="320" x2="261.715" y2="320" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="343.89099999999996" y="310" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">持久化成功后确认消费</text>
+</g>
+<g class="message" data-from="W" data-to="D" data-label="领取已提交待发事件" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="743.2855" y1="360" x2="577.081" y2="360" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="660.18325" y="350" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">领取已提交待发事件</text>
+</g>
+<g class="message" data-from="W" data-to="MQ" data-label="alpha-dispatch或alpha-deadline" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="743.2855" y1="400" x2="261.715" y2="400" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="502.50024999999994" y="390" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">alpha-dispatch或alpha-deadline</text>
+</g>
+<g class="message" data-from="MQ" data-to="W" data-label="执行消息或延迟到期消息" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="261.715" y1="440" x2="743.2855" y2="440" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="502.50024999999994" y="430" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">执行消息或延迟到期消息</text>
+</g>
+<g class="message" data-from="W" data-to="D" data-label="按主键比对或检查缺边，幂等保存结果" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="743.2855" y1="480" x2="577.081" y2="480" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="660.18325" y="470" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">按主键比对或检查缺边，幂等保存结果</text>
+</g>
+<g class="actor" data-id="A" data-label="alpha业务SDK" data-type="participant">
+  <rect x="30" y="30" width="122.86999999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="91.43499999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">alpha业务SDK</text>
+</g>
+<g class="actor" data-id="MQ" data-label="alpha独立Topics" data-type="participant">
+  <rect x="192.86999999999998" y="30" width="137.69" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="261.715" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">alpha独立Topics</text>
+</g>
+<g class="actor" data-id="L" data-label="alpha消费者" data-type="participant">
+  <rect x="370.56" y="30" width="111.01400000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="426.067" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">alpha消费者</text>
+</g>
+<g class="actor" data-id="D" data-label="alpha数据库" data-type="participant">
+  <rect x="521.5740000000001" y="30" width="111.01400000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="577.081" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">alpha数据库</text>
+</g>
+<g class="actor" data-id="W" data-label="alpha比对Worker" data-type="participant">
+  <rect x="672.588" y="30" width="141.395" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="743.2855" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">alpha比对Worker</text>
+</g>
+</svg>

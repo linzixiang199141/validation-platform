@@ -1,0 +1,17 @@
+flowchart LR
+    CASE[validation_case] -->|plan_key| PLAN[scene_plan]
+    PLAN -->|plan_key| SRC[scene_plan_source]
+    PLAN -->|plan_key| BIND[scene_plan_rule]
+    BIND -->|rule_id| RULE[validation_rule]
+    BIND -->|plan_key + executor_ref| EXE[validation_executor]
+    CASE -->|case_id| E[validation_evidence]
+    CASE -->|case_id| T[validation_task]
+    T -->|task_id| R[validation_check_result]
+    R -->|rule_id| RULE
+    CASE -->|case_id| F[validation_finding]
+    F -->|case_id| FH[validation_finding_history]
+    CASE -->|case_id| O[validation_outcome]
+    O -->|outcome_id| OE[validation_outcome_evidence]
+    OE -->|case_id + side| E
+    O -->|outcome_id| OT[validation_outcome_task]
+    OT -->|task_id，按当时状态决定是否加载报告| R

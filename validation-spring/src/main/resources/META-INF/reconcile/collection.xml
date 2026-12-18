@@ -1,0 +1,24 @@
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+  <!-- 使用方事先声明 collectionOptions、evidenceTransport；主 Spring 容器只导入一次。 -->
+  <!-- 中间件适配器可声明为普通 Bean；默认没有启用的透传通道。 -->
+  <bean id="contextPropagation" class="io.reconcile.spring.config.ContextPropagationFactory">
+    <constructor-arg ref="collectionOptions"/>
+  </bean>
+  <bean id="collectionMetrics" class="io.reconcile.sdk.capture.DeliveryMetrics"/>
+  <bean id="collectionKeyResolver" class="io.reconcile.sdk.key.RuleKeyResolver"/>
+  <bean id="collectionPublisher" class="io.reconcile.sdk.capture.AsyncEvidencePublisher" destroy-method="close">
+    <constructor-arg ref="evidenceTransport"/><constructor-arg ref="collectionOptions"/>
+    <constructor-arg ref="collectionMetrics"/>
+  </bean>
+  <bean id="collector" class="io.reconcile.sdk.capture.Collector">
+    <constructor-arg value="#{collectionOptions.bindings}"/><constructor-arg ref="collectionKeyResolver"/><constructor-arg ref="collectionPublisher"/>
+  </bean>
+  <!-- 显式采集与切面共用同一采集器，不增加投递线程池。 -->
+  <bean id="reconcileClient" class="io.reconcile.sdk.client.ReconcileClient" destroy-method="">
+    <constructor-arg ref="collector"/><constructor-arg ref="collectionMetrics"/>
+  </bean>
+  <bean id="collectionAdvisor" class="io.reconcile.spring.aop.CaptureAdvisor">
+    <constructor-arg ref="collector"/><constructor-arg value="#{collectionOptions.methods}"/><constructor-arg value="#{collectionOptions.scopes}"/>
+  </bean>
+  <bean class="org.springframework.aop.framework.autoproxy.DefaultAdvisorAutoProxyCreator"/>
+</beans>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>嵌套与集合规则 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav" open><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a aria-current="page" href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#职责与接口">职责与接口</a><a class="level-2" href="#嵌套取值">嵌套取值</a><a class="level-2" href="#集合流水线">集合流水线</a><a class="level-2" href="#新老限次明细完整规则">新老限次明细完整规则</a><a class="level-2" href="#集合规则与表达式组合">集合规则与表达式组合</a><a class="level-2" href="#扩展元数据">扩展元数据</a><a class="level-2" href="#边界与错误">边界与错误</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 配置场景与规则</div><p class="page-summary">JSON Pointer、金额、数组、过滤、投影与集合汇总。</p><h1 id="算子明细与复杂数据比对">算子明细与复杂数据比对</h1>
+<h2 id="职责与接口">职责与接口</h2>
+<p><code>OperatorDefinition</code> 描述算子名称、类别、输入输出类型、参数列表和说明；<code>OperatorParameter</code> 描述单个参数；计算实现仍使用四类 SPI。<code>RuleOperatorRegistry.catalog()</code> 返回本节点实际注册的目录，平台管理员可携带 Bearer 令牌调用 <code>POST /operators</code> 查询。</p>
+<p>这份元数据用于编辑器提示和规则配置说明，尚未实现根据元数据自动生成页面或完整的发布前静态类型检查。运行时仍由具体算子和取值解释器检查输入。</p>
+<div class="table-wrap"><table><thead><tr><th>算子类别</th><th>名称</th><th>输入 → 输出</th><th>参数与语义</th></tr></thead><tbody><tr><td>转换</td><td>DECIMAL</td><td>标量 → 数字</td><td>数字文本转 BigDecimal，非法数字无法比较</td></tr><tr><td>转换</td><td>STRING</td><td>标量 → 字符串</td><td>不接受对象/数组</td></tr><tr><td>转换</td><td>TRIM</td><td>字符串 → 字符串</td><td>去首尾空白</td></tr><tr><td>转换</td><td>MAP</td><td>标量 → JSON</td><td>mapping 字典必填，未匹配无法比较</td></tr><tr><td>比较</td><td>EQUAL / NOT_EQUAL</td><td>两个 JSON 值 → 布尔</td><td>类型严格，数字按数学值，数组保留顺序</td></tr><tr><td>比较</td><td>LTE / GTE</td><td>两个数字 → 布尔</td><td>小于等于/大于等于</td></tr><tr><td>比较</td><td>TOLERANCE</td><td>两个数字 → 布尔</td><td>tolerance 非负绝对误差必填</td></tr><tr><td>表达式</td><td>ADD / SUBTRACT / MULTIPLY</td><td>两个数字 → 数字</td><td>精确十进制计算</td></tr><tr><td>表达式</td><td>EQUAL / LTE / GTE</td><td>两个值 → 布尔</td><td>关系判断，可作为内层表达式</td></tr><tr><td>表达式</td><td>AND / OR</td><td>两个布尔 → 布尔</td><td>两侧均求值，缺字段不被短路隐藏</td></tr><tr><td>聚合</td><td>COUNT</td><td>数组 → 数字</td><td>空数组为 0</td></tr><tr><td>聚合</td><td>SUM</td><td>数组 → 数字</td><td>itemPath 默认空路径；空数组为 0</td></tr><tr><td>聚合</td><td>KEYED_SET</td><td>数组 → 按键对象</td><td>keyPath 必填；valuePath 默认整个项；重复键无法比较</td></tr><tr><td>聚合</td><td>ALL / ANY</td><td>布尔数组 → 布尔</td><td>全部满足/至少一项满足；空数组无法比较</td></tr></tbody></table></div>
+<p>共 22 个内置算子定义。同名算子可以分别出现在比较和表达式目录。无元数据的旧扩展仍可执行，但目录会明确标为 documented=false，不伪造类型和参数说明。</p>
+<h2 id="嵌套取值">嵌套取值</h2>
+<p>独立 <code>ValueResolver</code> 接收配置和任意 JSON 文档，平台将整个 ValidationTask 作为根文档传入。每个取值节点必须只使用一种结构：literal、path、op、object、select 或 aggregate。无需业务编写校验代码。</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{&quot;path&quot;: &quot;/results/CANDIDATE/result/data/items/0/usage/count&quot;}</code></pre>
+<p>对象层级和数组下标直接使用 JSON Pointer。键包含 <code>/</code> 或 <code>~</code> 时分别写作 <code>~1</code> 或 <code>~0</code>。本实现不使用 JSONPath 的 <code>$</code>、通配符或字符串过滤表达式；批量取值使用明确的集合节点，避免混淆路径语法。</p>
+<p>顶层 CURRENT 和 ROOT 都指向完整输入；进入集合元素后，CURRENT 指向当前元素，ROOT 始终指向完整任务。未指定 scope 默认为 CURRENT。</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;op&quot;: &quot;LTE&quot;,
+  &quot;args&quot;: [
+    {&quot;path&quot;: &quot;/usage/count&quot;},
+    {&quot;path&quot;: &quot;/results/CANDIDATE/evidence/limitTimes&quot;, &quot;scope&quot;: &quot;ROOT&quot;}
+  ]
+}</code></pre>
+<p>嵌套集合进入内层后 CURRENT 会切换到内层元素；目前没有 PARENT 作用域，需要父级字段时先投影为包含所需字段的对象或从 ROOT 的明确路径读取。</p>
+<h2 id="集合流水线">集合流水线</h2>
+<p>select 的 source 可以是任意取值节点，steps 按顺序执行：</p>
+<div class="table-wrap"><table><thead><tr><th>步骤</th><th>配置</th><th>作用</th></tr></thead><tbody><tr><td>FILTER</td><td>predicate 布尔表达式</td><td>筛选元素；缺字段或非布尔为无法比较</td></tr><tr><td>PROJECT</td><td>value 取值节点</td><td>每项变换成字段、表达式结果或自定义对象</td></tr><tr><td>FLATTEN</td><td>value 数组取值节点</td><td>每项取出数组，展开一层；多层结构显式串联步骤</td></tr></tbody></table></div>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;select&quot;: {
+    &quot;source&quot;: {&quot;path&quot;: &quot;/results/BASELINE/result/groups&quot;},
+    &quot;steps&quot;: [
+      {&quot;operation&quot;: &quot;FLATTEN&quot;, &quot;value&quot;: {&quot;path&quot;: &quot;/limits&quot;}},
+      {&quot;operation&quot;: &quot;FILTER&quot;, &quot;predicate&quot;: {&quot;path&quot;: &quot;/active&quot;}},
+      {
+        &quot;operation&quot;: &quot;PROJECT&quot;,
+        &quot;value&quot;: {
+          &quot;object&quot;: {
+            &quot;key&quot;: {&quot;path&quot;: &quot;/id&quot;},
+            &quot;count&quot;: {&quot;path&quot;: &quot;/used&quot;}
+          }
+        }
+      }
+    ]
+  }
+}</code></pre>
+<p>object 的每个字段都是取值节点，可以再嵌套 object 或 select。投影时把两侧不同字段统一成 key/count 等字段，再使用 KEYED_SET 对齐。数组直接 EQUAL 保留顺序；需要忽略顺序时显式按键聚合，重复键不会被覆盖。</p>
+<h2 id="新老限次明细完整规则">新老限次明细完整规则</h2>
+<p>老结果为 groups[].limits[]，新结果为 data.items[]；标识字段分别为 id / limitCode，次数字段分别为 used / usage.count。下面按生效项对齐并比较，顺序变化不产生差异。</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;checkId&quot;: &quot;LIMIT_ITEMS&quot;,
+  &quot;mode&quot;: &quot;FIELD_COMPARE&quot;,
+  &quot;executorRef&quot;: &quot;platform&quot;,
+  &quot;required&quot;: true,
+  &quot;params&quot;: {
+    &quot;left&quot;: {
+      &quot;source&quot;: {
+        &quot;select&quot;: {
+          &quot;source&quot;: {
+            &quot;path&quot;: &quot;/results/BASELINE/result/groups&quot;
+          },
+          &quot;steps&quot;: [
+            {
+              &quot;operation&quot;: &quot;FLATTEN&quot;,
+              &quot;value&quot;: {
+                &quot;path&quot;: &quot;/limits&quot;
+              }
+            },
+            {
+              &quot;operation&quot;: &quot;FILTER&quot;,
+              &quot;predicate&quot;: {
+                &quot;path&quot;: &quot;/active&quot;
+              }
+            },
+            {
+              &quot;operation&quot;: &quot;PROJECT&quot;,
+              &quot;value&quot;: {
+                &quot;object&quot;: {
+                  &quot;key&quot;: {
+                    &quot;path&quot;: &quot;/id&quot;
+                  },
+                  &quot;count&quot;: {
+                    &quot;path&quot;: &quot;/used&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      &quot;aggregate&quot;: &quot;KEYED_SET&quot;,
+      &quot;keyPath&quot;: &quot;/key&quot;,
+      &quot;valuePath&quot;: &quot;/count&quot;
+    },
+    &quot;right&quot;: {
+      &quot;source&quot;: {
+        &quot;select&quot;: {
+          &quot;source&quot;: {
+            &quot;path&quot;: &quot;/results/CANDIDATE/result/data/items&quot;
+          },
+          &quot;steps&quot;: [
+            {
+              &quot;operation&quot;: &quot;FILTER&quot;,
+              &quot;predicate&quot;: {
+                &quot;path&quot;: &quot;/enabled&quot;
+              }
+            },
+            {
+              &quot;operation&quot;: &quot;PROJECT&quot;,
+              &quot;value&quot;: {
+                &quot;object&quot;: {
+                  &quot;key&quot;: {
+                    &quot;path&quot;: &quot;/limitCode&quot;
+                  },
+                  &quot;count&quot;: {
+                    &quot;path&quot;: &quot;/usage/count&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      &quot;aggregate&quot;: &quot;KEYED_SET&quot;,
+      &quot;keyPath&quot;: &quot;/key&quot;,
+      &quot;valuePath&quot;: &quot;/count&quot;
+    },
+    &quot;operator&quot;: &quot;EQUAL&quot;
+  }
+}</code></pre>
+<p>完整发布计划和输入示例分别位于 <code>validation-examples/src/main/resources/plans/limit-nested-items.json</code> 与 <code>limit-nested-input.json</code>。集成测试实际向平台上报两侧结果，验证 MATCH、DIFF、重复键 UNCOMPARABLE 及差异落库。</p>
+<h2 id="集合规则与表达式组合">集合规则与表达式组合</h2>
+<p>聚合本身也是取值节点，可嵌入 ADD、LTE、EQUAL 等表达式，也能作为 FIELD_COMPARE 左右操作数。单边规则可逐项计算是否符合条件，再用 ALL 判断：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;checkId&quot;: &quot;ALL_LIMIT_ITEMS_VALID&quot;,
+  &quot;mode&quot;: &quot;ASSERTION&quot;,
+  &quot;executorRef&quot;: &quot;platform&quot;,
+  &quot;required&quot;: true,
+  &quot;params&quot;: {
+    &quot;assertion&quot;: {
+      &quot;aggregate&quot;: &quot;ALL&quot;,
+      &quot;source&quot;: {
+        &quot;select&quot;: {
+          &quot;source&quot;: {&quot;path&quot;: &quot;/results/CANDIDATE/result/items&quot;},
+          &quot;steps&quot;: [{
+            &quot;operation&quot;: &quot;PROJECT&quot;,
+            &quot;value&quot;: {
+              &quot;op&quot;: &quot;EQUAL&quot;,
+              &quot;args&quot;: [
+                {&quot;path&quot;: &quot;/allowed&quot;},
+                {
+                  &quot;op&quot;: &quot;LTE&quot;,
+                  &quot;args&quot;: [
+                    {&quot;op&quot;: &quot;ADD&quot;, &quot;args&quot;: [{&quot;path&quot;: &quot;/usedTimes&quot;}, {&quot;path&quot;: &quot;/requestedTimes&quot;}]},
+                    {&quot;path&quot;: &quot;/limitTimes&quot;}
+                  ]
+                }
+              ]
+            }
+          }]
+        }
+      }
+    }
+  }
+}</code></pre>
+<p>上述规则只适用于业务已经确认该次数判定约定的场景；平台根据采集时快照校验。复杂规则的结果统一落入平台规则明细和差异记录，目前不自动展开为“每个元素一条差异记录”，也没有逐节点执行轨迹页面。</p>
+<h2 id="扩展元数据">扩展元数据</h2>
+<p>平台扩展仍声明计算 Bean，并可额外声明 <code>OperatorDefinition</code> Bean。平台启动时先注册计算实现，再绑定元数据，最后冻结目录。</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Bean
+public OperatorDefinition limitDistanceDefinition() {
+    return new OperatorDefinition(
+        &quot;LIMIT_DISTANCE&quot;, OperatorDefinition.Category.COMPARISON,
+        &quot;限次计数差距&quot;, &quot;NUMBER, NUMBER&quot;, &quot;BOOLEAN&quot;,
+        Collections.singletonList(new OperatorParameter(
+            &quot;distance&quot;, &quot;NUMBER&quot;, true, &quot;允许的非负绝对差距&quot;)), true);
+}</code></pre>
+<p>LIMIT_DISTANCE 的计算 Bean 必须已经存在。只提供元数据无法注册可执行算子。当前元数据不是动态类加载协议；新增计算逻辑仍由平台部署。</p>
+<h2 id="边界与错误">边界与错误</h2>
+<ul><li>最大配置嵌套深度 16，每个 select 最多 32 个步骤，每个投影对象最多 1000 个字段。</li><li>单数组及展开后数组最多 10000 项；一次顶层取值共享最多 100000 次节点/逐项操作预算，嵌套不会重置。复杂度超限返回 ERROR。</li><li>预算覆盖框架编排，不会中断自定义 Java 算子内部的任意循环；扩展仍需线程安全、只读且有限耗时。</li><li>缺字段、null 路径值、非法筛选类型、重复键返回 UNCOMPARABLE。空集合 COUNT/SUM 为零，ALL/ANY 为 UNCOMPARABLE；空集合相等不代表质量验证自动通过，需按场景增加数量或完整性规则。</li><li>未知步骤、歧义取值结构、非法参数返回 ERROR。旧 literal 直接返回的语义保持兼容，不对 literal 附加 transform。</li><li>本期没有无限消息窗口、跨批次 JOIN、任意 JSONPath、父元素变量或无限递归展开。</li></ul><nav class="reading-links" aria-label="继续阅读"><a href="rules.html">上一篇：规则配置与执行</a></nav><footer>来源：docs/算子明细与复杂取值.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

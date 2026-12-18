@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant B as 业务请求
+    participant O as 真实生效的业务逻辑
+    participant C as 无副作用的参考或候选逻辑
+    participant P as 平台
+    B->>O: 按业务路由执行并得到实际结果
+    O-->>B: 返回或提交真正使用的结果
+    O->>P: 采样上报实际结果与执行依据
+    O->>C: 仅在配置旁路或灰度参考验证时调用
+    C->>P: 上报可关联的参考或候选结果
+    P->>P: 按预先配置的双边或单边验证计划执行

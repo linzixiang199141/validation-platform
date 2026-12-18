@@ -1,0 +1,10 @@
+flowchart LR
+    A[平台 Spring 扩展 Bean] --> B[RuleOperatorRegistry 注册并冻结]
+    C[PlatformWorker 领取任务] --> D[RuleEngine]
+    D --> E[ConfiguredRuleExecutor 按模式查表]
+    E --> F[独立模式处理器]
+    F --> G[RuleEvaluation 取值和限制检查]
+    G --> B
+    B --> H[转换 / 比较 / 表达式 / 聚合算子]
+    H --> I[统一 CheckResult]
+    I --> J[平台保存认定与差异]

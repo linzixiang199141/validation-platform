@@ -1,0 +1,152 @@
+<?xml version="1.0" ?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  
+
+  <parent>
+    <groupId>io.reconcile</groupId>
+    <artifactId>validation-platform</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  
+
+  <artifactId>validation-server-distribution</artifactId>
+  
+
+  <dependencies>
+    <dependency>
+      <groupId>io.reconcile</groupId>
+      <artifactId>validation-server</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+  
+
+  <profiles>
+    <!-- 标准 Spring Cloud HTTP 注册，与平台 registry-consul 目录格式独立。 -->
+    <profile>
+      <id>spring-cloud-consul</id>
+      <dependencies>
+        <dependency>
+          <groupId>org.springframework.cloud</groupId>
+          <artifactId>spring-cloud-starter-consul-discovery</artifactId>
+          <version>3.1.4</version>
+        </dependency>
+      </dependencies>
+    </profile>
+<profile><id>registry-sofa</id><dependencies><dependency><groupId>io.reconcile</groupId><artifactId>validation-discovery-sofa</artifactId><version>${project.version}</version></dependency></dependencies></profile><profile><id>registry-etcd</id><dependencies><dependency><groupId>io.reconcile</groupId><artifactId>validation-discovery-etcd</artifactId><version>${project.version}</version></dependency></dependencies></profile><profile><id>registry-eureka</id><dependencies><dependency><groupId>io.reconcile</groupId><artifactId>validation-discovery-eureka</artifactId><version>${project.version}</version></dependency></dependencies></profile><profile><id>registry-consul</id><dependencies><dependency><groupId>io.reconcile</groupId><artifactId>validation-discovery-consul</artifactId><version>${project.version}</version></dependency></dependencies></profile><profile><id>registry-zookeeper</id><dependencies><dependency><groupId>io.reconcile</groupId><artifactId>validation-discovery-zookeeper</artifactId><version>${project.version}</version></dependency></dependencies></profile><profile><id>registry-nacos</id><dependencies><dependency><groupId>io.reconcile</groupId><artifactId>validation-discovery-nacos</artifactId><version>${project.version}</version></dependency></dependencies></profile>
+    <profile>
+      <id>dubbo</id>
+      <dependencies>
+        <dependency>
+          <groupId>io.reconcile</groupId>
+          <artifactId>validation-transport-dubbo-server</artifactId>
+          <version>${project.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+    
+
+    <profile>
+      <id>grpc</id>
+      <dependencies>
+        <dependency>
+          <groupId>io.reconcile</groupId>
+          <artifactId>validation-transport-grpc-server</artifactId>
+          <version>${project.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+    
+
+    <profile>
+      <id>thrift</id>
+      <dependencies>
+        <dependency>
+          <groupId>io.reconcile</groupId>
+          <artifactId>validation-transport-thrift-server</artifactId>
+          <version>${project.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+    
+
+    <profile>
+      <id>sofa</id>
+      <dependencies>
+        <dependency>
+          <groupId>io.reconcile</groupId>
+          <artifactId>validation-transport-sofa-server</artifactId>
+          <version>${project.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+    
+
+    <profile>
+      <id>brpc</id>
+      <dependencies>
+        <dependency>
+          <groupId>io.reconcile</groupId>
+          <artifactId>validation-transport-brpc-server</artifactId>
+          <version>${project.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+    
+
+    <profile>
+      <id>tars</id>
+      <dependencies>
+        <dependency>
+          <groupId>io.reconcile</groupId>
+          <artifactId>validation-transport-tars-server</artifactId>
+          <version>${project.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+    
+
+    <profile>
+      <id>rocketmq</id>
+      <dependencies>
+        <dependency>
+          <groupId>io.reconcile</groupId>
+          <artifactId>validation-transport-rocketmq-server</artifactId>
+          <version>${project.version}</version>
+        </dependency>
+      </dependencies>
+    </profile>
+    
+
+  </profiles>
+  
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>${spring-boot.version}</version>
+        <configuration>
+          <mainClass>io.reconcile.server.ServerApplication</mainClass>
+          <classifier>exec</classifier>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>repackage</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+  
+
+</project>

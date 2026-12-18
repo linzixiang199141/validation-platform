@@ -1,0 +1,5 @@
+syntax = "proto3";
+package reconcile.v1;
+import "google/protobuf/wrappers.proto";
+// StringValue.value holds a signed envelope / RpcReply JSON.
+service Evidence { rpc Submit(google.protobuf.StringValue) returns (google.protobuf.StringValue); }

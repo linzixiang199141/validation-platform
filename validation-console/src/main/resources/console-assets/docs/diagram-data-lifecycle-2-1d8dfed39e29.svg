@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604.891 575" width="604.891" height="575" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="W" x1="91.435" y1="70" x2="91.435" y2="545" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="DB" x1="247.26549999999997" y1="70" x2="247.26549999999997" y2="545" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="FS" x1="388.27599999999995" y1="70" x2="388.27599999999995" y2="545" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="UI" x1="528.276" y1="70" x2="528.276" y2="545" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="W" data-to="DB" data-label="按终态和时间索引取一批候选" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="91.435" y1="90" x2="247.26549999999997" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="169.35025" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">按终态和时间索引取一批候选</text>
+</g>
+<g class="message" data-from="DB" data-to="W" data-label="只返回有界候选" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="247.26549999999997" y1="130" x2="91.435" y2="130" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="169.35025" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">只返回有界候选</text>
+</g>
+<g class="message" data-from="W" data-to="DB" data-label="检查处理状态和工作租约，读取不可变证据" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="91.435" y1="170" x2="247.26549999999997" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="169.35025" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">检查处理状态和工作租约，读取不可变证据</text>
+</g>
+<g class="message" data-from="W" data-to="FS" data-label="多实例合写一个归档段，刷盘并封口" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="91.435" y1="210" x2="388.27599999999995" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="239.85549999999998" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">多实例合写一个归档段，刷盘并封口</text>
+</g>
+<g class="message" data-from="W" data-to="FS" data-label="按偏移回读，核对长度、摘要与原始字节" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="91.435" y1="250" x2="388.27599999999995" y2="250" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="239.85549999999998" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">按偏移回读，核对长度、摘要与原始字节</text>
+</g>
+<g class="message" data-from="FS" data-to="W" data-label="校验通过" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="388.27599999999995" y1="290" x2="91.435" y2="290" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="239.85549999999998" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">校验通过</text>
+</g>
+<g class="message" data-from="W" data-to="DB" data-label="锁实例，重查状态与内容" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="91.435" y1="330" x2="247.26549999999997" y2="330" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="169.35025" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">锁实例，重查状态与内容</text>
+</g>
+<g class="message" data-from="W" data-to="DB" data-label="同一事务保存指针并清空大字段" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="91.435" y1="385" x2="247.26549999999997" y2="385" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="169.35025" y="375" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">同一事务保存指针并清空大字段</text>
+</g>
+<g class="message" data-from="UI" data-to="DB" data-label="查询实例索引及归档地址" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="528.276" y1="425" x2="247.26549999999997" y2="425" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="387.77074999999996" y="415" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">查询实例索引及归档地址</text>
+</g>
+<g class="message" data-from="UI" data-to="FS" data-label="服务端按地址回读并校验" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="528.276" y1="465" x2="388.27599999999995" y2="465" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="458.27599999999995" y="455" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">服务端按地址回读并校验</text>
+</g>
+<g class="message" data-from="FS" data-to="UI" data-label="原采集结果及校验明细" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="388.27599999999995" y1="505" x2="528.276" y2="505" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="458.27599999999995" y="495" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">原采集结果及校验明细</text>
+</g>
+<g class="note" data-position="over" data-actors="W,DB">
+  <polygon points="73.36524999999997,338 259.33525,338 265.33525,344 265.33525,361 73.36524999999997,361" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="259.33525,338 265.33525,344 259.33525,344" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="169.35025" y="349.5" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">发生变化则跳过，保留在线数据</text>
+</g>
+<g class="actor" data-id="W" data-label="生命周期线程" data-type="participant">
+  <rect x="30.000000000000007" y="30" width="122.86999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="91.435" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">生命周期线程</text>
+</g>
+<g class="actor" data-id="DB" data-label="平台MySQL" data-type="participant">
+  <rect x="192.86999999999998" y="30" width="108.79099999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="247.26549999999997" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">平台MySQL</text>
+</g>
+<g class="actor" data-id="FS" data-label="归档存储" data-type="participant">
+  <rect x="341.66099999999994" y="30" width="93.22999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="388.27599999999995" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">归档存储</text>
+</g>
+<g class="actor" data-id="UI" data-label="结果详情" data-type="participant">
+  <rect x="481.66099999999994" y="30" width="93.22999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="528.276" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">结果详情</text>
+</g>
+</svg>

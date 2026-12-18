@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>协议入口与租户配置 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav" open><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a aria-current="page" href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一整体架构">一、整体架构</a><a class="level-2" href="#二openfeign-与原生-http">二、OpenFeign 与原生 HTTP</a><a class="level-3" href="#原生-http">原生 HTTP</a><a class="level-3" href="#spring-cloud-原生服务发现">Spring Cloud 原生服务发现</a><a class="level-3" href="#spring-boot-直连接入-openfeign">Spring Boot 直连接入 OpenFeign</a><a class="level-3" href="#普通-spring-接入-openfeign">普通 Spring 接入 OpenFeign</a><a class="level-2" href="#三六种-rpc-接入">三、六种 RPC 接入</a><a class="level-3" href="#模块与协议">模块与协议</a><a class="level-3" href="#普通-spring-与-boot-的共同用法">普通 Spring 与 Boot 的共同用法</a><a class="level-3" href="#服务端打包与启用">服务端打包与启用</a><a class="level-2" href="#四租户如何确定">四、租户如何确定</a><a class="level-2" href="#五存储与执行隔离">五、存储与执行隔离</a><a class="level-2" href="#六rocketmq-多租户流转">六、RocketMQ 多租户流转</a><a class="level-2" href="#七执行边界与扩展位置">七、执行边界与扩展位置</a><a class="level-2" href="#八验收与排查">八、验收与排查</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 部署与运维</div><p class="page-summary">服务端开关、可信身份、独立库和 Topic 配置。</p><h1 id="多协议接入与租户隔离">多协议接入与租户隔离</h1>
+<p>平台统一接收采集数据、关联业务实例并执行比对。原生 HTTP、OpenFeign、RocketMQ 和六种 RPC 适配共用相同的数据模型和平台处理逻辑，业务方选择一种上报通道即可。</p>
+<h2 id="一整体架构">一、整体架构</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-transports-tenancy-1-ce25f1a6ee32.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-transports-tenancy-1-ce25f1a6ee32.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant B as 业务采集点
+    participant S as SDK与发送线程池
+    participant T as HTTP／Feign／RPC／RocketMQ
+    participant A as 平台认证与租户授权
+    participant D as 租户数据库
+    participant W as 租户比对Worker
+    participant C as 工作台
+    B-&gt;&gt;S: 采集业务输入、真实结果、关联字段
+    S-&gt;&gt;T: 携带固定身份、eventId上报
+    T-&gt;&gt;A: HTTP令牌或消息／RPC签名
+    A-&gt;&gt;A: 解析可信tenantId、校验应用、限流
+    A-&gt;&gt;D: 持久化采集数据与待执行任务
+    D--&gt;&gt;S: HTTP／RPC返回平台接收回执
+    D-&gt;&gt;W: 数据齐全触发比对／到期检查
+    W-&gt;&gt;D: 写入规则结果、差异及统计数据
+    C-&gt;&gt;A: 携带租户管理员身份查询
+    A-&gt;&gt;D: 只查询身份所属租户
+    D--&gt;&gt;C: 场景配置、结果、异常分析</code></pre></details>
+<p>RocketMQ 的 SDK 回执为 <code>BROKER_ACCEPTED</code>，只表示 Broker 接收；平台消费落库后才确认消费。HTTP、OpenFeign、RPC 的 <code>ACCEPTED</code> 表示平台已接收持久化，均不等于比对通过。</p>
+<div class="table-wrap"><table><thead><tr><th>层次</th><th>责任</th><th>对应模块</th></tr></thead><tbody><tr><td>业务采集</td><td>AOP、显式采集、关联键、同步或异步投递</td><td>validation-sdk、validation-spring、validation-spring-boot-starter</td></tr><tr><td>客户端协议</td><td>直连或注册发现、身份、超时、上报回执</td><td>validation-transport-*</td></tr><tr><td>服务端协议</td><td>接收请求、签名校验、生命周期管理</td><td>validation-transport-*-server</td></tr><tr><td>租户边界</td><td>可信身份映射、配额、路由、资源池</td><td>validation-server 中的 tenant 包</td></tr><tr><td>平台核心</td><td>采集存储、规则执行、结果查询</td><td>validation-server、validation-store、validation-engine</td></tr><tr><td>服务发行</td><td>按 Maven profile 选择协议依赖</td><td>validation-server-distribution</td></tr></tbody></table></div>
+<p>客户端模块不引入平台数据库或服务端模块。RPC 公共模块不依赖 Spring，普通 Spring 通过 Bean 管理客户端；Boot 继续使用原有采集 starter。服务端提供独立启停开关。</p>
+<p>注册中心支持矩阵、客户端/服务端完整配置见 <a href="discovery.html">注册中心与直连接入</a>。下面保留的固定地址示例属于 DIRECT 模式；REGISTRY 模式不能同时填写直连地址。</p>
+<h2 id="二openfeign-与原生-http">二、OpenFeign 与原生 HTTP</h2>
+<h3 id="原生-http">原生 HTTP</h3>
+<p>保留已有 <code>HttpEvidenceTransport + HttpJsonClient</code> 接入方式，配置见 <a href="onboarding.html">业务系统接入指南</a>。不引入 OpenFeign 模块即可继续使用。原生 HTTP 和 OpenFeign 调用同一个 <code>/evidence</code> 接口，服务端不需要部署两份接口。</p>
+<h3 id="spring-cloud-原生服务发现">Spring Cloud 原生服务发现</h3>
+<p>OpenFeign 已实现 <code>validation.transport.openfeign.discovery.mode=SPRING_CLOUD</code>，配置 <code>service-id</code> 并删除固定 <code>url</code>，使用宿主原生 DiscoveryClient / Spring Cloud LoadBalancer。服务端 HTTP 选择同名模式并加载原生发现 starter。完整客户端、服务端、普通 Spring 示例见 <a href="report-openfeign.html">OpenFeign 模块文档</a>。既有 <code>REGISTRY</code> 为平台目录模式，与原生 Spring Cloud 记录不同；客户端也可使用更明确的 <code>PLATFORM_REGISTRY</code> 名称。</p>
+<h3 id="spring-boot-直连接入-openfeign">Spring Boot 直连接入 OpenFeign</h3>
+<p>业务项目引入 <code>validation-spring-boot-starter</code> 和 <code>validation-transport-openfeign</code>，从平台下载 <code>reconcile.json</code>。使用以下配置：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>reconcile:
+  enabled: true
+  config: classpath:reconcile.json
+validation:
+  transport:
+    type: OPENFEIGN
+    openfeign:
+      url: http://127.0.0.1:9080
+      token: ${RECONCILE_REPORT_TOKEN}
+      connect-timeout-ms: 1000
+      read-timeout-ms: 3000</code></pre>
+<p><code>OpenFeignTransportAutoConfiguration</code> 创建 <code>EvidenceTransport</code>，采集 starter 将它注入 <code>AsyncEvidencePublisher</code>。只在明确选择 <code>OPENFEIGN</code> 时创建客户端；存在业务自行提供的 <code>EvidenceTransport</code> Bean 时不覆盖。一个 Publisher 对应一个主通道，需要降级时显式装配既有降级通道，不同时注册多个无区分的 Bean。</p>
+<p>Feign 使用独立 <code>contextId</code>，不改变业务其他 Feign 客户端；关闭 Feign 自身重试和自动重定向，超时有限。SDK 重投时沿用同一 <code>eventId</code>，由平台幂等接收。</p>
+<h3 id="普通-spring-接入-openfeign">普通 Spring 接入 OpenFeign</h3>
+<p>普通 Spring 5 项目可以显式导入 Spring Cloud Feign 的配置，仍使用现有普通 Spring 采集装配：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Configuration
+@Import({
+    org.springframework.boot.autoconfigure.http.HttpMessageConvertersAutoConfiguration.class,
+    org.springframework.cloud.openfeign.FeignAutoConfiguration.class,
+    io.reconcile.openfeign.OpenFeignTransportAutoConfiguration.class
+})
+public class FeignReportingConfiguration {
+    // Environment 中提供上面的 validation.transport.* 属性。
+    // 原有 CollectionOptions、Collector 和 AOP 按普通 Spring 接入文档装配。
+}</code></pre>
+<p>该方式使用 Spring Cloud OpenFeign 组件，不要求通过 SpringApplication 启动。旧 Spring 3.2 项目保持原生 HTTP 或无 Spring 依赖的 RPC 客户端；不要将 OpenFeign 3.1 直接塞入旧 Spring 容器。本工程的 Feign 组合为 Spring 5.3、Boot 2.7、OpenFeign 3.1，Boot 3 需另行适配。</p>
+<h2 id="三六种-rpc-接入">三、六种 RPC 接入</h2>
+<h3 id="模块与协议">模块与协议</h3>
+<div class="table-wrap"><table><thead><tr><th>协议</th><th>业务依赖</th><th>服务端依赖</th><th>默认端口</th><th>实现</th></tr></thead><tbody><tr><td>Dubbo</td><td>validation-transport-dubbo</td><td>validation-transport-dubbo-server</td><td>20880</td><td>Dubbo 原生协议，支持 group</td></tr><tr><td>gRPC</td><td>validation-transport-grpc</td><td>validation-transport-grpc-server</td><td>9091</td><td>HTTP/2 unary，protobuf StringValue</td></tr><tr><td>Thrift</td><td>validation-transport-thrift</td><td>validation-transport-thrift-server</td><td>9092</td><td>TBinaryProtocol、unframed</td></tr><tr><td>SOFARPC</td><td>validation-transport-sofa</td><td>validation-transport-sofa-server</td><td>12200</td><td>Bolt，支持 uniqueId</td></tr><tr><td>bRPC</td><td>validation-transport-brpc</td><td>validation-transport-brpc-server</td><td>8002</td><td>baidu_std，protobuf StringValue</td></tr><tr><td>Tars</td><td>validation-transport-tars</td><td>validation-transport-tars-server</td><td>18600</td><td>Tars 原生协议，固定 servant 对象</td></tr></tbody></table></div>
+<p>各协议客户端实现 <code>EvidenceRpc</code>，上层统一包装为 <code>RpcEvidenceTransport</code>。这些入口用于采集上报；场景编辑、规则管理、查询与下载继续复用 HTTP API。六种协议均有真实 socket 往返测试，不是用 HTTP 冒充 RPC。</p>
+<h3 id="普通-spring-与-boot-的共同用法">普通 Spring 与 Boot 的共同用法</h3>
+<p>下面以 Dubbo 为例；Bean 的销毁方法释放自身引用，不关闭业务其他客户端：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Configuration
+public class RpcReportingConfiguration {
+    @Bean(destroyMethod = &quot;close&quot;)
+    public io.reconcile.dubbo.DubboEvidenceClient evidenceRpc(
+            @Value(&quot;${report.dubbo-url}&quot;) String url,
+            @Value(&quot;${report.group}&quot;) String group) {
+        return io.reconcile.dubbo.DubboEvidenceClient.connect(url, group, 3000);
+    }
+
+    @Bean
+    public io.reconcile.api.transport.EvidenceTransport evidenceTransport(
+            io.reconcile.dubbo.DubboEvidenceClient client,
+            @Value(&quot;${report.principal}&quot;) String principal,
+            @Value(&quot;${report.secret}&quot;) String secret) {
+        return new io.reconcile.rpc.RpcEvidenceTransport(client, principal, secret);
+    }
+}</code></pre>
+<p>普通 Spring 导入此配置并沿用已有采集组件；Boot 导入此配置，设置 <code>reconcile.enabled=true</code>，采集 starter 自动使用这个 <code>EvidenceTransport</code>。业务方不实现比对规则执行器。</p>
+<p>其他协议只替换客户端 Bean，<code>RpcEvidenceTransport</code> 保持一致：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>// gRPC：channel 由这个客户端拥有，Bean destroyMethod=&quot;close&quot;。
+new GrpcEvidenceClient(
+    io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder
+        .forAddress(&quot;127.0.0.1&quot;, 9091)
+        .usePlaintext().disableRetry().build(), 3000);
+
+// Thrift：每次请求创建并关闭连接，没有需要销毁的常驻客户端。
+new ThriftEvidenceClient(&quot;127.0.0.1&quot;, 9092, 3000);
+
+// SOFARPC：alias 与服务端配置一致，Bean destroyMethod=&quot;close&quot;。
+SofaEvidenceClient.connect(&quot;bolt://127.0.0.1:12200&quot;,
+    &quot;Reconcile.Evidence.Service&quot;, 3000);
+
+// bRPC：Bean destroyMethod=&quot;close&quot;。
+new BrpcEvidenceClient(&quot;list://127.0.0.1:8002&quot;, 3000);
+
+// Tars：优先复用业务已有 communicator，此处 false 表示不由 SDK 关闭。
+new TarsEvidenceClient(communicator,
+    &quot;Reconcile.Evidence.Service@tcp -h 127.0.0.1 -p 18600&quot;, false);</code></pre>
+<p>gRPC 的明文配置用于本机联调。跨网络部署通过 TLS builder、网关或服务网格配置链路加密；HMAC 负责认证和完整性，不负责加密。Tars 的 <code>CommunicatorConfig</code> 需设置有限连接和同步调用超时。Dubbo 可传入已有 <code>ReferenceConfig</code>、SOFA 可传入已有 <code>ConsumerConfig</code> 接入注册中心；直连工厂默认关闭框架重试。</p>
+<h3 id="服务端打包与启用">服务端打包与启用</h3>
+<p>按需打包，例如只引入 gRPC 与 Dubbo：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>mvn -s config/maven-settings.xml \
+  -pl validation-server-distribution -am -Pgrpc,dubbo package
+
+java -jar validation-server-distribution/target/validation-server-distribution-1.0.0-SNAPSHOT-exec.jar \
+  --spring.config.additional-location=file:/path/to/platform.yml</code></pre>
+<p>profile 可选值为 <code>dubbo,grpc,thrift,sofa,brpc,tars,rocketmq</code>，逗号组合。不选择 profile 的发行包仅包含原有 HTTP 服务。</p>
+<p>运行配置示例：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    rpc:
+      secrets:
+        alpha-source: ${ALPHA_RPC_SECRET}
+    ingress:
+      grpc:
+        enabled: true
+        host: 127.0.0.1
+        port: 9091
+      dubbo:
+        enabled: false
+      thrift:
+        enabled: false
+      sofa:
+        enabled: false
+      brpc:
+        enabled: false
+      tars:
+        enabled: false</code></pre>
+<p>六种入口默认均不启用。依赖不存在时不会装配；依赖存在但 <code>enabled=false</code> 时也不会创建监听器、协议线程池或注册服务。运行时开启某协议前必须已把该模块打进发行包。修改启停配置后重启部署，不提供动态热开关。</p>
+<p><code>alias</code> 仅用于 Dubbo 的 group、SOFA 的 uniqueId、Tars 的 servant。gRPC、Thrift、bRPC 使用固定 IDL 服务，不使用 alias。Dubbo 会把 loopback 地址规范化为本机地址，部署应配置明确可达的网卡 IP；本机有 VPN 时尤其要避免选到 VPN 虚拟地址。其他适配默认监听本机，外部开放时显式配置 host。</p>
+<p>Tars 独立服务入口使用框架全局宿主对象，同一 JVM 已存在 Tars 服务宿主时会拒绝覆盖。已有 Tars 宿主可注册 <code>TarsEvidenceServer.Handler</code>，复用统一认证入口。</p>
+<p>普通 Spring 服务端可显式导入对应 <code>*EvidenceServerConfiguration</code>，提供已有 <code>ValidationService</code> 和部署属性；生命周期由容器管理。自动配置采用 Boot 2 的 <code>spring.factories</code>。</p>
+<h2 id="四租户如何确定">四、租户如何确定</h2>
+<p>租户是数据、配置与资源的隔离边界；<code>appId</code> 是租户内部的场景归属应用。两个系统参与同一对账场景时，必须归属同一租户并获得相应数据侧权限。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-transports-tenancy-2-b0799baee459.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-transports-tenancy-2-b0799baee459.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant U as 上报应用或工作台
+    participant E as 协议入口
+    participant R as TenantRegistry
+    participant Q as 租户配额
+    participant D as Database路由
+    U-&gt;&gt;E: 凭据＋数据，可带tenantId提示
+    E-&gt;&gt;E: 验证令牌或签名，得到外部principal
+    E-&gt;&gt;R: 解析外部principal
+    R--&gt;&gt;E: 固定tenantId＋租户内部principal
+    E-&gt;&gt;R: 校验提示tenantId与应用权限
+    E-&gt;&gt;Q: 申请本租户速率／并发额度
+    Q--&gt;&gt;E: 允许或返回429
+    E-&gt;&gt;D: 可信TenantContext下执行业务
+    D-&gt;&gt;D: 每次Mapper调用选中固定数据库
+    E-&gt;&gt;E: finally清理上下文、释放配额</code></pre></details>
+<div class="table-wrap"><table><thead><tr><th>信息</th><th>来源与用途</th></tr></thead><tbody><tr><td>外部 principal</td><td>由 HTTP 令牌或 HMAC 签名验证得到，例如 alpha-source</td></tr><tr><td>tenantId</td><td>服务端授权表确定，例如 alpha；不能由请求自由选择</td></tr><tr><td>内部 principal</td><td>映射到现有场景 sources，例如 trade-source，继续执行数据侧权限校验</td></tr><tr><td>请求 tenantId</td><td>可选的一致性检查提示，填错返回 403；不提供时仍能通过身份确定租户</td></tr><tr><td>X-Reconcile-Tenant</td><td>HTTP 可选检查头，不是切换租户的授权凭据</td></tr><tr><td>admin</td><td>每个租户显式映射的内部管理员，只能管理该租户数据库</td></tr></tbody></table></div>
+<p>未知身份、租户提示冲突、应用越权直接拒绝。路由存储缺少上下文时拒绝访问，不回退默认数据库。请求结束恢复线程上下文；后台 Worker 绑定部署配置中的租户，不从采集数据选择目标库。</p>
+<h2 id="五存储与执行隔离">五、存储与执行隔离</h2>
+<p>本次实现采用每租户独立 MySQL database/schema，可以位于同一实例，也可以位于不同实例。全部现有表在租户数据库内，包括场景配置、规则、采集证据、比对结果、差异、调度和分析数据。</p>
+<div class="table-wrap"><table><thead><tr><th>资源</th><th>已实现的隔离方式</th></tr></thead><tbody><tr><td>数据</td><td>租户独立库，不增加业务表 tenant_id；相同业务键在不同库互不影响</td></tr><tr><td>Mapper/XML</td><td>Database 在每次调用时选库，缓存 Mapper 不绑定首个访问租户</td></tr><tr><td>数据库连接</td><td>每租户独立 Hikari 池，配置 pool-size</td></tr><tr><td>接收速率</td><td>每租户本节点令牌桶，配置 ingest-qps</td></tr><tr><td>接收并发</td><td>每租户独立信号量，配置 max-concurrent</td></tr><tr><td>比对执行</td><td>每租户独立有界 Worker 池，配置 worker-threads</td></tr><tr><td>MQ</td><td>每租户独立 Topic、消费组、生产者与签名凭据</td></tr></tbody></table></div>
+<p>配置示例，凭据均从环境注入：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    scheduling-mode: MYSQL
+    tokens:
+      alpha-admin: ${ALPHA_ADMIN_TOKEN}
+      alpha-source: ${ALPHA_REPORT_TOKEN}
+      beta-admin: ${BETA_ADMIN_TOKEN}
+      beta-source: ${BETA_REPORT_TOKEN}
+    tenancy:
+      enabled: true
+      tenants:
+        alpha:
+          jdbc-url: jdbc:mysql://127.0.0.1:3306/reconcile_alpha?useUnicode=true&amp;characterEncoding=UTF-8
+          db-user: ${ALPHA_DB_USER}
+          db-password: ${ALPHA_DB_PASSWORD}
+          initialize-schema: false
+          pool-size: 8
+          worker-threads: 2
+          ingest-qps: 1000
+          max-concurrent: 16
+          app-ids: [trade-source]
+          principals:
+            alpha-admin: admin
+            alpha-source: trade-source
+        beta:
+          jdbc-url: jdbc:mysql://127.0.0.1:3306/reconcile_beta?useUnicode=true&amp;characterEncoding=UTF-8
+          db-user: ${BETA_DB_USER}
+          db-password: ${BETA_DB_PASSWORD}
+          initialize-schema: false
+          pool-size: 4
+          worker-threads: 1
+          ingest-qps: 300
+          max-concurrent: 8
+          app-ids: [trade-source]
+          principals:
+            beta-admin: admin
+            beta-source: trade-source</code></pre>
+<p><code>sources</code> 仍填写内部身份，例如 <code>CANDIDATE: trade-source</code>。两租户使用相同 appId、sceneId、planId、eventId、matchKey 时仍各自关联和去重。</p>
+<p>空库先使用现有 <code>schema-mysql.sql</code> 建表，再以 <code>initialize-schema=false</code> 启动。只有明确设置 <code>initialize-schema=true</code> 才执行初始化。当前不会创建 MySQL database，也不会自动把原单库数据迁入租户库。单租户模式保持默认关闭租户功能。</p>
+<p>连接参数归一化后重复的库地址会被拒绝。通过不同代理连接到同一物理库的情况，需要部署侧保证目标隔离；数据库账号也应限制到所属租户库。当前租户资源配置在启动时冻结，变更后通过部署生效。</p>
+<p><code>ingest-qps</code> 当前保护该租户进入平台的请求，包括 HTTP 管理与查询，不是全节点合计限额。高流量租户可以使用独立部署和专属数据库；每个部署只配置分配给它的租户集合。独立 Topic 不意味着独占 Broker CPU、磁盘或网络。</p>
+<h2 id="六rocketmq-多租户流转">六、RocketMQ 多租户流转</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-transports-tenancy-3-57c04ea0dbef.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-transports-tenancy-3-57c04ea0dbef.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant A as alpha业务SDK
+    participant MQ as alpha独立Topics
+    participant L as alpha消费者
+    participant D as alpha数据库
+    participant W as alpha比对Worker
+    A-&gt;&gt;MQ: alpha-evidence，身份签名＋固定eventId
+    MQ--&gt;&gt;A: Broker接收确认
+    MQ-&gt;&gt;L: alpha-evidence-consumer消费
+    L-&gt;&gt;L: Topic、签名主体、tenantId一致性校验
+    L-&gt;&gt;D: 落库证据与平台待发调度事件
+    L--&gt;&gt;MQ: 持久化成功后确认消费
+    W-&gt;&gt;D: 领取已提交待发事件
+    W-&gt;&gt;MQ: alpha-dispatch或alpha-deadline
+    MQ-&gt;&gt;W: 执行消息或延迟到期消息
+    W-&gt;&gt;D: 按主键比对或检查缺边，幂等保存结果</code></pre></details>
+<p>beta 使用另一组 Topic、消费组、密钥和数据库。消息即使携带 beta 的 tenantId，也不能通过 alpha 的 Topic 写入 beta 库。</p>
+<p>发行包选择 <code>rocketmq</code> profile，设置 <code>validation.server.scheduling-mode=ROCKETMQ</code>，在前面租户配置基础上增加：</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    scheduling-mode: ROCKETMQ
+    tenant-rocketmq:
+      tenants:
+        alpha:
+          namesrv-addr: 127.0.0.1:9876
+          producer-group: alpha-platform-producer
+          evidence-group: alpha-evidence-consumer
+          schedule-group: alpha-schedule-consumer
+          evidence-topic: alpha-evidence
+          dispatch-topic: alpha-dispatch
+          deadline-topic: alpha-deadline
+          platform-secret: ${ALPHA_INTERNAL_MQ_SECRET}
+          producer-secrets:
+            alpha-source: ${ALPHA_REPORT_MQ_SECRET}
+          consume-thread-min: 2
+          consume-thread-max: 8
+          max-reconsume-times: 16
+        beta:
+          namesrv-addr: 127.0.0.1:9876
+          producer-group: beta-platform-producer
+          evidence-group: beta-evidence-consumer
+          schedule-group: beta-schedule-consumer
+          evidence-topic: beta-evidence
+          dispatch-topic: beta-dispatch
+          deadline-topic: beta-deadline
+          platform-secret: ${BETA_INTERNAL_MQ_SECRET}
+          producer-secrets:
+            beta-source: ${BETA_REPORT_MQ_SECRET}
+          consume-thread-min: 1
+          consume-thread-max: 4
+          max-reconsume-times: 16</code></pre>
+<p>启动前校验所有租户均有 MQ 配置，Topic、组名和内部签名密钥不可跨租户复用。应用消息只允许对应租户的已授权主体发送。业务 SDK 继续使用 <code>RocketMqEvidenceTransport(sender, topic)</code>，为不同租户装配固定 sender 和 Topic。</p>
+<p>租户 MQ 模式当前同时提供采集与内部消息调度；尚未拆成“MQ 采集＋MySQL 调度”的独立开关。Broker 需事先创建 Topic 并启用定时消息。SDK 不写业务库本地消息表；平台端持久待发记录用于保证平台数据库提交与调度消息发送可恢复。原 MySQL 到期队列保留处理存量任务，不扫描采集结果主表。</p>
+<h2 id="七执行边界与扩展位置">七、执行边界与扩展位置</h2>
+<div class="table-wrap"><table><thead><tr><th>能力</th><th>当前落地</th><th>扩展位置</th></tr></thead><tbody><tr><td>新上报协议</td><td>实现 EvidenceRpc 或 EvidenceTransport</td><td>新增独立客户端、服务端模块，共用平台入口</td></tr><tr><td>RPC 注册发现</td><td>Dubbo ReferenceConfig、SOFA ConsumerConfig、Tars Communicator 可外部提供</td><td>平台部署注入注册中心配置；现有直连工厂可直接联调</td></tr><tr><td>租户存储</td><td>独立数据库、可分配到不同实例</td><td>TODO：资源目录、在线迁移、租户内分表路由</td></tr><tr><td>海量小租户</td><td>每个部署按资源容量分配租户集合</td><td>TODO：共享库 tenant_id 模式、分片和冷热分层，须覆盖全部 SQL 与唯一键</td></tr><tr><td>流量隔离</td><td>本节点租户配额、连接池、Worker、MQ 客户端独立</td><td>TODO：全局分布式配额、加权公平调度、独立网关资源组</td></tr><tr><td>消息隔离</td><td>应用签名、Topic 与身份一致性校验</td><td>TODO：Broker ACL 凭据自动装配与 Topic 自助开通；部署侧当前管理 Broker 授权</td></tr><tr><td>平台内规则</td><td>统一规则引擎、平台扩展 Bean，每租户 Worker 执行</td><td>平台扩展访问共享路由存储时使用可信 TenantContext</td></tr><tr><td>远程规则回调</td><td>原单租户能力保留</td><td>TODO：租户独立 executorTokens 与回调目标治理；多租户不复用全局回调凭据</td></tr><tr><td>租户管理</td><td>部署配置固定映射、租户内部管理员</td><td>TODO：租户开通工作台、SSO、审批、租户生命周期与操作审计</td></tr><tr><td>可观测性</td><td>原有结果/异常/看板查询随数据库路由隔离</td><td>TODO：租户指标标签、配额命中指标、消费积压告警和跨租户运维总览</td></tr></tbody></table></div>
+<p>租户 Worker 和数据库池独立，但入口网络线程及同一 JVM 的 CPU/内存仍共享；需要强资源隔离时将租户分配到独立部署。一个 JVM 不承载无限多租户，连接数、线程数和 Topic 数应纳入部署容量预算。</p>
+<h2 id="八验收与排查">八、验收与排查</h2>
+<ol><li>未配置新功能时启动原 HTTP 服务，验证原有采集和页面不受影响。</li><li>开启所选 RPC，配置对应签名主体与服务端密钥，用实际采集事件上报，确认回执及最终比对结果。</li><li>用 alpha 凭据上报相同业务键，在 beta 工作台查询应不存在；beta 自行上报后分别有自己的实例。</li><li>alpha 请求伪造 beta 的 tenantId、header 或 Topic，应返回 403 或消费失败，不能落入另一租户库。</li><li>alpha 达到并发配额时返回 429，beta 的入口额度不受影响；业务 SDK 按已配置投递策略处理。</li><li>验证后台规则执行、到期检查、配置列表和结果查询都使用所属租户数据库。</li></ol>
+<p>自动化测试覆盖 Feign 手动代理及 Boot 自动装配、六种原生协议往返与错误签名、服务端默认关闭、多租户 HTTP/RPC/MQ 权限、同键隔离、Mapper 路由和上下文恢复。MQ 新增租户测试使用真实签名与消费处理器，没有代替 Broker 做生产规模容量证明；上线前还需目标 Broker 的部署联调与容量验证。</p><nav class="reading-links" aria-label="继续阅读"><a href="local-mysql.html">上一篇：本地 MySQL</a><a href="monitoring.html">下一篇：运行监控与告警</a></nav><footer>来源：docs/多协议接入与租户隔离.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

@@ -1,0 +1,16 @@
+flowchart TD
+    B[公共限额组件实际结果] --> C[Java / Python / Go 采集门面]
+    H[HTTP / gRPC 实际请求和返回] --> A[精确路由拦截器与最小字段投影]
+    A --> C
+    C --> Q[有界内存异步队列]
+    Q --> T[HTTP / RPC 上报]
+    M[已有业务消息] --> K[RocketMQ 独立消费组]
+    D[数据库提交] --> X[外部 CDC 日志采集]
+    X --> K
+    K --> S[源消息映射 / CDC 行映射]
+    S --> P[平台认证、幂等持久接收]
+    T --> P
+    P --> E[同业务键关联、平台规则执行]
+    E --> R[结果查询、差异分析与处理]
+    P --> ACK[返回 ACCEPTED / DUPLICATE]
+    ACK --> K

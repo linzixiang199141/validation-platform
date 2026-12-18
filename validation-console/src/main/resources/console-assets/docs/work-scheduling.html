@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>调度与超时扩展 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav" open><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a aria-current="page" href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一核心流程">一、核心流程</a><a class="level-2" href="#二从哪里查如何领取">二、从哪里查，如何领取</a><a class="level-3" href="#到期查询">到期查询</a><a class="level-3" href="#一批三个-sql">一批三个 SQL</a><a class="level-2" href="#三并发与租约">三、并发与租约</a><a class="level-2" href="#四配置与分桶部署">四、配置与分桶部署</a><a class="level-2" href="#五存量迁移与清理">五、存量迁移与清理</a><a class="level-2" href="#六验收与容量边界">六、验收与容量边界</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 部署与运维</div><p class="page-summary">索引批抢、固定分桶、有界并行、租约续期及存量迁移。</p><h1 id="调度与超时扩展">调度与超时扩展</h1>
+<p>平台将到期任务登记在自己的 <code>durable_work</code> 中，通过索引批量领取，再有界并行检查。业务方无需建表。当前已实现批量领取、固定分桶、到期与发送线程隔离、在途续租和可选清理；没有用这些功能代替生产容量验证。</p>
+<h2 id="一核心流程">一、核心流程</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-work-scheduling-1-282aa59952aa.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-work-scheduling-1-282aa59952aa.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+    A[平台接收采集事件] --&gt; B[同一事务保存实例和调度工作]
+    B --&gt; C{调度模式}
+    C --&gt;|MYSQL| D[DEADLINE 队列保存 caseId 或 taskId]
+    C --&gt;|ROCKETMQ| E[ROCKETMQ_OUTBOUND 保存待发事件]
+    D --&gt; F[按负责桶和到期索引批量领取]
+    E --&gt; G[独立有界发送池]
+    G --&gt;|Broker 确认| H[RocketMQ 普通消息或延迟消息]
+    G --&gt;|失败| R[有限重试 超预算进入 DEAD]
+    H --&gt; I[消费者按截止时间和状态复核]
+    F --&gt; J[独立有界到期检查池]
+    J --&gt; K[按主键读取实例或任务头信息]
+    I --&gt; K
+    K --&gt;|已完成或证据齐全| L[结束本次检查]
+    K --&gt;|到期且缺边或缺报告| M[事务内重新检查 写 MISSING 或 TIMEOUT 并汇总]
+    M --&gt; L
+    L --&gt; N[确认工作完成 或确认消息]
+    N --&gt; O[可选 小批清理过保留期的 DONE]
+    P[独立心跳] --&gt;|只续有效 token| J
+    P --&gt;|只续有效 token| G</code></pre></details>
+<p>MQ 的普通消息触发规则执行，延迟消息触发到期检查。切换到 MQ 后，原有 MYSQL 登记的工作仍会被处理。MQ 模式仍通过平台数据库登记并转发待发事件，不能理解为完全移除了 MySQL 的调度压力。原生发送器和消费者已存在，真实运行仍需配置 Broker。</p>
+<h2 id="二从哪里查如何领取">二、从哪里查，如何领取</h2>
+<h3 id="到期查询">到期查询</h3>
+<p>全桶部署的候选 SQL 如下。分桶部署额外带 <code>work_bucket BETWEEN :from AND :to</code>；按部署配置追加 <code>FOR UPDATE SKIP LOCKED</code>。</p>
+<div class="code-label">sql</div><pre tabindex="0"><code>SELECT work_id
+FROM durable_work
+WHERE queue_name = :queue
+  AND state = &#x27;PENDING&#x27;
+  AND next_claim_at &lt;= :now
+  AND available_at &lt;= :now
+  AND lease_until &lt;= :now
+ORDER BY next_claim_at, work_id
+LIMIT :batchSize;</code></pre>
+<p><code>next_claim_at</code> 在待执行或重试时等于 <code>available_at</code>，领取和续租时等于新的 <code>lease_until</code>。正在处理的工作因此移出当前到期范围。查询有 LIMIT，不遍历 <code>validation_case</code> 或 <code>validation_evidence</code>。LIMIT 限制返回行数，实际扫描行数仍取决于索引、分桶范围和数据分布。</p>
+<h3 id="一批三个-sql">一批三个 SQL</h3>
+<p>同一短事务执行：选候选 ID → 条件 UPDATE 整批租约 → 读取本次 token 真正领取的工作。空队列只查询一次。与逐条竞争和逐条读取相比，非空批次固定三个业务 SQL，事务重试、提交和任务完成的 SQL 另计。网络发送与规则计算不在领取事务内执行。</p>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>行为</th><th>适用条件</th></tr></thead><tbody><tr><td>OPTIMISTIC</td><td>条件更新竞争租约，只有匹配本次 token 的工作才交给执行线程</td><td>默认；H2 与 MySQL 共用路径，多实例可能重复读取候选</td></tr><tr><td>SKIP_LOCKED</td><td>候选查询跳过其他事务已锁住的记录，再批量更新</td><td>显式配置 MySQL 8+，不兼容数据库启动时拒绝；需在实际 MySQL 上验证执行计划</td></tr></tbody></table></div>
+<p>按 <code>work_id + lease_token</code> 完成和重试，旧持有者不能覆盖新持有者。数据库失联、长时间停顿和发送后确认失败仍可能重复执行或发送，必须保留现有报告摘要、事件 ID 和状态幂等。</p>
+<h2 id="三并发与租约">三、并发与租约</h2>
+<p>到期检查和 MQ 转发各有独立固定线程池、有界队列和容量信号量。先保留容量再领取，一批最多 <code>batch-size</code> 条；整批完成后才领取下一批。满批时每次唤醒最多连续处理 <code>max-batches-per-poll</code> 批，然后等待 <code>poll-interval-ms</code>。这不是每 100ms 必定处理固定数量的吞吐承诺，慢任务仍会拖长本批完成时间。</p>
+<p>独立心跳每 <code>lease-ms / 3</code> 给到期、待发通道的执行中及排队任务批量续租。过期 token 不能复活。心跳失败记录调度错误，保留租约到期接管与幂等保障。停止时不再领取，通道最多等待五秒后中断；不能中断的外部调用仍须有自身超时。</p>
+<p>规则派发池沿用独立线程和六分钟固定租约，本次复用批量领取和分桶，并修复先查空闲再阻塞抢容量的竞争。规则派发未加入上述心跳；仍以任务截止时间、回报幂等和超时处理兜底，后续可独立演进。</p>
+<p>已完成实例只读状态头，未完成实例先判断预期数据侧是否缺失；真实缺边才锁实例并读取完整上下文。任务已有报告或已 TIMEOUT 时只读任务头；真实执行超时才进入原汇总事务。迟到数据、重复通知和超时并发仍走原来的事务复核。</p>
+<h2 id="四配置与分桶部署">四、配置与分桶部署</h2>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    work-scheduling:
+      claim-mode: OPTIMISTIC
+      bucket-from: 0
+      bucket-to: 255
+      batch-size: 64
+      deadline-threads: 4
+      outbound-threads: 4
+      poll-interval-ms: 100
+      max-batches-per-poll: 4
+      lease-ms: 30000
+      done-retention-ms: 0
+      cleanup-batch-size: 500
+      cleanup-interval-ms: 60000</code></pre>
+<p>普通 Spring 使用 <code>new PlatformWorker(...).scheduling(options)</code>，在首次调用或 <code>start()</code> 前装配 <code>WorkSchedulingOptions</code>；配置被复制并验证。Boot 属性前缀为 <code>validation.server.work-scheduling</code>。线程数范围 1..64，批量 1..1000，线程数不能超过批量；租约 3 秒..1 小时；默认 30 秒。启动时会验证调度列和领取模式。</p>
+<p>固定桶算法为 <code>CRC32(UTF8(work_id)) % 256</code>，与实例数无关。分两组部署可分别负责 0..127 和 128..255；同组可部署两个相同桶范围的副本实现接管，使用 token 竞争。单副本组故障后，没有其他覆盖该桶的实例就不会自动转移到别组。当前没有动态分桶协调器，部署侧须保证每个租户数据库的 0..255 都有负责实例。</p>
+<p>全桶查询使用 <code>idx_work_claim(queue_name,state,next_claim_at,work_id)</code>；分桶预留 <code>idx_work_bucket(queue_name,state,work_bucket,next_claim_at,work_id)</code>。范围分桶与全局时间排序的组合仍可能产生过滤或排序，不能把逻辑分桶理解为扫描量必然线性下降。上线使用真实数据跑 EXPLAIN，再确认索引与归属颗粒度。</p>
+<p>每个租户独立 Worker 使用这些配置并创建自己的线程池；总线程和数据库连接预算要乘以租户数。连接池需同时覆盖接收、规则、到期、发送后的确认、续租和查询。桶只是调度任务归属，租户内结果表仍未物理分表。</p>
+<h2 id="五存量迁移与清理">五、存量迁移与清理</h2>
+<p>已有 MySQL 必须先执行 <code>validation-store/src/main/resources/migrations/work-scheduling-mysql.sql</code>，再启动新代码。使用有 DDL 权限的部署账号，应用读写账号不负责迁移。停止旧的接收、调度、通知和人工补投写入者后操作；旧写法不会维护 <code>next_claim_at</code>，不允许新旧代码混跑。<code>initialize-schema</code> 不能代替 ALTER 迁移。大表回填使用脚本中的有界游标方式，每批提交，索引创建仍需评估维护窗口。</p>
+<p>新增字段：</p>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>用途</th></tr></thead><tbody><tr><td>work_bucket</td><td>稳定的 0..255 逻辑桶；扩容时调整负责范围即可</td></tr><tr><td>next_claim_at</td><td>待执行时间与有效领取租约的到期时间；用于缩小候选范围</td></tr><tr><td>completed_at</td><td>成功完成的 Unix 毫秒时间；0 表示未完成或历史时间未知</td></tr></tbody></table></div>
+<p><code>done-retention-ms=0</code> 默认不删任务。显式开启时最少保留一小时，具体值应覆盖运维追溯和补偿窗口。例如七天为 <code>604800000</code>。每轮每个队列最多删除 <code>cleanup-batch-size</code> 条；只清理 DISPATCH、DEADLINE、ROCKETMQ_OUTBOUND 的过期 DONE，历史 <code>completed_at=0</code> 不删除，PENDING、DEAD、NOTIFICATION 和 <code>work_operation</code> 审计不删除。成功任务元数据删除后，工作详情不再可查，证据、报告和异常处理记录保留。已清理任务键不能再作为永久去重凭据，原始实例、任务、事件幂等数据的生命周期须单独规划。</p>
+<h2 id="六验收与容量边界">六、验收与容量边界</h2>
+<p>自动测试覆盖分桶无遗漏、并发批抢不重复持有、续租和旧 token 防护、有界并行、慢发送与到期隔离、固定租户上下文、清理范围、非法配置拒绝，以及已有通知/超时/迟到数据回归。测试使用隔离 H2；没有以本地数据库或模拟 Broker 的结果声称支持某个生产 QPS。</p>
+<p>真实放量前用实际 MySQL、连接池和 RocketMQ 测量：到期工作输入速率与完成速率、积压是否持续增长、截止时间到实际认定的 P95/P99 延迟、SQL 扫描行数与锁等待、CPU/IO、心跳失败与重投次数。已有 CASE_DEADLINE_LAG、TASK_DEADLINE_LAG 和调度成功/重试/死信指标可复用，队列年龄和线程池在途量的专项指标尚待补充。</p>
+<p>已增加完成实例退出待领取调度、证据大字段归档和可选低频到期补偿，配置与迁移见 <a href="data-lifecycle.html">数据生命周期与限速补偿</a>。</p>
+<p>仍待实现：租户内物理分库分表、动态桶归属、专用延迟调度大规模压测、元数据整行归档与冷存储回收。持续提高线程数不能替代这些能力。</p><nav class="reading-links" aria-label="继续阅读"><a href="business-notifications.html">上一篇：业务异常通知与处理</a><a href="data-lifecycle.html">下一篇：数据生命周期与限速补偿</a></nav><footer>来源：docs/调度与超时扩展.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

@@ -1,0 +1,14 @@
+flowchart LR
+  A[trade-source 采集点] --> M{关联方式}
+  M -->|RULE| K1[按配置提取 operation 和 item]
+  B[trade-target 采集点] --> M2{关联方式}
+  M2 -->|RULE| K2[不同字段路径提取同名业务键]
+  K1 --> P[平台按场景、计划、批次、阶段和关联键归并]
+  K2 --> P
+  M -->|CONTEXT| C[共享入口创建一次关联键]
+  C --> T[已启用通道注入附件]
+  T --> R[下游通道恢复上下文]
+  M2 -->|CONTEXT| R
+  C --> P
+  R --> P
+  P --> E[平台执行比对规则]

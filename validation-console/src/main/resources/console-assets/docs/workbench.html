@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作台操作 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav" open><summary>配置场景与规则</summary><a aria-current="page" href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#使用入口">使用入口</a><a class="level-2" href="#四步交互">四步交互</a><a class="level-3" href="#场景与执行方式">场景与执行方式</a><a class="level-3" href="#样例与采集配置">样例与采集配置</a><a class="level-3" href="#比对规则编排">比对规则编排</a><a class="level-3" href="#试算与发布">试算与发布</a><a class="level-2" href="#模块与接口">模块与接口</a><a class="level-2" href="#已知边界">已知边界</a><a class="level-2" href="#采集隔离配置">采集隔离配置</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 配置场景与规则</div><p class="page-summary">上传样例、配置采集和关联、编排规则、试算与发布。</p><h1 id="采集与比对规则工作台">采集与比对规则工作台</h1>
+<h2 id="使用入口">使用入口</h2>
+<p>日常使用打开 <code>/studio-vue/</code>；保留的 <code>/studio</code> 配置页面与它共用后台。首次使用看 <a href="quickstart.html">快速开始</a>，本页说明完整规则编辑器。四步向导只覆盖常用字段比较，复杂计算和集合规则转到完整编辑器。</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>python3 scripts/build-docs.py
+mvn -s config/maven-settings.xml -pl validation-server -am -DskipTests package
+bash scripts/run-server.sh --spring.profiles.active=example \
+  --spring.config.import= --server.address=127.0.0.1 --server.port=19080</code></pre>
+<p><code>example</code> 配置使用隔离的 H2 内存数据库及公开演示身份，仅用于本机试用。管理员演示令牌在 <code>validation-server/src/main/resources/application-example.yml</code> 中。页面不会将令牌写入 URL、localStorage 或导出文件；刷新页面后重新输入。生产使用部署方注入的真实身份配置。</p>
+<h2 id="四步交互">四步交互</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-workbench-1-8bec639f8a35.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-workbench-1-8bec639f8a35.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart LR
+  A[场景与执行方式] --&gt; B[上传单边或双边样例]
+  B --&gt; C[配置采集路径和关联方式]
+  C --&gt; D[选择规则模板及算子编排]
+  D --&gt; E[平台生成配置并真实试算]
+  E --&gt; F[查看关联键 / 实际值 / 期望值 / 计算过程]
+  F --&gt; G[发布规则计划]
+  F --&gt; H[下载 reconcile.json]
+  H --&gt; I[普通 Spring 或 Boot SDK 加载]
+  G --&gt; J[平台持久存储并执行规则]</code></pre></details>
+<h3 id="场景与执行方式">场景与执行方式</h3>
+<p>三个独立维度：</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>作用域</th><th>可选项与交互</th></tr></thead><tbody><tr><td>ValidationType</td><td>整个场景</td><td>PAIR_COMPARE 至少两侧；SINGLE_VALIDATE 一侧；OBSERVE_ONLY 禁用检查项</td></tr><tr><td>RuleMode</td><td>每条检查项</td><td>FIELD_COMPARE、ASSERTION、AGGREGATE_COMPARE、COMPLETENESS</td></tr><tr><td>ExecutorType</td><td>被规则引用的执行器</td><td>默认 BUILTIN；SCRIPT 展示 Lua 编辑器；EXTENSION 选择平台注册规则名称；RPC/REMOTE/ROCKETMQ 保留独立配置</td></tr></tbody></table></div>
+<p>单边也能使用 FIELD_COMPARE：左侧取实际结果，右侧通过表达式计算期望值。双边可以同时配置字段相等与业务断言。</p>
+<p>执行类型由服务端部署目录控制；未部署类型禁用。当前 ROCKETMQ 外部调度未接通，不允许通过工作台发布；配置了 executorTokens 的 RPC/REMOTE 才可发布，试算不会反向访问远程地址。平台 Java 扩展仅选择已注册的 RuleExecutor Bean。</p>
+<h3 id="样例与采集配置">样例与采集配置</h3>
+<p>每侧样例是 SDK 采集根：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;args&quot;: [{
+    &quot;requestId&quot;: &quot;LIMIT-1001&quot;,
+    &quot;usedTimes&quot;: 4,
+    &quot;requestedTimes&quot;: 1,
+    &quot;limitTimes&quot;: 5,
+    &quot;usedAmount&quot;: &quot;800.00&quot;,
+    &quot;requestedAmount&quot;: &quot;200.00&quot;,
+    &quot;limitAmount&quot;: &quot;1000.00&quot;
+  }],
+  &quot;result&quot;: {&quot;allowed&quot;: true, &quot;timesAllowed&quot;: true, &quot;amountAllowed&quot;: true},
+  &quot;context&quot;: {}
+}</code></pre>
+<p>从字段候选中选择结果路径 <code>/result</code>、依据路径 <code>/args/0</code>，上报后映射为 <code>results.CANDIDATE.result</code> 与 <code>results.CANDIDATE.evidence</code>。页面路径使用 JSON Pointer，可选择嵌套对象、固定数组下标及合法转义字段。</p>
+<ul><li>RULE 关联：配置统一键名到本侧路径，例如 requestId → <code>/args/0/requestId</code>。可用 STRING/DECIMAL 标准化；服务端直接复用 SDK RuleKeyResolver 核对双方关联键。</li><li>CONTEXT 关联：填写包围双方调用的公共入口签名，或者确认已有注解/显式上下文传播。演示共享键不能证明真实跨线程/RPC/消息透传正确。</li><li>配置式 AOP：填写完整方法签名，如 <code>io.example.trade.LimitService#check(io.example.trade.Request)</code>，生成 methods；公共上下文入口生成 scopes。名称仅为签名格式示意，需替换为真实业务类。</li><li>留空方法签名：生成 bindings，由 <code>@ReconcileCapture</code> 或显式 SDK 调用绑定；页面不能从 JSON 样例推断 Java 类和签名。</li><li>当前 CaptureAdvisor 的 context 为空；自动 AOP 必须从 args/result 提取计算依据。显式 SDK 调用可提供 context。</li><li>AFTER_COMMIT 在返回时固定快照、真实事务提交后上报。无事务/回滚不产生成功证据。</li><li>采样只控制上报，不负责触发新逻辑，也不修改真实灰度路由。</li></ul>
+<p>前端样例中的精确金额、小数或超大整数使用字符串，运算选择 DECIMAL，避免浏览器 Number 丢失精度。次数等安全整数可直接使用 JSON 数字。预览不执行采样丢弃，始终试算提供的样例；生成物中的 sampleRate 则由运行时 SDK 执行。</p>
+<h3 id="比对规则编排">比对规则编排</h3>
+<p>提供新老字段一致、限次判定、限额判定、最终放行组合四个模板，均可继续编辑：</p>
+<div class="code-label">text</div><pre tabindex="0"><code>旧结果.allowed == 新结果.allowed
+新结果.timesAllowed == (usedTimes + requestedTimes &lt;= limitTimes)
+新结果.amountAllowed == (usedAmount + requestedAmount &lt;= limitAmount)
+新结果.allowed == (新结果.timesAllowed AND 新结果.amountAllowed)</code></pre>
+<p>模板假定已使用值不包含本次、达到上限允许。业务需确认同一周期、同一限额对象和同一计量单位。样例不能推断豁免、并发占用或退款释放等业务规则。</p>
+<p>内置编辑器支持：字段、JSON 常量、二元表达式、字段投影对象、集合聚合，以及 FILTER/PROJECT/FLATTEN 流水线。集合当前元素可使用相对路径，ROOT 固定指向完整任务；候选路径只供选择，正确类型由真实试算检查。</p>
+<p>算子选项和参数表单来自实际 <code>/designer/catalog</code> 目录。支持现有 22 项内置算子及已注册扩展元数据；平台不根据自然语言生成任意可执行 Java 类。</p>
+<h3 id="试算与发布">试算与发布</h3>
+<p>默认使用采集点样例，可追加最多 9 组测试向量。额外样例可指定每条规则的期望 PASS/FAIL/UNCOMPARABLE/SKIP。</p>
+<ul><li>展示提取后的关联键、事件结果/依据、标准 CheckResult 和中间取值/计算过程。</li><li>两侧键不一致、未知算子、缺少参数、配置错误和未声明的无法比较阻止发布。</li><li>错误业务结果产生 FAIL 不代表规则配置错误：工作台会警示，允许发布能识别差异的规则。</li><li>声明预期 FAIL 或 UNCOMPARABLE 的测试向量用于验证异常识别；真实输出必须与期望一致。</li><li>ERROR 始终阻止工作台发布。SKIP 提示样例未覆盖适用分支，不能当作质量通过。</li><li>字段不适用的隐藏分支也做结构校验；但不是完整静态类型证明，仍需正常/异常/边界样例覆盖。</li><li>修改草稿使旧试算失效；发布请求重新生成并试算，不能拿旧预览发布新内容。</li></ul>
+<p>发布通过 ManagedDesignService，在同一数据库事务内保存冻结采集产物、规则计划、场景指针及历史；计划校验复用 ValidationService，继续使用 MyBatis-Plus、不可变 planId 和原有线上后台执行流程。试算数据不会进入线上实例/差异表。</p>
+<p>生成物：<code>reconcile.json</code> 是 SDK 配置，<code>plan.json</code> 是平台规则计划。<code>validation-design.json</code> 是可再次导入的完整草稿，含样例且不含令牌。“应用与场景管理”已支持服务器保存草稿、采集配置和样例，提供列表、查看、复制、编辑、发布、下载、历史恢复和暂停/下线。SDK 仍通过本地文件加载，没有自动拉取或推送。详见 <a href="configuration.html">配置统一管理</a>。</p>
+<h2 id="模块与接口">模块与接口</h2>
+<ul><li><code>validation-designer</code>：只依赖 engine/sdk；设计模型、结构检查、采集配置生成与样例试算。</li><li><code>validation-console</code>：独立的前端资源 JAR，使用 ES modules 按场景管理、采集、规则、试算、历史、产物拆分，详见 <a href="console-development.html">前端模块设计</a>。</li><li><code>validation-server/ConsoleController</code>：按精确资源清单提供 <code>/studio</code> 页面与静态文件。</li><li><code>validation-server/DesignerController</code>：Spring MVC 路由、管理员鉴权、部署能力目录和发布入口。</li><li>普通 Spring MVC 服务可装配 DesignService 并提供相同 MVC 入口与静态资源映射；当前可运行页面由平台现有 Boot 启动入口承载，业务 SDK 无新增依赖。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>接口</th><th>功能</th></tr></thead><tbody><tr><td>GET <code>/studio</code></td><td>静态页面，无业务数据，无需令牌</td></tr><tr><td>POST <code>/designer/catalog</code></td><td>三维类型、算子目录、已部署扩展与远程引用；管理员</td></tr><tr><td>POST <code>/designer/preview</code></td><td>生成和试算，不写在线业务数据；管理员</td></tr><tr><td>POST <code>/designer/publish</code></td><td>兼容首次发布并保存管理记录；修改走带并发序号的场景接口；管理员</td></tr></tbody></table></div>
+<p>接口请求体为 DesignModels.Design；完整可导入示例位于 <code>validation-examples/src/test/resources/designs/limit.json</code> 和 <code>collection.json</code>。</p>
+<h2 id="已知边界">已知边界</h2>
+<p>工作台目前使用平台管理员角色，不包含 OIDC、多租户自助授权、审批流和实时协同编辑；保存使用并发序号防止互相覆盖。服务端试算最多两路并行，总预算为协作式二十秒，可信 Java 扩展不响应中断时不能强杀；不是不可信插件沙箱。脚本采用现有 LuaJ 隔离进程，使用开源 Lua 引擎。页面只生成声明式配置，SCRIPT 模式仍由管理员编辑脚本。</p>
+<p>集合结果展示为聚合后的左右值，中间轨迹最多 64 项，不生成逐条明细 diff 或无限展开树。既有 KEYED_SET 输出以规范化摘要为键，查看原始业务标识需展开事件快照；没有额外的逐项差异可视化。</p>
+<p>页面试算与发布不代替真实应用的接入验收；目标数据库、消息通道和容量需按 <a href="deployment.html">部署与运行</a> 验证。</p>
+<h2 id="采集隔离配置">采集隔离配置</h2>
+<p>“样例与采集配置”页面支持选择 ASYNC/SYNC、DROP_AND_COUNT/CALLER_RUNS，以及线程数、队列容量、发送次数、总等待预算、快照字节/深度和关闭预算。页面明确提示同步和调用线程回退会增加业务耗时。</p>
+<p>前端在设计草稿里保存选择；后端 <code>DesignService</code> 使用 SDK 的 <code>DeliveryOptions.validate()</code> 校验并生成 <code>reconcile.json</code> 顶层字段，Spring XML/Java/Boot 使用同一配置。旧草稿缺字段采用默认值；非法枚举、无界队列和超限重试不能生成可运行配置。配置不是动态推送，下载替换配置后需重建发送器。</p><nav class="reading-links" aria-label="继续阅读"><a href="configuration.html">下一篇：管理与发布配置</a></nav><footer>来源：docs/规则工作台.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

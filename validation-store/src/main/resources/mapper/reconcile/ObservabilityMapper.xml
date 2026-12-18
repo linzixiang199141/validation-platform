@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.reconcile.store.mapper.ObservabilityMapper">
+  <!-- 与实例详情一致：归属应用、管理员、已注册数据来源或实际执行任务主体可读。 -->
+  <sql id="authorized">
+    (#{principal} = 'admin' OR c.app_id = #{principal}
+    OR EXISTS (SELECT 1 FROM scene_plan_source s WHERE s.plan_key = c.plan_key AND s.principal = #{principal})
+    OR EXISTS (SELECT 1 FROM validation_task t WHERE t.case_id = c.case_id AND t.principal = #{principal}))
+  </sql>
+  <sql id="columns">
+    c.case_id,c.app_id,c.scene_id,c.plan_id,c.run_id,c.stage,c.match_key,c.validation_type,
+    c.status,c.created_at,c.updated_at,c.deadline_at,f.resolution,f.owner
+  </sql>
+  <select id="cases" resultType="io.reconcile.api.model.ObservabilityModels$CaseRow" timeout="5">
+    SELECT <include refid="columns"/> FROM validation_case c
+    LEFT JOIN validation_finding f ON f.case_id = c.case_id
+    WHERE c.app_id = #{q.appId} AND c.scene_id = #{q.sceneId}
+      AND c.created_at &gt;= #{q.fromAt} AND c.created_at &lt; #{q.toAt}
+      AND <include refid="authorized"/>
+    <if test="q.planId != null">AND c.plan_id = #{q.planId}</if>
+    <if test="q.stage != null">AND c.stage = #{q.stage}</if>
+    <if test="q.matchKey != null">AND c.match_key = #{q.matchKey}</if>
+    <if test="q.status != null">AND c.status = #{q.status}</if>
+    <if test="q.resolution != null">AND f.resolution = #{q.resolution}</if>
+    <if test="q.findingsOnly">AND f.case_id IS NOT NULL</if>
+    <if test="q.checkId != null or q.reasonCode != null or q.checkStatus != null or q.reasonCodeMissing">
+      AND EXISTS (SELECT 1 FROM validation_check_result r WHERE r.case_id = c.case_id
+        AND r.status IN ('FAIL','ERROR','UNCOMPARABLE','SKIP')
+        <if test="q.checkId != null">AND r.check_id = #{q.checkId}</if>
+        <if test="q.reasonCode != null">AND r.reason_code = #{q.reasonCode}</if>
+        <if test="q.reasonCodeMissing">AND (r.reason_code IS NULL OR TRIM(r.reason_code) = '')</if>
+        <if test="q.checkStatus != null">AND r.status = #{q.checkStatus}</if>)
+    </if>
+    <if test="q.beforeCreatedAt != null">
+      AND (c.created_at &lt; #{q.beforeCreatedAt}
+        OR (c.created_at = #{q.beforeCreatedAt} AND c.case_id &lt; #{q.beforeCaseId}))
+    </if>
+    ORDER BY c.created_at DESC,c.case_id DESC LIMIT #{rowLimit}
+  </select>
+  <select id="summary" resultType="io.reconcile.api.model.ObservabilityModels$CaseRow" timeout="5">
+    SELECT <include refid="columns"/> FROM validation_case c
+    LEFT JOIN validation_finding f ON f.case_id = c.case_id WHERE c.case_id = #{caseId}
+  </select>
+  <select id="failures" resultType="io.reconcile.api.model.ObservabilityModels$FailureRow" timeout="5">
+    SELECT r.case_id,c.plan_id,r.check_id,r.reason_code,r.status,b.required_flag AS required
+    FROM validation_check_result r JOIN validation_case c ON c.case_id = r.case_id
+    JOIN scene_plan_rule b ON b.plan_key = c.plan_key AND b.check_id = r.check_id
+    WHERE r.status IN ('FAIL','ERROR','UNCOMPARABLE','SKIP') AND r.case_id IN
+    <foreach collection="ids" item="id" open="(" close=")" separator=",">#{id}</foreach>
+    LIMIT #{rowLimit}
+  </select>
+</mapper>

@@ -1,0 +1,8 @@
+flowchart LR
+  A[Vue 页面与组件] --> B[workbench 状态与操作]
+  B --> C[类型化 API 客户端]
+  C --> D[现有 DesignerController]
+  D --> E[配置保存 / 规则生成 / 试算 / 发布]
+  F[原 validation-console] --> D
+  G[Vite 生产构建] --> H[Vue 静态资源 JAR]
+  H --> I[VueConsoleController /studio-vue/]

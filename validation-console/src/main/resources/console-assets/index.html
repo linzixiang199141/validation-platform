@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>对账规则工作台</title>
+    <link rel="stylesheet" href="/studio/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/studio">◈ <span>对账规则工作台</span></a
+      ><span class="topnote">样例驱动 · 平台统一执行</span>
+      <div class="auth">
+        <label for="token">管理员令牌</label
+        ><input
+          id="token"
+          type="password"
+          autocomplete="off"
+          placeholder="输入当前服务的管理员令牌"
+        /><button id="connect">连接平台</button
+        ><span id="connection" role="status">未连接</span>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <button id="scene-list" class="primary">应用与场景管理</button>
+        <a class="docs-link" href="/studio/docs/index.html" target="_blank" rel="noopener">文档中心 ↗</a>
+        <a class="docs-link" href="/studio/docs/reporting-modules.html" target="_blank" rel="noopener">分模块接入 ↗</a>
+        <div class="eyebrow">配置流程</div>
+        <nav id="nav" aria-label="配置步骤"></nav>
+        <div class="side-note">
+          采集配置交给 SDK<br />比对规则留在平台<br /><br />令牌仅保存在当前页面内存。
+        </div>
+        <button id="load-demo" class="secondary">载入限额限次示例</button
+        ><button id="load-collection" class="secondary">载入集合比对示例</button
+        ><button id="import" class="secondary">导入设计草稿</button
+        ><button id="save" class="secondary">导出设计草稿</button
+        ><input
+          id="import-file"
+          type="file"
+          accept=".json,application/json"
+          hidden
+        />
+      </aside>
+      <main>
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="step-label"></div>
+            <h1 id="page-title"></h1>
+            <p id="page-description"></p>
+          </div>
+          <span class="badge" id="type-badge"></span>
+        </div>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <div id="content"></div>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/studio/src/main.js"></script>
+  </body>
+</html>

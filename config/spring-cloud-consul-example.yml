@@ -1,0 +1,28 @@
+# 平台服务端附加配置；数据库/身份令牌仍使用原有部署配置。
+# 构建 validation-server-distribution 时选择 -Pspring-cloud-consul。
+# 启动通过 --spring.config.additional-location 指向此文件。
+server:
+  address: ${VALIDATION_BIND:127.0.0.1}
+  port: ${VALIDATION_PORT:9080}
+spring:
+  application:
+    name: reconcile-evidence
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:127.0.0.1}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        prefer-ip-address: true
+        ip-address: ${PLATFORM_REACHABLE_HOST:127.0.0.1}
+        instance-id: ${spring.application.name}:${PLATFORM_INSTANCE_ID}
+        query-passing: true
+        heartbeat:
+          enabled: true
+          # 当前无 Actuator 健康入口；这是进程 TTL，不是业务依赖健康判定。
+          use-actuator-health: false
+validation:
+  server:
+    ingress:
+      http:
+        discovery:
+          mode: SPRING_CLOUD

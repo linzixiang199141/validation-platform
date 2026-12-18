@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>整体架构 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav" open><summary>架构与开发</summary><a aria-current="page" href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#核心交互与判断分支">核心交互与判断分支</a><a class="level-2" href="#一职责划分">一、职责划分</a><a class="level-2" href="#二配置管理链路">二、配置管理链路</a><a class="level-2" href="#三运行数据链路">三、运行数据链路</a><a class="level-2" href="#四验证方式与执行扩展">四、验证方式与执行扩展</a><a class="level-2" href="#五存储与一致性">五、存储与一致性</a><a class="level-2" href="#六结果分析与通知">六、结果、分析与通知</a><a class="level-2" href="#七部署与开发入口">七、部署与开发入口</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 架构与开发</div><p class="page-summary">配置与数据两条链路、模块职责和专题设计入口。</p><h1 id="整体设计从采集到问题处理">整体设计：从采集到问题处理</h1>
+<p>公共组件统一采集、HTTP/gRPC 拦截和已有消息/CDC 入口见 <a href="low-intrusion.html">低侵入数据采集</a>。</p>
+<p>平台统一处理新老结果对账、单边验收与上下游数据比较。业务方提供真实结果和固定依据；平台管理规则、关联数据、异步执行并保存可排查的结论。第一次操作平台请直接阅读 <a href="quickstart.html">快速开始</a>。</p>
+<h2 id="核心交互与判断分支">核心交互与判断分支</h2>
+<figure class="architecture-figure"><a href="reconciliation-flow.png" target="_blank" rel="noopener" aria-label="查看大图：对账核心交互流程：从规则发布到数据验证和问题处理"><img src="reconciliation-flow.png" alt="对账核心交互流程：从规则发布到数据验证和问题处理" loading="lazy"></a><figcaption>对账核心交互流程：从规则发布到数据验证和问题处理 · 点击查看大图</figcaption></figure>
+<p>按图中的编号阅读：1—3 是接入准备，4—10 是运行流程。数据在哪个系统产生，就在那里采集；关联、规则执行和结论保存由平台统一完成。图中的每个方框表示职责，不要求独立部署一个服务。</p>
+<div class="table-wrap"><table><thead><tr><th>核心问题</th><th>当前处理</th></tr></thead><tbody><tr><td>数据如何关联</td><td>在同一可信租户内，按 appId、sceneId、planId、runId、stage、matchKey 归组；side 填充不同角色。共享上下文或规则取键均可接入</td></tr><tr><td>什么时候开始比对</td><td>每次上报检查计划要求的数据侧；齐备后在接收事务内登记任务，提交后异步执行，不占用接收事务运行规则</td></tr><tr><td>单边如何验证</td><td>SINGLE_VALIDATE 预先指定应到侧；根据真实结果和执行当时的依据计算预期，再执行验收规则</td></tr><tr><td>两边没到齐怎么办</td><td>保持 WAIT；后续到达会再次检查齐备性。到期按实例键复核，仍缺边认定 MISSING；双边计划不自动降为单边</td></tr><tr><td>到期检查谁负责</td><td>默认平台 MySQL 持久工作队列，也可配置 RocketMQ 调度；两种模式均保留平台持久工作登记，客户端不建消息表</td></tr><tr><td>比对异常如何区分</td><td>业务不一致为 DIFF；无法可靠判断为 UNCOMPARABLE；执行异常或任务超时按 ERROR 汇总，具体认定详见逐规则结果</td></tr><tr><td>修复后如何闭环</td><td>查询证据与逐规则值，保存处理说明；使用新 runId 重验并关联通过实例，原差异与处理历史保留</td></tr></tbody></table></div>
+<p><strong>图的边界</strong>：主线描述双边比较和单边规则验收。OBSERVE_ONLY 齐备后记录 OBSERVED，不执行质量认定。迟到数据齐备可继续触发校验，历史缺边认定保留；没有任何上报且没有预登记实例时，平台无法发现该业务遗漏。Prometheus / SkyWalking 用于运行监控；业务问题自动通知仍待建设，图中的处理是现有查询和人工处理能力。</p>
+<p>原始矢量图保存在 <code>docs/images/reconciliation-flow.svg</code>，网页使用同目录 PNG，可点击查看大图。</p>
+<h2 id="一职责划分">一、职责划分</h2>
+<div class="table-wrap"><table><thead><tr><th>层次</th><th>负责什么</th><th>详细设计</th></tr></thead><tbody><tr><td>业务系统</td><td>执行真实逻辑，决定旁路/灰度路由与写入副作用</td><td><a href="scenarios.html">场景选择</a></td></tr><tr><td>采集层</td><td>AOP/显式采集、快照、关联键、采样、有界发送与重试</td><td><a href="sdk.html">SDK</a>、<a href="cross-language.html">跨语言</a></td></tr><tr><td>接入层</td><td>HTTP/OpenFeign/RPC/RocketMQ、认证及可信租户路由</td><td><a href="transports-tenancy.html">协议与租户</a></td></tr><tr><td>管理层</td><td>样例、配置生成、试算、保存发布、下载及场景状态</td><td><a href="configuration.html">配置管理</a></td></tr><tr><td>执行层</td><td>持久幂等、齐边触发、到期检查、规则求值和认定</td><td><a href="execution.html">比对执行</a>、<a href="rules.html">平台规则</a></td></tr><tr><td>存储与查询</td><td>MyBatis-Plus/XML、实例、证据、规则报告、差异和历史</td><td><a href="storage.html">存储设计</a>、<a href="schema.html">字段字典</a></td></tr><tr><td>使用与运维</td><td>结果查询、异常处理、业务看板和运行监控</td><td><a href="results.html">结果页面</a>、<a href="monitoring.html">监控</a></td></tr></tbody></table></div>
+<h2 id="二配置管理链路">二、配置管理链路</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-architecture-1-05e4e4e05b8d.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-architecture-1-05e4e4e05b8d.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant U as 使用方
+    participant C as Vue工作台
+    participant P as 平台设计服务
+    participant E as 规则引擎
+    participant D as 平台配置存储
+    participant S as 业务SDK
+    U-&gt;&gt;C: 选择场景、提交脱敏样例与关联字段
+    C-&gt;&gt;P: 生成采集配置与规则计划
+    P-&gt;&gt;E: 按真实算子试算
+    E--&gt;&gt;C: 逐规则实际值、预期值、结论
+    U-&gt;&gt;P: 保存并发布固定内容
+    P-&gt;&gt;D: 冻结采集配置、规则及历史
+    U-&gt;&gt;P: 按生产者下载reconcile.json
+    U-&gt;&gt;S: 在业务应用加载配置</code></pre></details>
+<p>配置按场景发布，运行请求只引用固定计划，不为每个请求重新创建规则。草稿编辑不覆盖已发布计划，已有实例继续引用原计划。SDK 当前没有自动拉取或热更新；发布和部署是两个环节。</p>
+<h2 id="三运行数据链路">三、运行数据链路</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-architecture-2-3121dc2837c0.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-architecture-2-3121dc2837c0.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant B as 业务计算或事务提交
+    participant S as 采集SDK
+    participant I as 平台入口
+    participant D as 租户库
+    participant W as 平台执行器
+    participant Q as 结果工作台
+    participant M as 运行监控
+    B-&gt;&gt;S: 真实输入、结果、依据及关联字段
+    S-&gt;&gt;I: HTTP/RPC/RocketMQ上报固定事件
+    I-&gt;&gt;I: 认证、租户配额和数据侧授权
+    I-&gt;&gt;D: 同事务去重、归组、保存证据与待执行工作
+    W-&gt;&gt;D: 领取齐边任务或到期工作
+    W-&gt;&gt;W: 事务外执行规则或复核缺边
+    W-&gt;&gt;D: 保存检查结果、实例状态、差异与认定流水
+    Q-&gt;&gt;D: 经授权接口查询和保存处理说明
+    I-&gt;&gt;M: 内存记录调用、重试、耗时与拒绝指标
+    W-&gt;&gt;M: 提交后记录结果变更</code></pre></details>
+<p>数据在同一可信租户内按 <code>appId + sceneId + planId + runId + stage + matchKey</code> 关联；<code>side</code> 决定数据角色，<code>eventId</code> 决定事件去重。完整解释见 <a href="concepts.html">核心概念</a>。</p>
+<h2 id="四验证方式与执行扩展">四、验证方式与执行扩展</h2>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>数据</th><th>认定</th></tr></thead><tbody><tr><td>双边比较</td><td>新老结果或上下游结果</td><td>字段映射、数值误差、集合汇总等</td></tr><tr><td>单边质量校验</td><td>新结果与执行当时的业务依据</td><td>按明确验收规则计算预期并比较</td></tr><tr><td>仅观察</td><td>暂无可靠对照或验收依据</td><td>记录 OBSERVED，不宣称质量通过</td></tr></tbody></table></div>
+<p>规则模式与执行位置分别抽象。常规规则使用平台内置算子，复杂规则使用平台 Lua 或部署后的 Java 扩展；可选远程执行保留给明确配置的特殊场景。普通采集方无需实现 RuleValidator 或接收规则任务。</p>
+<p>新增字段规则优先通过页面编排；新增通用计算能力由平台扩展算子 SPI 和中文目录；通道扩展与规则扩展互不耦合。详见 <a href="operator-extension.html">算子目录与扩展</a>。</p>
+<h2 id="五存储与一致性">五、存储与一致性</h2>
+<p>管理快照、运行方案、采集证据、任务报告、异常处理和认定流水分层保存。明确语义字段拍平，嵌套业务数据与表达式保留专用 JSON 列。完整表数、各表用途和字段以 <a href="storage.html">存储设计</a>、<a href="schema.html">字段字典</a> 及 schema SQL 为准，本页不复制建表语句。</p>
+<p>接收证据与工作登记同事务；计算在事务外；任务和报告按稳定标识幂等。已接收事实不覆盖，修复后使用新轮次验证。客户端没有 Outbox，平台 durable_work 承担平台内派发与到期工作的持久化。</p>
+<p>当前支持按租户独立数据库、连接池和执行资源；租户内分表、自动归档与跨分片汇总未实现。详见 <a href="capacity.html">容量与隔离</a>。</p>
+<h2 id="六结果分析与通知">六、结果、分析与通知</h2>
+<p>实例状态表达对账结论，人工处理状态表达问题处置，二者独立。差异修复后关联通过实例，保留原结论与处理历史。业务看板当前基于有界在线查询，不是预聚合或历史快照回放。</p>
+<p>Prometheus/Grafana/Alertmanager 与 SkyWalking 适配共用运行埋点；监控抓取不查业务数据库。运行指标不能代替精确业务账目。外部监控环境需部署联调；业务异常指派、通知投递闭环和大规模增量统计仍是后续能力。</p>
+<h2 id="七部署与开发入口">七、部署与开发入口</h2>
+<p>平台独立服务由 Spring Boot 启动，控制接口使用 Spring MVC；业务 SDK 可用于普通 Spring/Spring MVC、Boot 和非 Spring Java，也有 Python/Go 接入。模块按依赖职责拆分，不代表每个模块都需要独立部署。</p>
+<ul><li>使用平台：<a href="quickstart.html">快速开始</a>、<a href="onboarding.html">业务接入</a>。</li><li>部署平台：<a href="deployment.html">部署与运行</a>、<a href="server-distribution.html">发行模块</a>。</li><li>开发平台：<a href="modules.html">模块能力</a>、<a href="packages.html">代码包结构</a>、<a href="vue-development.html">Vue 开发</a>。</li><li>评估状态：<a href="reliability.html">可靠性与演进</a>、<a href="verification-history.html">历史验证记录</a>。</li></ul><nav class="reading-links" aria-label="继续阅读"><a href="execution.html">下一篇：比对执行与超时</a></nav><footer>来源：docs/整体设计与接入指南.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

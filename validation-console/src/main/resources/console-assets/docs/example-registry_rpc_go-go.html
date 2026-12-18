@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>registry_rpc_go.go · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 代码示例</div><p class="page-summary">完整代码样例；复制后替换业务标识与环境参数。</p><h1>registry_rpc_go.go</h1><div class="code-label">go</div><pre tabindex="0"><code>// 本例显式采集限额限次真实结果；集成时将演示值替换成业务已经产生的结果。
+package main
+
+import (
+	&quot;context&quot;
+	&quot;flag&quot;
+	&quot;fmt&quot;
+	reconcile &quot;io.reconcile/validation-sdk-go&quot;
+	rpc &quot;io.reconcile/validation-transport-go-rpc&quot;
+	&quot;os&quot;
+	&quot;time&quot;
+)
+
+// run 展示配置加载、单次采集和关闭顺序；应用通常复用一个 Publisher。
+func run() error {
+	config := flag.String(&quot;config&quot;, &quot;../validation-sdk-go/docs/examples/reconcile-go.json&quot;, &quot;采集配置文件&quot;)
+	requestID := flag.String(&quot;request-id&quot;, &quot;&quot;, &quot;与另一侧相同的请求号&quot;)
+	ruleCode := flag.String(&quot;rule-code&quot;, &quot;daily&quot;, &quot;与另一侧相同的限额规则标识&quot;)
+	denied := flag.Bool(&quot;denied&quot;, false, &quot;演示实际结果 pass=false&quot;)
+	protocol := flag.String(&quot;protocol&quot;, &quot;GRPC&quot;, &quot;GRPC 或 THRIFT&quot;)
+	plaintext := flag.Bool(&quot;plaintext&quot;, false, &quot;显式连接明文入口&quot;)
+	principal := flag.String(&quot;principal&quot;, &quot;trade-target&quot;, &quot;平台授权来源身份&quot;)
+	flag.Parse()
+	if *requestID == &quot;&quot; {
+		return fmt.Errorf(&quot;request-id required&quot;)
+	}
+	tr, e := rpc.New(*protocol, rpc.Options{Principal: *principal, Secret: os.Getenv(&quot;RECONCILE_RPC_SECRET&quot;), Timeout: 3 * time.Second, Plaintext: *plaintext,
+		DiscoveryMode: &quot;REGISTRY&quot;, Discovery: &amp;rpc.DiscoveryOptions{
+			Type: os.Getenv(&quot;RECONCILE_REGISTRY_TYPE&quot;), ServerAddress: os.Getenv(&quot;RECONCILE_REGISTRY_ADDRESS&quot;),
+			Username: os.Getenv(&quot;RECONCILE_REGISTRY_USERNAME&quot;), Password: os.Getenv(&quot;RECONCILE_REGISTRY_PASSWORD&quot;), Token: os.Getenv(&quot;RECONCILE_REGISTRY_TOKEN&quot;), MaxStale: 30 * time.Second,
+		}})
+	if e != nil {
+		return e
+	}
+	defer tr.Close()
+	options := reconcile.DefaultDeliveryOptions()
+	options.Mode = reconcile.Sync // 样例同步便于确认接收；生产可选择 ASYNC。
+	publisher, e := reconcile.NewPublisher(tr, options)
+	if e != nil {
+		return e
+	}
+	defer func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		publisher.Close(ctx)
+	}()
+	collector, e := reconcile.LoadCollector(*config, publisher)
+	if e != nil {
+		return e
+	}
+	accepted := collector.Capture(context.Background(), &quot;limit-candidate&quot;, reconcile.Observation{
+		Args:   []any{map[string]any{&quot;bizRequestNo&quot;: *requestID, &quot;ruleCode&quot;: *ruleCode}},
+		Result: map[string]any{&quot;pass&quot;: !*denied}, Context: map[string]any{&quot;usedCount&quot;: 2, &quot;limitCount&quot;: 3},
+	})
+	fmt.Printf(&quot;platformAccepted=%t metrics=%+v\n&quot;, accepted, publisher.Metrics())
+	if !accepted {
+		return fmt.Errorf(&quot;evidence was not confirmed&quot;)
+	}
+	return nil
+}
+
+// main 保留退出状态，便于脚本发现失败；不输出令牌和业务正文。
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+</code></pre><nav class="reading-links" aria-label="继续阅读"><a href="onboarding.html">业务接入总流程</a><a href="reporting-modules.html">选择上报通道</a></nav><footer>来源：validation-transport-go-rpc/docs/examples/registry/registry_rpc_go.go · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

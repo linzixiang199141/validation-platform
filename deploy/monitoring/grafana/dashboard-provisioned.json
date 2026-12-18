@@ -1,0 +1,1045 @@
+{
+  "title": "对账平台运行与业务监控",
+  "uid": "reconcile-runtime",
+  "schemaVersion": 39,
+  "version": 3,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "tags": [
+    "reconcile"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "证据接收速率（调用次数）",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (outcome) (rate(reconcile_platform_operations_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\",operation=\"EVIDENCE\"}[5m]))",
+          "legendFormat": "{{outcome}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "重复与冲突速率",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (operation,outcome) (rate(reconcile_platform_operations_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\",outcome=~\"DUPLICATE|CONFLICT\"}[5m]))",
+          "legendFormat": "{{operation}} {{outcome}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "查询 P95 耗时",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (operation,le) (rate(reconcile_platform_operation_duration_seconds_bucket{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\",operation=~\"RESULT_.*|QUERY_.*\"}[5m])))",
+          "legendFormat": "{{operation}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "执行 P95 耗时（含任务读取和报告）",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(reconcile_platform_operation_duration_seconds_bucket{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\",operation=\"DISPATCH\"}[5m])))",
+          "legendFormat": "执行尝试"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "后台重试与死信",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (event) (increase(reconcile_platform_work_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\",event=~\".*RETRY|.*DEAD|SCHEDULER_ERROR\"}[5m]))",
+          "legendFormat": "{{event}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "租户配额拒绝",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (tenant) (rate(reconcile_platform_tenant_rejections_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{tenant}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "当前服务调用并发",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (operation) (reconcile_platform_inflight{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"})",
+          "legendFormat": "{{operation}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "已提交结果变更速率（不是实例差异率）",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (rate(reconcile_platform_result_changes_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "新增对账实例（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_case_created_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 10,
+      "title": "首次接收数据侧（5分钟，已去重）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_evidence_accepted_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 11,
+      "title": "收齐实例（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_case_ready_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 12,
+      "title": "完成结论（5分钟，观测单列）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type,status) (increase(reconcile_business_case_completed_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 13,
+      "title": "有效判定中的差异率（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_case_completed_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\",status=\"DIFF\"}[5m])) / (sum by (validation_type) (increase(reconcile_business_case_completed_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\",status=~\"MATCH|PASS|DIFF\"}[5m])) > 0)",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 14,
+      "title": "完成实例有效判定覆盖率（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_case_completed_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\",status=~\"MATCH|PASS|DIFF\"}[5m])) / (sum by (validation_type) (increase(reconcile_business_case_completed_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\",status=~\"MATCH|PASS|DIFF|ERROR|UNCOMPARABLE\"}[5m])) > 0)",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 15,
+      "title": "首次缺数超时（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_case_timeout_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 16,
+      "title": "首次缺报告超时（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_task_timeout_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 17,
+      "title": "规则报告超时（5分钟，固定原因）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 64,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type,cause) (increase(reconcile_business_rule_timeouts_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}} {{cause}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 18,
+      "title": "缺数后补齐（5分钟，不代表通过）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 64,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_case_late_recovery_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 19,
+      "title": "超时任务补报（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 72,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_task_late_recovery_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 20,
+      "title": "收齐实例迟到比例（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 72,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_case_ready_late_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m])) / (sum by (validation_type) (increase(reconcile_business_case_ready_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m])) > 0)",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 21,
+      "title": "已接受规则结果（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 80,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status,required) (increase(reconcile_business_check_results_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{status}} 必需={{required}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 22,
+      "title": "新建问题记录（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 80,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_finding_created_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 23,
+      "title": "问题处理状态变更（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 88,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (resolution) (increase(reconcile_business_finding_handled_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{resolution}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 24,
+      "title": "问题自动重开（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 88,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_finding_reopened_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 25,
+      "title": "对账阶段 P95 耗时（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 96,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (validation_type,phase,le) (rate(reconcile_business_stage_duration_seconds_bucket{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m])))",
+          "legendFormat": "{{validation_type}} {{phase}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 26,
+      "title": "对账阶段 P99 耗时（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 96,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.99, sum by (validation_type,phase,le) (rate(reconcile_business_stage_duration_seconds_bucket{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m])))",
+          "legendFormat": "{{validation_type}} {{phase}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 27,
+      "title": "平台纯规则尝试 P95 耗时（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 104,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (executor_type,le) (rate(reconcile_business_rule_execution_seconds_bucket{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m])))",
+          "legendFormat": "{{executor_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 28,
+      "title": "携带业务执行异常的数据侧（5分钟）",
+      "description": "窗口内运行指标；不是当前存量。完整口径见平台接入文档中的监控平台接入。",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 104,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (validation_type) (increase(reconcile_business_evidence_execution_error_total{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}[5m]))",
+          "legendFormat": "{{validation_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      }
+    },
+    {
+      "id": 29,
+      "title": "最近指标采集距今秒数（推送模式存活信号）",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "reconcile-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 112,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - reconcile_platform_monitoring_heartbeat{job=\"reconcile-platform\",monitoring_transport=~\"${monitoring_transport:raw}\"}",
+          "legendFormat": "{{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "monitoring_transport",
+        "label": "采集通道",
+        "type": "custom",
+        "query": "拉取 : PULL|^$, 推送 : PUSH",
+        "current": {
+          "text": "拉取",
+          "value": "PULL|^$"
+        },
+        "options": [
+          {
+            "text": "拉取",
+            "value": "PULL|^$",
+            "selected": true
+          },
+          {
+            "text": "推送",
+            "value": "PUSH",
+            "selected": false
+          }
+        ],
+        "multi": false,
+        "includeAll": false,
+        "hide": 0
+      }
+    ]
+  }
+}

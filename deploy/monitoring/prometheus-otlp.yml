@@ -1,0 +1,12 @@
+# Prometheus 3.5.0 配置；启动参数必须增加 --web.enable-otlp-receiver。
+# 接收入口 /api/v1/otlp/v1/metrics；纯推送不需要配置平台 scrape target。
+global:
+  evaluation_interval: 15s
+storage:
+  tsdb:
+    out_of_order_time_window: 5m
+otlp:
+  translation_strategy: UnderscoreEscapingWithSuffixes
+rule_files:
+  - platform-alerts-push.yml
+# 通知沿用已部署的 Alertmanager；不填写地址时只计算告警，不发送人员消息。

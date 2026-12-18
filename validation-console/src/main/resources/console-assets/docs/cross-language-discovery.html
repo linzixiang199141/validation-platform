@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python / Go 注册发现 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav" open><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a aria-current="page" href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一能力与目录约定">一、能力与目录约定</a><a class="level-2" href="#二执行流程">二、执行流程</a><a class="level-2" href="#三平台服务端准备">三、平台服务端准备</a><a class="level-2" href="#四python-配置">四、Python 配置</a><a class="level-2" href="#五go-配置">五、Go 配置</a><a class="level-2" href="#六其他-rpc-的兼容范围">六、其他 RPC 的兼容范围</a><a class="level-2" href="#七验证记录与边界">七、验证记录与边界</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 接入业务应用</div><p class="page-summary">语言客户端的目录、缓存与配置。</p><h1 id="pythongo-注册发现接入">Python、Go 注册发现接入</h1>
+<p>两种语言的 gRPC、Thrift 通道同时支持 DIRECT 直连和 REGISTRY 注册发现。注册发现读取平台已有 Java 注册目录，后台维护健康节点快照，上报时在本地轮询选址，不在业务请求线程查询注册中心。</p>
+<h2 id="一能力与目录约定">一、能力与目录约定</h2>
+<div class="table-wrap"><table><thead><tr><th>注册中心</th><th>Python / Go</th><th>读取协议与认证</th><th>地址示例</th></tr></thead><tbody><tr><td>Nacos</td><td>已实现</td><td>v1兼容API，用户名密码登录并缓存token</td><td>http://127.0.0.1:8848/nacos</td></tr><tr><td>ZooKeeper</td><td>已实现</td><td>原生客户端，支持digest认证；Python可选Kazoo依赖</td><td>127.0.0.1:2181,127.0.0.1:2182</td></tr><tr><td>Consul</td><td>已实现</td><td>health/service，只读取passing；支持ACL token</td><td>http://127.0.0.1:8500</td></tr><tr><td>Eureka</td><td>已实现</td><td>apps查询，只读取UP，支持Basic认证</td><td>http://127.0.0.1:8761/eureka</td></tr><tr><td>etcd</td><td>已实现</td><td>v3 JSON gateway，支持认证token</td><td>http://127.0.0.1:2379</td></tr><tr><td>SOFARegistry / Tars Locator</td><td>未实现</td><td>原生目录不等于平台统一目录，配置立即拒绝</td><td>不接受</td></tr></tbody></table></div>
+<p>这些能力用于 gRPC / Thrift。Dubbo、SOFARPC、bRPC、Tars 的 Python/Go 数据通道仍未实现，不能因为注册中心支持而选用这些协议；配置会拒绝，也不会静默改为 HTTP。</p>
+<p>Java 默认注册维度：serviceName=reconcile-evidence、namespace=default、group=DEFAULT_GROUP、alias=Reconcile.Evidence.Service。两侧必须一致。</p>
+<ul><li>Consul服务名：namespace--group--serviceName--协议小写；Meta.reconcile存实例JSON。</li><li>Eureka应用名：以上目录的大写；metadata.directory保留原目录，metadata.reconcile存实例JSON。</li><li>etcd键：/reconcile/目录/实例ID；value是实例JSON，节点租约仍由服务端维护。</li><li>ZooKeeper节点：/reconcile/目录/实例ID；数据为实例JSON，由Java发布方持有临时节点会话。</li><li>Nacos服务名：serviceName--协议小写；namespace和group使用Nacos对应维度。metadata.reconcile存实例JSON，default映射公共namespace。</li></ul>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;id&quot;: &quot;server-instance-1&quot;,
+  &quot;host&quot;: &quot;10.0.0.10&quot;,
+  &quot;port&quot;: 9091,
+  &quot;protocol&quot;: &quot;GRPC&quot;,
+  &quot;alias&quot;: &quot;Reconcile.Evidence.Service&quot;,
+  &quot;secure&quot;: false
+}</code></pre>
+<p>元数据仅含公开路由字段。RPC密钥与注册中心凭据分开，通过部署配置注入，不能放入元数据或采集规则。客户端必须同时匹配protocol、alias和secure，过滤错误协议、其他别名和TLS不一致的节点。</p>
+<h2 id="二执行流程">二、执行流程</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-cross-language-discovery-1-80b74da9994d.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-cross-language-discovery-1-80b74da9994d.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart LR
+    Java[平台Java协议入口] --&gt;|注册、续约、摘除| Registry[所选注册中心]
+    Poll[SDK固定后台刷新器] --&gt;|查询健康节点| Registry
+    Registry --&gt; Validate[校验目录、实例上限、协议、别名与TLS]
+    Validate --&gt; Cache[本地不可变节点快照]
+    Capture[真实结果采集] --&gt; Publisher[Publisher有界投递]
+    Publisher --&gt; Select[本地轮询选一个节点]
+    Cache --&gt; Select
+    Select --&gt; RPC[gRPC或Thrift连接]
+    RPC --&gt; Platform[平台验签、授权、归组与比对]
+    Poll --&gt;|查询失败| Stale[按最后成功时间限制旧地址有效期]
+    Stale --&gt; Cache</code></pre></details>
+<p>启动先同步查询一次，失败即关闭资源并返回初始化错误；查询成功但无匹配实例可完成初始化，上报时明确失败。初始化错误由应用启动配置处理，不会自动把整个业务设为不可用；业务方可决定是否启用采集组件。</p>
+<p>后台单线程/单goroutine按周期刷新。每次Send只选一个节点，重试由Publisher控制，下一次重试可以轮询到不同节点，但仍发送同一个冻结事件。</p>
+<p>成功返回空目录立即清空旧节点，不沿用已下线实例。注册中心查询失败时，允许在配置的maxStale窗口内使用旧快照；窗口从最近一次成功查询开始计算，不在每次失败时延长。配置0表示发现失败后立即禁止使用缓存。</p>
+<p>节点ID、地址、端口、别名或TLS变化会更新连接。摘除节点的在途请求完成后释放连接；关闭整个传输实例时取消所有连接。连接总上限包含退役但仍在途的连接，避免节点频繁变更导致资源无限增长。</p>
+<h2 id="三平台服务端准备">三、平台服务端准备</h2>
+<p>以 gRPC + Consul 为例，发行包启用grpc、registry-consul两个构建profile；对应Thrift时替换协议配置即可。服务端既有配置说明见 <a href="discovery.html">注册中心与直连接入</a>。</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>validation:
+  server:
+    rpc:
+      secrets:
+        trade-target: ${RECONCILE_RPC_SECRET}
+    ingress:
+      grpc:
+        enabled: true
+        host: 0.0.0.0
+        port: 9091
+        alias: Reconcile.Evidence.Service
+        discovery:
+          mode: REGISTRY
+          type: CONSUL
+          server-address: http://127.0.0.1:8500
+          service-name: reconcile-evidence
+          namespace: default
+          group: DEFAULT_GROUP
+          advertise-host: ${RECONCILE_ADVERTISE_HOST}
+          token: ${CONSUL_TOKEN}
+          secure: false</code></pre>
+<p>advertise-host填写业务应用可达的地址，不能是0.0.0.0。当前默认Java gRPC监听是明文，所以客户端plaintext=true且注册元数据secure=false；TLS必须先在实际服务端或入口启用，不能仅修改元数据宣称加密。</p>
+<h2 id="四python-配置">四、Python 配置</h2>
+<p>使用Consul、Eureka、etcd、Nacos的REST查询不增加第三方运行依赖；ZooKeeper另装zookeeper extra。RPC通道依赖仍按需要选择。</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>python -m pip install &#x27;./validation-sdk-python[rpc,zookeeper]&#x27;</code></pre>
+<div class="code-label">python</div><pre tabindex="0"><code>import os
+from reconcile_sdk import Collector, EvidencePublisher, DeliveryOptions
+from reconcile_sdk.rpc import DiscoveryOptions, create_rpc_transport
+
+transport = create_rpc_transport(
+    &quot;GRPC&quot;, mode=&quot;REGISTRY&quot;,
+    principal=&quot;trade-target&quot;, secret=os.environ[&quot;RECONCILE_RPC_SECRET&quot;],
+    plaintext=True, timeout_seconds=3,
+    discovery=DiscoveryOptions(
+        type=&quot;CONSUL&quot;, server_address=&quot;http://127.0.0.1:8500&quot;,
+        token=os.environ[&quot;CONSUL_TOKEN&quot;],
+        service_name=&quot;reconcile-evidence&quot;, namespace=&quot;default&quot;, group=&quot;DEFAULT_GROUP&quot;,
+        alias=&quot;Reconcile.Evidence.Service&quot;,
+        timeout_seconds=3, refresh_seconds=5,
+        max_stale_seconds=30, max_instances=256,
+    ),
+)
+publisher = EvidencePublisher(transport, DeliveryOptions())
+collector = Collector.from_config(&quot;reconcile.json&quot;, publisher)
+# 复用原来的collector.capture(...)采集业务真实结果。
+print(transport.discovery_status())
+# 应用关闭时先排空投递，再关闭发现和连接。
+publisher.close(timeout=5)
+transport.close()</code></pre>
+<p>REGISTRY模式不能同时传host/port。直连继续使用create_rpc_transport(&quot;GRPC&quot;,mode=&quot;DIRECT&quot;,host=...,port=...)，此时不能传discovery。</p>
+<p>Thrift改为THRIFT，注册服务自动使用thrift目录，且必须plaintext=true。REST注册查询响应最多4 MiB，禁止重定向和URL内嵌账户，HTTP(S)默认验证证书。Python网络超时受socket和系统DNS解析约束，不等于可强杀线程的期限。</p>
+<p>可运行样例：<a href="example-registry_rpc-py.html">registry_rpc.py</a>，通过RECONCILE_REGISTRY_TYPE、RECONCILE_REGISTRY_ADDRESS及对应认证环境变量配置。</p>
+<h2 id="五go-配置">五、Go 配置</h2>
+<p>继续使用validation-transport-go-rpc独立模块，核心validation-sdk-go的HTTP接入仍无第三方依赖。ZooKeeper客户端只进入可选RPC模块。</p>
+<div class="code-label">go</div><pre tabindex="0"><code>import (
+    &quot;os&quot;
+    &quot;time&quot;
+    reconcile &quot;io.reconcile/validation-sdk-go&quot;
+    rpc &quot;io.reconcile/validation-transport-go-rpc&quot;
+)
+
+transport, err := rpc.New(&quot;GRPC&quot;, rpc.Options{
+    Principal: &quot;trade-target&quot;, Secret: os.Getenv(&quot;RECONCILE_RPC_SECRET&quot;),
+    Plaintext: true, Timeout: 3*time.Second,
+    DiscoveryMode: &quot;REGISTRY&quot;,
+    Discovery: &amp;rpc.DiscoveryOptions{
+        Type: &quot;CONSUL&quot;, ServerAddress: &quot;http://127.0.0.1:8500&quot;,
+        Token: os.Getenv(&quot;CONSUL_TOKEN&quot;),
+        ServiceName: &quot;reconcile-evidence&quot;, Namespace: &quot;default&quot;, Group: &quot;DEFAULT_GROUP&quot;,
+        Alias: &quot;Reconcile.Evidence.Service&quot;,
+        Timeout: 3*time.Second, Refresh: 5*time.Second,
+        MaxStale: 30*time.Second, MaxInstances: 256,
+    },
+})
+if err != nil { return err }
+publisher, err := reconcile.NewPublisher(transport, reconcile.DefaultDeliveryOptions())
+// 其余Collector与关闭流程沿用Go SDK文档。</code></pre>
+<p>Go未配置MaxStale时零值表示立即禁用故障缓存；Python默认30秒。需要相同行为时两端明确配置同一数值。</p>
+<p>通过rpc.NewRegistryTransport也能取得具体类型，调用Status()查看发现诊断。Go使用独占ZooKeeper会话，正常刷新复用连接，查询超时/断连时关闭会话，下次刷新重新连接和认证。</p>
+<p>可运行样例：<a href="example-registry_rpc_go-go.html">registry_rpc_go.go</a>。支持与Python相同的注册类型和认证环境变量。</p>
+<h2 id="六其他-rpc-的兼容范围">六、其他 RPC 的兼容范围</h2>
+<div class="table-wrap"><table><thead><tr><th>平台现有协议</th><th>本次Python/Go通道</th><th>不能直接等同的实现</th></tr></thead><tbody><tr><td>gRPC StringValue</td><td>已支持直连和五种统一注册目录</td><td>不依赖Java对象序列化</td></tr><tr><td>Thrift strict binary/unframed</td><td>已支持直连和五种统一注册目录</td><td>framed/compact需另行适配，当前拒绝</td></tr><tr><td>Dubbo</td><td>未实现</td><td>当前Java入口为Dubbo协议；其他语言Triple客户端不能直接替代</td></tr><tr><td>SOFARPC Bolt</td><td>未实现</td><td>需适配当前接口和序列化，不能仅发送同名JSON方法</td></tr><tr><td>bRPC baidu_std</td><td>未实现</td><td>protobuf消息相同仍需适配baidu_std封包和元数据</td></tr><tr><td>Tars</td><td>未实现</td><td>需匹配现有servant、IDL生成和原生编解码</td></tr></tbody></table></div>
+<p>这些协议未被伪装为已支持。若业务选用它们，构造时抛出配置错误；平台可以同时开放gRPC/Thrift供Python、Go接入。</p>
+<h2 id="七验证记录与边界">七、验证记录与边界</h2>
+<p>已执行20种组合：5种注册目录×Python/Go×gRPC/Thrift。每种组合实际调用JavaRPC入口，使用隔离H2验证MATCH、DIFF、MISSING、乱序、重复、冲突409和错误签名401。直连RPC四项及原HTTP/契约三项同步通过。</p>
+<p>ZooKeeper使用真实本机临时服务，Java现有发布器写入临时节点，Python/Go读取。Nacos、Consul、Eureka、etcd使用本机REST协议夹具；已验证目录、健康过滤和认证报文，但尚未连接真实部署集群，不能把这项验证写成真实集群验收。Nacos部署需提供v1兼容API，etcd需启用v3 JSON gateway。</p>
+<p>单元测试覆盖轮询、请求不查注册中心、空目录清空、故障缓存到期、在途连接摘除、实例上限、凭据/地址模式冲突、协议/别名/TLS隔离。Go执行-race和go vet。生产压测、所有注册中心版本矩阵、SOFARegistry/Tars原生目录及其余RPC数据通道不在已验收范围内。</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>PYTHONPATH=validation-sdk-python/src python -m unittest discover -s validation-sdk-python/tests_rpc -v
+# 在validation-transport-go-rpc目录执行go test -race ./...和go vet ./...
+mvn -s config/maven-settings.xml -pl validation-examples -am \
+  -Dtest=CrossLanguageDiscoveryIT,CrossLanguageRpcIT,CrossLanguageContractTest \
+  -Dsurefire.failIfNoSpecifiedTests=false test</code></pre>
+<p>集成测试需要安装Python rpc与zookeeper extras，并预下载Go模块依赖；测试桥接执行期间不在线下载工具链。上述RPC集成测试需要显式选择，不给仅HTTP的默认测试引入Python第三方运行依赖。</p><nav class="reading-links" aria-label="继续阅读"><a href="discovery.html">上一篇：直连与注册发现</a><a href="client-delivery.html">下一篇：客户端可靠性边界</a></nav><footer>来源：docs/Python-Go注册发现.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

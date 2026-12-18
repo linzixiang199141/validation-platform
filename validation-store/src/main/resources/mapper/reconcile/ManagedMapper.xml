@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.reconcile.store.mapper.ManagedMapper">
+  <insert id="insertDesign">INSERT INTO managed_design (design_key,app_id,scene_id,plan_id,validation_type,evidence_timeout_ms,sources_json,run_id,stage,sample_rate,correlation_mode,scope_method,shared_context_provided,propagation_json,delivery_mode,overflow_policy,worker_threads,queue_capacity,send_attempts,send_timeout_ms,max_snapshot_bytes,max_snapshot_depth,shutdown_timeout_ms,fixtures_json,reconcile_json,created_at) VALUES (#{designKey},#{appId},#{sceneId},#{planId},#{validationType},#{evidenceTimeoutMs},#{sourcesJson},#{runId},#{stage},#{sampleRate},#{correlationMode},#{scopeMethod},#{sharedContextProvided},#{propagationJson},#{deliveryMode},#{overflowPolicy},#{workerThreads},#{queueCapacity},#{sendAttempts},#{sendTimeoutMs},#{maxSnapshotBytes},#{maxSnapshotDepth},#{shutdownTimeoutMs},#{fixturesJson},#{reconcileJson},#{createdAt})</insert>
+  <insert id="insertCapture">INSERT INTO managed_capture (design_key,ordinal,binding_id,app_id,scene_id,plan_id,side,run_id,stage,correlation_mode,key_paths_json,key_transforms_json,result_path,context_path,observed_at_path,sample_rate,principal,method_signature,timing,sample_json) VALUES (#{designKey},#{ordinal},#{bindingId},#{appId},#{sceneId},#{planId},#{side},#{runId},#{stage},#{correlationMode},#{keyPathsJson},#{keyTransformsJson},#{resultPath},#{contextPath},#{observedAtPath},#{sampleRate},#{principal},#{methodSignature},#{timing},#{sampleJson})</insert>
+  <insert id="insertRule">INSERT INTO managed_rule (design_key,ordinal,check_id,rule_mode,validator_id,rule_type,executor_ref,required_flag,expression_json,script_content) VALUES (#{designKey},#{ordinal},#{checkId},#{ruleMode},#{validatorId},#{ruleType},#{executorRef},#{requiredFlag},#{expressionJson},#{scriptContent})</insert>
+  <insert id="insertExecutor">INSERT INTO managed_executor (design_key,map_key,executor_ref,principal,endpoint,executor_type,timeout_ms) VALUES (#{designKey},#{mapKey},#{executorRef},#{principal},#{endpoint},#{executorType},#{timeoutMs})</insert>
+  <insert id="insertHistory">INSERT INTO managed_history (scene_key,revision,operation,status,design_key,actor,note,created_at) VALUES (#{sceneKey},#{revision},#{operation},#{status},#{designKey},#{actor},#{note},#{createdAt})</insert>
+  <select id="lockScene" resultType="io.reconcile.store.entity.ManagedRows$SceneRow">SELECT * FROM managed_scene WHERE scene_key=#{key} FOR UPDATE</select>
+  <select id="sceneStatus" resultType="string">SELECT status FROM managed_scene WHERE scene_key=#{key}</select>
+  <select id="listScenes" resultType="io.reconcile.store.entity.ManagedRows$SceneRow">SELECT * FROM managed_scene WHERE 1=1<if test="after != null and after != ''"> AND scene_key &gt; #{after}</if>
+    <if test="appId != null and appId != ''"> AND app_id=#{appId}</if>
+    <if test="sceneId != null and sceneId != ''"> AND scene_id=#{sceneId}</if>
+    <if test="status != null and status != ''"> AND status=#{status}</if> ORDER BY scene_key LIMIT #{limit}</select>
+  <select id="design" resultType="io.reconcile.store.entity.ManagedRows$DesignRow">SELECT * FROM managed_design WHERE design_key=#{key}</select>
+  <select id="captures" resultType="io.reconcile.store.entity.ManagedRows$CaptureRow">SELECT * FROM managed_capture WHERE design_key=#{key} ORDER BY ordinal</select>
+  <select id="rules" resultType="io.reconcile.store.entity.ManagedRows$RuleRow">SELECT * FROM managed_rule WHERE design_key=#{key} ORDER BY ordinal</select>
+  <select id="executors" resultType="io.reconcile.store.entity.ManagedRows$ExecutorRow">SELECT * FROM managed_executor WHERE design_key=#{key} ORDER BY map_key</select>
+  <select id="history" resultType="io.reconcile.store.entity.ManagedRows$HistoryRow">SELECT * FROM managed_history WHERE scene_key=#{key} AND revision &lt; #{before} ORDER BY revision DESC LIMIT #{limit}</select>
+  <select id="historyEntry" resultType="io.reconcile.store.entity.ManagedRows$HistoryRow">SELECT * FROM managed_history WHERE scene_key=#{key} AND revision=#{revision}</select>
+</mapper>

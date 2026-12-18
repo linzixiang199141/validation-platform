@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1856.1859999999997 253.05" width="1856.1859999999997" height="253.05" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Java" data-to="Registry" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="注册、续约、摘除" points="208.685,58.45 390.682,58.449999999999996 390.682,68.94999999999999 402.682,68.94999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Poll" data-to="Registry" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="查询健康节点" points="219.05899999999997,127.69999999999999 261.75199999999995,127.69999999999999 261.75199999999995,104.475 390.682,104.475 390.682,81.25 402.682,81.25" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Registry" data-to="Validate" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="533.552,75.1 581.552,75.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Validate" data-to="Cache" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="887.298,75.1 911.298,75.1 911.298,107.55 935.2980000000001,107.55" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Capture" data-to="Publisher" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="927.6,194.59999999999997 975.6,194.59999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Publisher" data-to="Select" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1134.628,194.59999999999997 1146.628,194.59999999999997 1146.628,140 1158.628,140" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Cache" data-to="Select" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1110.6280000000002,107.55 1146.628,107.55 1146.628,140 1158.628,140" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Select" data-to="RPC" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1333.9579999999999,140 1381.9579999999999,140" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RPC" data-to="Platform" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1533.5759999999998,140 1581.5759999999998,140" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Poll" data-to="Stale" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="查询失败" points="219.05899999999997,140 367.30999999999995,140 367.30999999999995,150.5 484.48,150.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Stale" data-to="Cache" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="748.73,150.5 911.298,150.5 911.298,107.55 935.2980000000001,107.55" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Java" data-to="Registry" data-label="注册、续约、摘除">
+  <rect x="245.992" y="42.449999999999996" width="112.69000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="302.337" y="57.599999999999994" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">注册、续约、摘除</text>
+</g>
+<g class="edge-label" data-from="Poll" data-to="Registry" data-label="查询健康节点">
+  <rect x="269.75199999999995" y="88.475" width="88.93" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="314.217" y="103.625" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">查询健康节点</text>
+</g>
+<g class="edge-label" data-from="Poll" data-to="Stale" data-label="查询失败">
+  <rect x="375.30999999999995" y="134.5" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="407.8949999999999" y="149.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">查询失败</text>
+</g>
+<g class="node" data-id="Java" data-label="平台Java协议入口" data-shape="rectangle">
+  <rect x="46.693" y="40" width="161.992" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="127.689" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">平台Java协议入口</text>
+</g>
+<g class="node" data-id="Registry" data-label="所选注册中心" data-shape="rectangle">
+  <rect x="402.682" y="56.64999999999999" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="468.117" y="75.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">所选注册中心</text>
+</g>
+<g class="node" data-id="Poll" data-label="SDK固定后台刷新器" data-shape="rectangle">
+  <rect x="46.693" y="115.39999999999999" width="172.36599999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="132.87599999999998" y="133.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">SDK固定后台刷新器</text>
+</g>
+<g class="node" data-id="Validate" data-label="校验目录、实例上限、协议、别名与TLS" data-shape="rectangle">
+  <rect x="581.552" y="56.64999999999999" width="305.74600000000004" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="734.4250000000001" y="75.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">校验目录、实例上限、协议、别名与TLS</text>
+</g>
+<g class="node" data-id="Cache" data-label="本地不可变节点快照" data-shape="rectangle">
+  <rect x="935.2980000000001" y="89.1" width="175.32999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1022.9630000000001" y="107.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">本地不可变节点快照</text>
+</g>
+<g class="node" data-id="Capture" data-label="真实结果采集" data-shape="rectangle">
+  <rect x="796.73" y="176.14999999999998" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="862.165" y="194.59999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">真实结果采集</text>
+</g>
+<g class="node" data-id="Publisher" data-label="Publisher有界投递" data-shape="rectangle">
+  <rect x="975.6" y="176.14999999999998" width="159.028" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1055.114" y="194.59999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Publisher有界投递</text>
+</g>
+<g class="node" data-id="Select" data-label="本地轮询选一个节点" data-shape="rectangle">
+  <rect x="1158.628" y="121.55" width="175.32999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1246.293" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">本地轮询选一个节点</text>
+</g>
+<g class="node" data-id="RPC" data-label="gRPC或Thrift连接" data-shape="rectangle">
+  <rect x="1381.9579999999999" y="121.55" width="151.618" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1457.7669999999998" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">gRPC或Thrift连接</text>
+</g>
+<g class="node" data-id="Platform" data-label="平台验签、授权、归组与比对" data-shape="rectangle">
+  <rect x="1581.5759999999998" y="121.55" width="234.60999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1698.8809999999999" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">平台验签、授权、归组与比对</text>
+</g>
+<g class="node" data-id="Stale" data-label="按最后成功时间限制旧地址有效期" data-shape="rectangle">
+  <rect x="484.48" y="132.05" width="264.25" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="616.605" y="150.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">按最后成功时间限制旧地址有效期</text>
+</g>
+</svg>

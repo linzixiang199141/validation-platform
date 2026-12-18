@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690.0049999999999 445" width="690.0049999999999" height="445" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="MQ" x1="115.51749999999997" y1="70" x2="115.51749999999997" y2="415" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="C" x1="302.4699999999999" y1="70" x2="302.4699999999999" y2="415" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="P" x1="465.3399999999999" y1="70" x2="465.3399999999999" y2="415" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="D" x1="613.3899999999999" y1="70" x2="613.3899999999999" y2="415" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="MQ" data-to="C" data-label="原始事件、稳定事件标识和时间" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="115.51749999999997" y1="90" x2="302.4699999999999" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="208.99374999999995" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">原始事件、稳定事件标识和时间</text>
+</g>
+<g class="message" data-from="C" data-to="C" data-label="源过滤、字段映射、关联键和确定性采样" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="302.4699999999999,130 332.4699999999999,130 332.4699999999999,150 302.4699999999999,150" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="340.4699999999999" y="140" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">源过滤、字段映射、关联键和确定性采样</text>
+</g>
+<g class="message" data-from="C" data-to="P" data-label="固定eventId及observedAt的EvidenceEvent" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="302.4699999999999" y1="200" x2="465.3399999999999" y2="200" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="383.9049999999999" y="190" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">固定eventId及observedAt的EvidenceEvent</text>
+</g>
+<g class="message" data-from="P" data-to="D" data-label="认证授权、幂等、证据和任务事务落库" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="465.3399999999999" y1="240" x2="613.3899999999999" y2="240" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="539.3649999999999" y="230" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">认证授权、幂等、证据和任务事务落库</text>
+</g>
+<g class="message" data-from="D" data-to="P" data-label="提交成功" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="613.3899999999999" y1="280" x2="465.3399999999999" y2="280" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="539.3649999999999" y="270" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">提交成功</text>
+</g>
+<g class="message" data-from="P" data-to="C" data-label="ACCEPTED或DUPLICATE" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="465.3399999999999" y1="320" x2="302.4699999999999" y2="320" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="383.9049999999999" y="310" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">ACCEPTED或DUPLICATE</text>
+</g>
+<g class="message" data-from="C" data-to="MQ" data-label="消费成功，提交进度" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="302.4699999999999" y1="360" x2="115.51749999999997" y2="360" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="208.99374999999995" y="350" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">消费成功，提交进度</text>
+</g>
+<g class="note" data-position="over" data-actors="C,P">
+  <polygon points="241.8849999999999,368 519.925,368 525.925,374 525.925,391 241.8849999999999,391" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="519.925,368 525.925,374 519.925,374" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="383.9049999999999" y="379.5" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">超时/格式错误/冲突/授权失败均重投，不伪造成功</text>
+</g>
+<g class="actor" data-id="MQ" data-label="业务消息或CDC Topic" data-type="participant">
+  <rect x="30" y="30" width="171.03499999999994" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="115.51749999999997" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">业务消息或CDC Topic</text>
+</g>
+<g class="actor" data-id="C" data-label="独立源采集器" data-type="participant">
+  <rect x="241.0349999999999" y="30" width="122.86999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="302.4699999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">独立源采集器</text>
+</g>
+<g class="actor" data-id="P" data-label="平台接收入口" data-type="participant">
+  <rect x="403.9049999999999" y="30" width="122.86999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="465.3399999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">平台接收入口</text>
+</g>
+<g class="actor" data-id="D" data-label="平台存储" data-type="participant">
+  <rect x="566.7749999999999" y="30" width="93.22999999999999" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="613.3899999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">平台存储</text>
+</g>
+</svg>

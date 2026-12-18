@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 662.588 840" width="662.588" height="840" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="F" x1="84.025" y1="70" x2="84.025" y2="810" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="P" x1="242.449" y1="70" x2="242.449" y2="810" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="S" x1="415.693" y1="70" x2="415.693" y2="810" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="D" x1="578.563" y1="70" x2="578.563" y2="810" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="F" data-to="F" data-label="同段读取已刷盘的 A/B/C/D" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="84.025,90 114.025,90 114.025,110 84.025,110" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="122.025" y="100" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">同段读取已刷盘的 A/B/C/D</text>
+</g>
+<g class="message" data-from="F" data-to="P" data-label="上报原事件批次与原 eventId" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="84.025" y1="160" x2="242.449" y2="160" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="163.23700000000002" y="150" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">上报原事件批次与原 eventId</text>
+</g>
+<g class="message" data-from="P" data-to="S" data-label="A / B 逐条鉴权与去重" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="242.449" y1="200" x2="415.693" y2="200" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="329.071" y="190" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">A / B 逐条鉴权与去重</text>
+</g>
+<g class="message" data-from="S" data-to="D" data-label="分别提交独立事务" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="415.693" y1="240" x2="578.563" y2="240" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="497.128" y="230" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">分别提交独立事务</text>
+</g>
+<g class="message" data-from="D" data-to="P" data-label="A / B 已接收" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="578.563" y1="280" x2="242.449" y2="280" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="410.506" y="270" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">A / B 已接收</text>
+</g>
+<g class="message" data-from="P" data-to="S" data-label="处理 C" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="242.449" y1="320" x2="415.693" y2="320" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="329.071" y="310" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">处理 C</text>
+</g>
+<g class="message" data-from="S" data-to="P" data-label="C 失败" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="415.693" y1="360" x2="242.449" y2="360" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="329.071" y="350" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">C 失败</text>
+</g>
+<g class="message" data-from="P" data-to="F" data-label="A/B成功，C失败，D未尝试" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="242.449" y1="400" x2="84.025" y2="400" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="163.23700000000002" y="390" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">A/B成功，C失败，D未尝试</text>
+</g>
+<g class="message" data-from="F" data-to="F" data-label="校验全部回执，只推进到 B" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="84.025,440 114.025,440 114.025,460 84.025,460" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="122.025" y="450" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">校验全部回执，只推进到 B</text>
+</g>
+<g class="message" data-from="F" data-to="F" data-label="保留文件，延后从 C 补传" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="84.025,510 114.025,510 114.025,530 84.025,530" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="122.025" y="520" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">保留文件，延后从 C 补传</text>
+</g>
+<g class="message" data-from="F" data-to="P" data-label="重试 C/D" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="84.025" y1="580" x2="242.449" y2="580" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="163.23700000000002" y="570" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">重试 C/D</text>
+</g>
+<g class="message" data-from="P" data-to="S" data-label="逐条接收 C/D" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="242.449" y1="620" x2="415.693" y2="620" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="329.071" y="610" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">逐条接收 C/D</text>
+</g>
+<g class="message" data-from="S" data-to="D" data-label="分别提交事务" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="415.693" y1="660" x2="578.563" y2="660" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="497.128" y="650" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">分别提交事务</text>
+</g>
+<g class="message" data-from="P" data-to="F" data-label="C/D成功" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="242.449" y1="700" x2="84.025" y2="700" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="163.23700000000002" y="690" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">C/D成功</text>
+</g>
+<g class="message" data-from="F" data-to="F" data-label="保存确认位置，已封口且全确认才删文件" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="84.025,740 114.025,740 114.025,760 84.025,760" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="122.025" y="750" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">保存确认位置，已封口且全确认才删文件</text>
+</g>
+<g class="actor" data-id="F" data-label="文件发送者" data-type="participant">
+  <rect x="30.000000000000007" y="30" width="108.05" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="84.025" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">文件发送者</text>
+</g>
+<g class="actor" data-id="P" data-label="HTTP批量入口" data-type="participant">
+  <rect x="178.05" y="30" width="128.798" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="242.449" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">HTTP批量入口</text>
+</g>
+<g class="actor" data-id="S" data-label="原事件接收服务" data-type="participant">
+  <rect x="346.84799999999996" y="30" width="137.69" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="415.693" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">原事件接收服务</text>
+</g>
+<g class="actor" data-id="D" data-label="平台数据库" data-type="participant">
+  <rect x="524.538" y="30" width="108.05" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="578.563" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">平台数据库</text>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconcile-evidence-sdk"
+version = "0.1.0"
+description = "对账平台 Python 采集、HTTP 与可选 RPC 上报 SDK"
+requires-python = ">=3.10"
+dependencies = []
+readme = "README.md"
+
+[project.optional-dependencies]
+zookeeper = ["kazoo>=2.10,<3"]
+grpc = ["grpcio>=1.70,<2", "protobuf>=5.29,<8"]
+thrift = ["thrift>=0.21,<0.24"]
+rpc = ["grpcio>=1.70,<2", "protobuf>=5.29,<8", "thrift>=0.21,<0.24"]
+test = ["jsonschema>=4.18,<5", "openapi-spec-validator>=0.7,<0.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

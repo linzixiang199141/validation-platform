@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant B as 业务采集点
+    participant S as SDK与发送线程池
+    participant T as HTTP／Feign／RPC／RocketMQ
+    participant A as 平台认证与租户授权
+    participant D as 租户数据库
+    participant W as 租户比对Worker
+    participant C as 工作台
+    B->>S: 采集业务输入、真实结果、关联字段
+    S->>T: 携带固定身份、eventId上报
+    T->>A: HTTP令牌或消息／RPC签名
+    A->>A: 解析可信tenantId、校验应用、限流
+    A->>D: 持久化采集数据与待执行任务
+    D-->>S: HTTP／RPC返回平台接收回执
+    D->>W: 数据齐全触发比对／到期检查
+    W->>D: 写入规则结果、差异及统计数据
+    C->>A: 携带租户管理员身份查询
+    A->>D: 只查询身份所属租户
+    D-->>C: 场景配置、结果、异常分析

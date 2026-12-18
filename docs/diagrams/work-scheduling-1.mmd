@@ -1,0 +1,20 @@
+flowchart TD
+    A[平台接收采集事件] --> B[同一事务保存实例和调度工作]
+    B --> C{调度模式}
+    C -->|MYSQL| D[DEADLINE 队列保存 caseId 或 taskId]
+    C -->|ROCKETMQ| E[ROCKETMQ_OUTBOUND 保存待发事件]
+    D --> F[按负责桶和到期索引批量领取]
+    E --> G[独立有界发送池]
+    G -->|Broker 确认| H[RocketMQ 普通消息或延迟消息]
+    G -->|失败| R[有限重试 超预算进入 DEAD]
+    H --> I[消费者按截止时间和状态复核]
+    F --> J[独立有界到期检查池]
+    J --> K[按主键读取实例或任务头信息]
+    I --> K
+    K -->|已完成或证据齐全| L[结束本次检查]
+    K -->|到期且缺边或缺报告| M[事务内重新检查 写 MISSING 或 TIMEOUT 并汇总]
+    M --> L
+    L --> N[确认工作完成 或确认消息]
+    N --> O[可选 小批清理过保留期的 DONE]
+    P[独立心跳] -->|只续有效 token| J
+    P -->|只续有效 token| G

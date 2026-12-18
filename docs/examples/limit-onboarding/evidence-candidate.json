@@ -1,0 +1,27 @@
+{
+  "eventId": "limit-demo-candidate-001",
+  "appId": "trade-source",
+  "sceneId": "LIMIT_CHECK",
+  "planId": "limit-onboarding",
+  "runId": "http-demo-001",
+  "side": "CANDIDATE",
+  "stage": "CALCULATION",
+  "matchKey": "request-001:rule-01",
+  "observedAt": 1796810400000,
+  "input": {
+    "args": [
+      {
+        "bizRequestNo": "request-001",
+        "ruleCode": "rule-01"
+      }
+    ]
+  },
+  "result": {
+    "pass": true
+  },
+  "evidence": {
+    "usedTimes": 3,
+    "requestedTimes": 1,
+    "limitTimes": 5
+  }
+}

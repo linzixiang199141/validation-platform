@@ -1,0 +1,23 @@
+flowchart TD
+    EVENT[OPEN登记 / RESULT上报] --> AUTH[校验方案、身份及事件摘要]
+    AUTH --> DUP{同事件已接受？}
+    DUP -->|内容一致| ACK[返回DUPLICATE，不重复写]
+    DUP -->|内容冲突| REJECT[拒绝409]
+    DUP -->|新事件| CASE[锁定实例；不存在则创建validation_case]
+    CASE --> NEW[新实例登记durable_work实例到期工作]
+    CASE --> KIND{是否RESULT？}
+    KIND -->|是| EVIDENCE[写validation_evidence，每侧一行]
+    KIND -->|否| INBOX[写evidence_inbox]
+    EVIDENCE --> INBOX
+    INBOX --> READY{预期数据侧全部到齐？}
+    READY -->|否| WAIT[保持等待，提交事务]
+    READY -->|是，OBSERVE_ONLY| OBSERVE[认定OBSERVED，不执行规则]
+    READY -->|是，需要校验且尚无任务| TASK[按executor_ref创建validation_task]
+    TASK --> QUEUE[durable_work登记DISPATCH和任务DEADLINE]
+    QUEUE --> COMMIT[记录WAIT认定并提交事务]
+    COMMIT --> WORKER[PlatformWorker领取派发工作]
+    WORKER --> ENGINE[事务外执行固定规则与固定证据]
+    ENGINE --> REPORT[平台验证完整报告及任务摘要]
+    REPORT --> RESULT[同事务保存逐规则结果、任务DONE、实例状态与认定历史]
+    RESULT --> BAD{异常或曾有异常？}
+    BAD -->|是| FINDING[同步异常主表及处理历史]

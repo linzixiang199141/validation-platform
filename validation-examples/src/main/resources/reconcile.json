@@ -1,0 +1,32 @@
+{
+  "queueCapacity": 1024,
+  "sendAttempts": 3,
+  "bindings": [
+    {
+      "bindingId": "limit-old",
+      "appId": "trade-source",
+      "sceneId": "LIMIT_CHECK",
+      "planId": "limit-config",
+      "runId": "default",
+      "side": "BASELINE",
+      "stage": "CALCULATION",
+      "correlationMode": "CONTEXT",
+      "resultPath": "/result",
+      "contextPath": "/context",
+      "sampleRate": 1.0
+    },
+    {
+      "bindingId": "limit-new",
+      "appId": "trade-source",
+      "sceneId": "LIMIT_CHECK",
+      "planId": "limit-config",
+      "runId": "default",
+      "side": "CANDIDATE",
+      "stage": "CALCULATION",
+      "correlationMode": "CONTEXT",
+      "resultPath": "/result",
+      "contextPath": "/context",
+      "sampleRate": 1.0
+    }
+  ]
+}

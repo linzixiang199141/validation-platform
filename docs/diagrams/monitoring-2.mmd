@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant B as 对账处理线程
+    participant M as 内存指标
+    participant H as 平台指标接口
+    participant P as Prometheus
+    participant G as Grafana
+    B->>M: 更新计数和耗时
+    Note over B,M: 业务线程不发送监控网络请求
+    loop 每个抓取周期
+        P->>H: GET /internal/prometheus，携带令牌
+        H->>M: 读取当前指标快照
+        M-->>H: Counter、Gauge、Histogram
+        H-->>P: 返回指标文本
+        P->>P: 存储时间序列，计算告警
+    end
+    G->>P: PromQL 查询指定时间范围
+    P-->>G: 返回趋势与统计

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RocketMQ · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav" open><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a aria-current="page" href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一接入前准备">一、接入前准备</a><a class="level-2" href="#二依赖与平台分配参数">二、依赖与平台分配参数</a><a class="level-2" href="#三spring-bean-与-http-降级">三、Spring Bean 与 HTTP 降级</a><a class="level-2" href="#四采集组件装配">四、采集组件装配</a><a class="level-3" href="#普通-spring-spring-mvc">普通 Spring / Spring MVC</a><a class="level-3" href="#spring-boot">Spring Boot</a><a class="level-2" href="#五发送重试和确认">五、发送、重试和确认</a><a class="level-2" href="#六平台部署与租户隔离">六、平台部署与租户隔离</a><a class="level-2" href="#七上下文监控与关闭">七、上下文、监控与关闭</a><a class="level-2" href="#八联调与验收">八、联调与验收</a><a class="level-2" href="#九常见问题与运行边界">九、常见问题与运行边界</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 上报客户端</div><p class="page-summary">模块依赖、配置、示例及生命周期。</p><h1 id="rocketmq-上报客户端接入">RocketMQ 上报客户端接入</h1>
+<p>模块：<code>validation-transport-rocketmq</code>。将固定采集事件签名发送至约定 Topic；Broker 接收与平台落库分别确认。</p>
+<p><a href="reporting-modules.html">返回分模块接入导航</a> · <a href="onboarding.html">完整业务接入流程</a></p>
+<h2 id="一接入前准备">一、接入前准备</h2>
+<p>在平台发布限额限次等实际场景，确认 <code>appId / sceneId / planId / runId / stage</code>、两侧关联字段和 <code>sources</code> 身份授权，下载本应用的 <code>reconcile.json</code>。比对规则由平台保存和执行，客户端不实现校验器、不访问平台数据库、不建立本地消息表。</p>
+<p>本仓库的 Maven 构件需先发布到团队制品库；本机联调用根目录的 <code>mvn -s config/maven-settings.xml -DskipTests install</code>。下文凭据均由部署环境注入。</p>
+<h2 id="二依赖与平台分配参数">二、依赖与平台分配参数</h2>
+<div class="code-label">xml</div><pre tabindex="0"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.reconcile&lt;/groupId&gt;
+  &lt;artifactId&gt;validation-transport-rocketmq&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<p>普通 Spring 另加 validation-spring；Boot 另加 starter。平台分配 NameServer、Topic、应用 principal、签名密钥以及可选 HTTP 降级令牌。生产者只发证据 Topic，不能向平台内部调度 Topic 写消息。</p>
+<div class="table-wrap"><table><thead><tr><th>环境参数</th><th>含义</th></tr></thead><tbody><tr><td>ROCKETMQ_NAMESRV_ADDR</td><td>NameServer 地址，不是 Broker 业务端口</td></tr><tr><td>ROCKETMQ_PRODUCER_GROUP</td><td>当前应用生产者组</td></tr><tr><td>RECONCILE_EVIDENCE_TOPIC</td><td>平台证据消费者订阅的 Topic</td></tr><tr><td>RECONCILE_PRINCIPAL</td><td>计划 sources 授权的身份</td></tr><tr><td>RECONCILE_MESSAGE_SECRET</td><td>身份 HMAC 密钥，至少 16 字符</td></tr><tr><td>RECONCILE_PLATFORM_URL / RECONCILE_APP_TOKEN</td><td>HTTP 降级地址与同一身份令牌</td></tr></tbody></table></div>
+<h2 id="三spring-bean-与-http-降级">三、Spring Bean 与 HTTP 降级</h2>
+<div class="code-label">java</div><pre tabindex="0"><code>package example.onboarding;
+
+import io.reconcile.api.http.HttpJsonClient;
+import io.reconcile.api.transport.EvidenceTransport;
+import io.reconcile.rocketmq.producer.RocketMqSender;
+import io.reconcile.rocketmq.transport.RocketMqEvidenceTransport;
+import io.reconcile.sdk.capture.DeliveryMetrics;
+import io.reconcile.sdk.transport.FallbackEvidenceTransport;
+import io.reconcile.sdk.transport.HttpEvidenceTransport;
+import org.apache.rocketmq.client.producer.DefaultMQProducer;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+/** 可选消息通道：替换 HTTP 配置类，复用 SDK 装配提供的投递指标。 */
+@Configuration
+public class RocketMqCollectionConfiguration {
+  /** 生命周期由 Spring 管理；不同应用使用平台分配的生产组和 Topic。 */
+  @Bean(initMethod = &quot;start&quot;, destroyMethod = &quot;shutdown&quot;)
+  public DefaultMQProducer evidenceProducer(
+      @Value(&quot;${ROCKETMQ_PRODUCER_GROUP}&quot;) String group,
+      @Value(&quot;${ROCKETMQ_NAMESRV_ADDR}&quot;) String namesrv) {
+    DefaultMQProducer producer = new DefaultMQProducer(group);
+    producer.setNamesrvAddr(namesrv);
+    producer.setSendMsgTimeout(1000);
+    return producer;
+  }
+  /** 消息身份与 HTTP 令牌身份保持一致，降级和重试保留原事件编号。 */
+  @Bean
+  public EvidenceTransport evidenceTransport(
+      DefaultMQProducer producer, DeliveryMetrics metrics,
+      @Value(&quot;${RECONCILE_PRINCIPAL}&quot;) String principal,
+      @Value(&quot;${RECONCILE_MESSAGE_SECRET}&quot;) String secret,
+      @Value(&quot;${RECONCILE_EVIDENCE_TOPIC}&quot;) String topic,
+      @Value(&quot;${RECONCILE_PLATFORM_URL}&quot;) String baseUrl,
+      @Value(&quot;${RECONCILE_APP_TOKEN}&quot;) String token) {
+    EvidenceTransport primary = new RocketMqEvidenceTransport(
+        new RocketMqSender(producer, principal, secret, 1000), topic);
+    EvidenceTransport fallback = new HttpEvidenceTransport(
+        new HttpJsonClient(baseUrl, token, 1000), &quot;/evidence&quot;);
+    return new FallbackEvidenceTransport(primary, fallback, 10000, metrics);
+  }
+}</code></pre>
+<p>该类完整配置生产者生命周期和 FallbackEvidenceTransport；DeliveryMetrics 来自普通 Spring / Boot 采集装配。10000 是降级通道的熔断冷却毫秒，不是单次网络超时。HTTP 降级必须映射同一认证身份、租户和 side 权限。</p>
+<p>仅使用消息时将 evidenceTransport 返回值改为 primary，删除备用 HTTP 依赖参数；也可以手动定义单一 RocketMqEvidenceTransport Bean。SDK 无客户端消息表、无扫业务库补发。</p>
+<h2 id="四采集组件装配">四、采集组件装配</h2>
+<h3 id="普通-spring-spring-mvc">普通 Spring / Spring MVC</h3>
+<p>同时依赖 <code>validation-spring</code>。在管理业务 Bean 的主容器导入本页通道配置类和 <code>CollectionConfiguration</code>，提供 <code>CollectionOptions</code>：</p>
+<div class="code-label">java</div><pre tabindex="0"><code>package example.reporting;
+
+import io.reconcile.spring.config.CollectionConfiguration;
+import io.reconcile.spring.config.CollectionOptions;
+import io.reconcile.spring.config.CollectionOptionsLoader;
+import java.io.IOException;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
+import org.springframework.core.io.ClassPathResource;
+
+/** 普通 Spring 的采集装配；另行导入选定协议的通道配置类。 */
+@Configuration
+@Import(CollectionConfiguration.class)
+public class CollectionSetup {
+    /** 平台下载的配置放在业务应用 classpath，启动时加载。 */
+    @Bean
+    public CollectionOptions collectionOptions() throws IOException {
+        return CollectionOptionsLoader.load(new ClassPathResource(&quot;reconcile.json&quot;));
+    }
+}</code></pre>
+<p>普通 Spring 使用现有属性加载器和占位符解析器；YAML 需要宿主先加载到 Environment，也可将相同键写为 properties。仅导入一次，Spring MVC 子容器不重复装配。已有自动代理创建器时按 <a href="module-spring.html">普通 Spring 接入</a> 复用。</p>
+<h3 id="spring-boot">Spring Boot</h3>
+<p>采集依赖换成 <code>validation-spring-boot-starter</code>，让主应用显式 <code>@Import</code> 本页通道配置类；不再导入上面的 <code>CollectionSetup</code> 或 <code>CollectionConfiguration</code>。</p>
+<div class="code-label">yaml</div><pre tabindex="0"><code>reconcile:
+  enabled: true
+  config: classpath:reconcile.json</code></pre>
+<p>当前验证范围为 Boot 2.7 / JDK 8。通道 Bean 被采集 starter 注入 Publisher；一个 Publisher 只选择一个主 <code>EvidenceTransport</code>，组合降级时提供包装后的单一 Bean。</p>
+<h2 id="五发送重试和确认">五、发送、重试和确认</h2>
+<p>RocketMqSender 使用实际 MQProducer 同步等待 SEND_OK；默认 ASYNC Publisher 将等待隔离在发送线程。BROKER_ACCEPTED 的 id 是 eventId，不是 caseId；平台消费者验签、授权并落库后才 ACK，业务通过场景/批次/关联键查询最终实例。</p>
+<p>刷盘超时或网络超时可能已经写入 Broker，重试/降级使用相同 eventId、observedAt 和数据。不要把未签名 EvidenceEvent JSON 直接发到 Topic；使用 RocketMqSender 封装签名信封。SDK 的 sendAttempts 与原生生产者重试预算需一起评估，避免多层重试拖长占用。</p>
+<p>已有业务消息的消费线程若要求平台落库后再 ACK，需要同步 HTTP/RPC 并确认 ACCEPTED/DUPLICATE。转发 RocketMQ 得到的是下一跳 Broker 确认，异步本地队列接受也不是平台落库。</p>
+<h2 id="六平台部署与租户隔离">六、平台部署与租户隔离</h2>
+<p>详见 <a href="server-rocketmq.html">RocketMQ 平台服务端</a>。当前自动装配通过 scheduling-mode=ROCKETMQ 启用消息配置，不能仅引入 jar 就认为证据消费已经开启。</p>
+<p>RocketMQ 使用 NameServer / Broker 路由，不使用 RPC 的 DIRECT/REGISTRY 配置。不同租户可配置独立集群、Topic 和组，但还需要服务端可信身份与租户映射；Topic 名本身不是授权。见 <a href="transports-tenancy.html">多租户消息配置</a>。</p>
+<h2 id="七上下文监控与关闭">七、上下文、监控与关闭</h2>
+<p>业务消息需要关联上下文时使用 RocketMqContextAdapter，在真实发送/消费边界注入恢复；本上报通道的消息本身已经带关联键。关注 SDK dropped/failed/timedOut/fallback，Broker 堆积和死信，以及平台 MISSING。</p>
+<p>Spring 关闭时 Publisher 先排空自身有界队列，再关闭所依赖生产者；不要提前手工 shutdown 共享生产者。进程强制退出无法保证排空。实际 Broker 认证 ACL 与应用 HMAC 是不同层，按宿主 MQProducer 配置 Broker 凭据。</p>
+<h2 id="八联调与验收">八、联调与验收</h2>
+<ol><li>平台先发布计划，再启动对应服务端入口；客户端采用双方约定的地址模式和身份。</li><li>使用本应用下载的 <code>reconcile.json</code>，通过 Spring 代理调用带 <code>@ReconcileCapture(binding = &quot;实际绑定ID&quot;)</code> 的业务方法，或调用 <code>Collector.capture</code>。</li><li>两侧使用相同业务操作和限次项，平台最终应显示 MATCH；新一组请求人为制造不同结果，应显示 DIFF。</li><li>只发一侧，等待计划截止及调度完成后检查 MISSING；完整重投相同事件应去重。</li><li>在“对账结果”检查真实数据、规则结论，在“异常分析”查看失败规则；结果与传输回执分别确认。</li></ol>
+<p><a href="onboarding.html">限额限次完整联调样例</a> 提供发布计划、两侧数据、查询与验收步骤。手工 JSON 的明文 matchKey 与 SDK RULE 生成的摘要键不能混用；每轮实验更换 runId 和 eventId，双方共享同一 runId。</p>
+<h2 id="九常见问题与运行边界">九、常见问题与运行边界</h2>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>处理方式</th></tr></thead><tbody><tr><td>没有数据</td><td>检查采样、binding、Spring 代理边界、SDK captureFailed / failed / dropped</td></tr><tr><td>两侧分别成为 MISSING</td><td>核对归组维度、关联键、stage 和 runId；appId 是计划归属，不是各自系统名</td></tr><tr><td>认证或授权拒绝</td><td>核对认证身份、凭据、计划 sources 对 side 的授权及租户映射</td></tr><tr><td>409 内容冲突</td><td>相同 eventId 的正文、observedAt 必须保持不变</td></tr><tr><td>无健康实例</td><td>检查注册目录维度、监听地址和 advertise-host；不能登记通配监听地址</td></tr><tr><td>REGISTRY 配置启动失败</td><td>核对插件依赖和支持矩阵；删除固定 address / url，不自动退回直连</td></tr><tr><td>发送成功但一直 WAIT</td><td>检查平台调度与规则执行；通道确认不等于比对通过</td></tr></tbody></table></div>
+<p>默认采集是 ASYNC + DROP_AND_COUNT，队列满会丢弃并计数；可配置 SYNC 或 CALLER_RUNS，但会增加提交线程耗时。快照序列化仍在业务线程完成。SDK 不保证进程崩溃后补发；没有客户端 Outbox。详见 <a href="sdk.html">SDK 投递与隔离</a>。</p><nav class="reading-links" aria-label="继续阅读"><a href="onboarding.html">业务接入总流程</a><a href="reporting-modules.html">选择上报通道</a></nav><footer>来源：validation-transport-rocketmq/README.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

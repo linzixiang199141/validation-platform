@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 917.0244999999999 772.0999999999999" width="917.0244999999999" height="772.0999999999999" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="504.51949999999994,161.8 504.51949999999994,185.8 626.0619999999999,185.8 626.0619999999999,209.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="H" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="752.3095,76.9 752.3095,124.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="752.3095,161.8 752.3095,185.8 626.0619999999999,185.8 626.0619999999999,209.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="626.0619999999999,246.70000000000002 626.0619999999999,294.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="626.0619999999999,331.6 626.0619999999999,379.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="M" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="105.435,574.3 105.435,598.3 279.866,598.3 279.866,622.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="X" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="279.866,489.4 279.866,537.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="X" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="279.866,574.3 279.866,598.3 279.866,598.3 279.866,622.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="K" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="279.866,659.1999999999999 279.866,683.1999999999999 420.0373333333333,683.1999999999999 420.0373333333333,695.1999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="S" data-to="P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="485.8906666666666,695.1999999999999 485.8906666666666,683.1999999999999 626.0619999999999,683.1999999999999 626.0619999999999,489.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="T" data-to="P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="626.0619999999999,416.5 626.0619999999999,452.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="626.0619999999999,489.4 626.0619999999999,513.4 754.3669999999998,513.4 754.3669999999998,537.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="754.367,574.3 754.3669999999998,622.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P" data-to="ACK" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="626.0619999999999,489.4 626.0619999999999,513.4 502.462,513.4 502.462,537.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ACK" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="502.462,574.3 502.462,598.3 279.866,598.3 279.866,622.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="B" data-label="公共限额组件实际结果" data-shape="rectangle">
+  <rect x="409.44449999999995" y="124.9" width="190.14999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="504.51949999999994" y="143.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">公共限额组件实际结果</text>
+</g>
+<g class="node" data-id="C" data-label="Java / Python / Go 采集门面" data-shape="rectangle">
+  <rect x="521.7244999999999" y="209.8" width="208.67499999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="626.0619999999999" y="228.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Java / Python / Go 采集门面</text>
+</g>
+<g class="node" data-id="H" data-label="HTTP / gRPC 实际请求和返回" data-shape="rectangle">
+  <rect x="639.4504999999999" y="40" width="225.71799999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="752.3094999999998" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">HTTP / gRPC 实际请求和返回</text>
+</g>
+<g class="node" data-id="A" data-label="精确路由拦截器与最小字段投影" data-shape="rectangle">
+  <rect x="627.5944999999999" y="124.9" width="249.42999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="752.3095" y="143.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">精确路由拦截器与最小字段投影</text>
+</g>
+<g class="node" data-id="Q" data-label="有界内存异步队列" data-shape="rectangle">
+  <rect x="545.8069999999999" y="294.70000000000005" width="160.51" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="626.0619999999999" y="313.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">有界内存异步队列</text>
+</g>
+<g class="node" data-id="T" data-label="HTTP / RPC 上报" data-shape="rectangle">
+  <rect x="553.9579999999999" y="379.6" width="144.20799999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="626.0619999999999" y="398.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">HTTP / RPC 上报</text>
+</g>
+<g class="node" data-id="M" data-label="已有业务消息" data-shape="rectangle">
+  <rect x="40" y="537.4" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="105.435" y="555.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">已有业务消息</text>
+</g>
+<g class="node" data-id="K" data-label="RocketMQ 独立消费组" data-shape="rectangle">
+  <rect x="189.978" y="622.3" width="179.77599999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="279.866" y="640.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">RocketMQ 独立消费组</text>
+</g>
+<g class="node" data-id="D" data-label="数据库提交" data-shape="rectangle">
+  <rect x="221.841" y="452.5" width="116.05" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="279.866" y="470.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">数据库提交</text>
+</g>
+<g class="node" data-id="X" data-label="外部 CDC 日志采集" data-shape="rectangle">
+  <rect x="198.87" y="537.4" width="161.99200000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="279.866" y="555.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">外部 CDC 日志采集</text>
+</g>
+<g class="node" data-id="S" data-label="源消息映射 / CDC 行映射" data-shape="rectangle">
+  <rect x="354.18399999999997" y="695.1999999999999" width="197.55999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="452.96399999999994" y="713.65" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">源消息映射 / CDC 行映射</text>
+</g>
+<g class="node" data-id="P" data-label="平台认证、幂等持久接收" data-shape="rectangle">
+  <rect x="523.5769999999999" y="452.5" width="204.96999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="626.0619999999999" y="470.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">平台认证、幂等持久接收</text>
+</g>
+<g class="node" data-id="E" data-label="同业务键关联、平台规则执行" data-shape="rectangle">
+  <rect x="637.0619999999999" y="537.4" width="234.60999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="754.3669999999998" y="555.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">同业务键关联、平台规则执行</text>
+</g>
+<g class="node" data-id="R" data-label="结果查询、差异分析与处理" data-shape="rectangle">
+  <rect x="644.4719999999999" y="622.3" width="219.78999999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="754.3669999999998" y="640.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">结果查询、差异分析与处理</text>
+</g>
+<g class="node" data-id="ACK" data-label="返回 ACCEPTED / DUPLICATE" data-shape="rectangle">
+  <rect x="388.862" y="537.4" width="227.1999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="502.462" y="555.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">返回 ACCEPTED / DUPLICATE</text>
+</g>
+</svg>

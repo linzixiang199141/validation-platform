@@ -1,0 +1,32 @@
+{
+  "format": "MESSAGE",
+  "sourceNamespace": "limit-events-source",
+  "topic": "limit-business-events",
+  "consumerGroup": "reconcile-limit-baseline",
+  "maxMessageBytes": 1048576,
+  "consumerThreads": 2,
+  "maxReconsumeTimes": 16,
+  "eventIdPath": "/eventId",
+  "timestampPath": "/eventTime",
+  "binding": {
+    "bindingId": "limit-source",
+    "appId": "trade-source",
+    "sceneId": "LIMIT_CHECK",
+    "planId": "limit-config",
+    "runId": "default",
+    "side": "BASELINE",
+    "stage": "COMMITTED",
+    "correlationMode": "RULE",
+    "keyPaths": {
+      "operation": "/args/0/record/requestId",
+      "item": "/args/0/record/limitRuleId"
+    },
+    "keyTransforms": {
+      "operation": "STRING",
+      "item": "STRING"
+    },
+    "resultPath": "/result",
+    "contextPath": "/context",
+    "sampleRate": 1
+  }
+}

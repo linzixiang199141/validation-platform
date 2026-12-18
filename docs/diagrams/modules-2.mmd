@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant U as 工作台
+    participant S as validation-server
+    participant D as validation-designer
+    participant E as validation-engine
+    participant O as validation-rule-operators
+    participant DB as validation-store
+    U->>S: 获取算子目录，提交样例和规则配置
+    S->>D: 生成草稿并校验配置结构
+    D->>E: 使用样例试算规则
+    E->>O: 执行取值、转换、比较或聚合
+    O-->>E: 返回计算结果
+    E-->>D: 返回逐规则试算结果
+    D-->>S: 返回配置产物与试算结果
+    S-->>U: 展示预览和错误定位
+    U->>S: 保存或发布配置
+    S->>DB: 持久化采集配置、规则与发布状态

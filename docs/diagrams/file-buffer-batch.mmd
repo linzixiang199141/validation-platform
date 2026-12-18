@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant F as 文件发送者
+    participant P as HTTP批量入口
+    participant S as 原事件接收服务
+    participant D as 平台数据库
+    F->>F: 同段读取已刷盘的 A/B/C/D
+    F->>P: 上报原事件批次与原 eventId
+    P->>S: A / B 逐条鉴权与去重
+    S->>D: 分别提交独立事务
+    D-->>P: A / B 已接收
+    P->>S: 处理 C
+    S-->>P: C 失败
+    P-->>F: A/B成功，C失败，D未尝试
+    F->>F: 校验全部回执，只推进到 B
+    F->>F: 保留文件，延后从 C 补传
+    F->>P: 重试 C/D
+    P->>S: 逐条接收 C/D
+    S->>D: 分别提交事务
+    P-->>F: C/D成功
+    F->>F: 保存确认位置，已封口且全确认才删文件

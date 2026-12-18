@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.reconcile.store.mapper.CaseMapper">
+<select id="lockById" resultType="io.reconcile.store.entity.CaseRecord">SELECT case_id,app_id,scene_id,plan_key,plan_id,run_id,stage,match_key,validation_type,status,deadline_at,event_seq,created_at,updated_at,archive_key,archive_offset,archive_length,archive_digest,archived_at FROM validation_case WHERE case_id=#{caseId} FOR UPDATE</select>
+<select id="missingEvidence" resultType="boolean">
+ SELECT EXISTS(SELECT 1 FROM scene_plan_source s WHERE s.plan_key=#{planKey}
+ AND NOT EXISTS(SELECT 1 FROM validation_evidence e WHERE e.case_id=#{caseId} AND e.side=s.side))
+</select>
+</mapper>

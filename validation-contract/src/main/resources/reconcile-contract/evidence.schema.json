@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceEvent",
+  "description": "跨语言显式上报契约；服务端兼容部分缺省字段，SDK要求完整明确的核心字段。单个规范化事件不超过1 MiB。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "appId",
+    "sceneId",
+    "planId",
+    "runId",
+    "side",
+    "stage",
+    "matchKey",
+    "observedAt",
+    "input",
+    "result",
+    "evidence"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+      "maxLength": 128,
+      "description": "事件去重标识；同一事件重试必须复用此值和原快照。"
+    },
+    "appId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+      "maxLength": 128,
+      "description": "已发布计划的归属应用；跨系统双方相同。"
+    },
+    "sceneId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+      "maxLength": 128,
+      "description": "已发布场景标识。"
+    },
+    "planId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+      "maxLength": 128,
+      "description": "不可变计划标识；应用必须先获得该计划的上报授权。"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+      "maxLength": 128,
+      "description": "对账/重验批次；双边一致，新一轮重验使用新值。"
+    },
+    "side": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+      "maxLength": 128,
+      "description": "本侧角色，由计划 sources 授权，不限定为 BASELINE/CANDIDATE。"
+    },
+    "stage": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+      "maxLength": 128,
+      "description": "数据阶段，CALCULATION/COMMITTED 为约定值，也接受合法自定义标识。"
+    },
+    "matchKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "description": "业务关联键；服务端上限为512个UTF-16代码单元，不按eventId归组。"
+    },
+    "observedAt": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9223372036854775807,
+      "description": "真实观测时间，Unix毫秒。不能在重试时改成当前时间。"
+    },
+    "input": {
+      "description": "必要输入JSON快照；没有输入时显式传空对象。"
+    },
+    "result": {
+      "description": "真实结果JSON快照；允许标量、对象、数组和显式null。异常应同步填executionError。"
+    },
+    "evidence": {
+      "description": "当时的计数、配置等计算依据，不能由事后最新值替代。"
+    },
+    "executionError": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "可选执行异常类型；不得填堆栈或敏感业务内容。"
+    },
+    "tenantId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "可选租户提示；实际租户来自认证主体授权，不能通过此字段越权。"
+    }
+  }
+}

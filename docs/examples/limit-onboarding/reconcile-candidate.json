@@ -1,0 +1,34 @@
+{
+  "deliveryMode": "ASYNC",
+  "overflowPolicy": "DROP_AND_COUNT",
+  "workerThreads": 2,
+  "queueCapacity": 1024,
+  "sendAttempts": 3,
+  "sendTimeoutMs": 3000,
+  "bindings": [
+    {
+      "bindingId": "limit-candidate",
+      "appId": "trade-source",
+      "sceneId": "LIMIT_CHECK",
+      "planId": "limit-onboarding",
+      "runId": "onboarding-001",
+      "side": "CANDIDATE",
+      "stage": "CALCULATION",
+      "correlationMode": "RULE",
+      "keyPaths": {
+        "operation": "/args/0/bizRequestNo",
+        "item": "/args/0/ruleCode"
+      },
+      "keyTransforms": {
+        "operation": "STRING",
+        "item": "STRING"
+      },
+      "resultPath": "/result",
+      "contextPath": "/args/0",
+      "observedAtPath": "/args/0/eventTime",
+      "sampleRate": 1.0
+    }
+  ],
+  "methods": {},
+  "scopes": {}
+}

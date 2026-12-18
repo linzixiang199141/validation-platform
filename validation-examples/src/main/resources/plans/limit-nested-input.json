@@ -1,0 +1,63 @@
+{
+  "results": {
+    "BASELINE": {
+      "result": {
+        "groups": [
+          {
+            "limits": [
+              {
+                "id": "A",
+                "used": 2,
+                "active": true
+              },
+              {
+                "id": "X",
+                "used": 9,
+                "active": false
+              }
+            ]
+          },
+          {
+            "limits": [
+              {
+                "id": "B",
+                "used": 3,
+                "active": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "CANDIDATE": {
+      "result": {
+        "data": {
+          "items": [
+            {
+              "limitCode": "B",
+              "usage": {
+                "count": 3
+              },
+              "enabled": true
+            },
+            {
+              "limitCode": "A",
+              "usage": {
+                "count": 2
+              },
+              "enabled": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "context": {
+    "ceiling": 4
+  },
+  "a/b": {
+    "~x": [
+      7
+    ]
+  }
+}

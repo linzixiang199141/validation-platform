@@ -1,0 +1,17 @@
+flowchart TD
+    A[业务方法执行一次] --> B[返回时固定关联键和结果快照]
+    B --> C{上报时机}
+    C -->|RETURN| D{deliveryMode}
+    C -->|AFTER_COMMIT| T[事务提交回调]
+    T --> D
+    C -->|事务回滚或方法失败| X[不发送提交结果]
+    D -->|SYNC| S[提交线程编排并等待]
+    D -->|ASYNC| Q{编排池能否接受}
+    Q -->|能| W[后台线程编排]
+    Q -->|队列满| P{overflowPolicy}
+    P -->|DROP_AND_COUNT| F[丢弃并计数 返回 false]
+    P -->|CALLER_RUNS| S
+    W --> N[有界传输池 执行 RocketMQ / HTTP]
+    S --> N
+    N --> R[确认成功 / 失败 / 总等待超时]
+    R --> M[更新投递指标]

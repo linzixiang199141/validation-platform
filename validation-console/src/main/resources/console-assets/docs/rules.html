@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>规则配置与执行 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav" open><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a aria-current="page" href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#业务和平台的职责">业务和平台的职责</a><a class="level-2" href="#三个独立维度">三个独立维度</a><a class="level-2" href="#发布计划">发布计划</a><a class="level-2" href="#取值与比较">取值与比较</a><a class="level-2" href="#单边限次断言">单边限次断言</a><a class="level-2" href="#集合与汇总">集合与汇总</a><a class="level-2" href="#平台-lua">平台 Lua</a><a class="level-2" href="#平台-java-扩展">平台 Java 扩展</a><a class="level-2" href="#独立计算模块">独立计算模块</a><a class="level-2" href="#平台算子扩展">平台算子扩展</a><a class="level-3" href="#spring-注册示例">Spring 注册示例</a><a class="level-3" href="#非-spring-平台注册">非 Spring 平台注册</a><a class="level-3" href="#执行与错误约定">执行与错误约定</a><a class="level-2" href="#结果与处理">结果与处理</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 配置场景与规则</div><p class="page-summary">字段比较、断言、聚合、完整性和执行器。</p><h1 id="平台规则配置与执行">平台规则配置与执行</h1>
+<h2 id="业务和平台的职责">业务和平台的职责</h2>
+<div class="table-wrap"><table><thead><tr><th>工作</th><th>负责方</th></tr></thead><tbody><tr><td>获取业务标识、实际结果及当时的次数/配置依据快照</td><td>业务通过采集 SDK 上报</td></tr><tr><td>维护字段映射、条件断言、Lua 脚本</td><td>在工作台保存、试算并发布；底层 <code>/scenes</code> 用于协议联调</td></tr><tr><td>计算预期、执行比对、保存结果和差异</td><td>服务端 <code>PlatformWorker → RuleEngine → RuleExecutor</code></td></tr><tr><td>新增通用算子或复杂 Java 校验能力</td><td>平台实现并部署 <code>RuleExecutor</code> 扩展</td></tr><tr><td>查询、统计和处理差异</td><td>平台提供结果与差异接口</td></tr></tbody></table></div>
+<p>普通业务方没有规则实现、规则 Bean 注册、规则任务监听和校验结果回报步骤。SDK 只负责证据上报；平台执行后直接写入结果。平台需要的业务依据由采集方固定到 evidence，避免执行校验时反查已变化的业务数据。</p>
+<p><code>RuleValidator</code> 是平台原子规则/历史远程 worker 复用接口，不属于采集 SDK。<code>ValidatorRegistry</code> 只存在于可选 <code>validation-worker</code>。远程执行能力保留给明确选择该方式的兼容场景，标准方案使用平台执行。</p>
+<h2 id="三个独立维度">三个独立维度</h2>
+<p>关联配置决定哪些数据是一组；RuleMode 决定如何认定；ExecutorType 决定在哪里执行。规则按场景计划配置，每个任务保存规则与输入快照。</p>
+<div class="table-wrap"><table><thead><tr><th>mode</th><th>能力</th></tr></thead><tbody><tr><td>FIELD_COMPARE</td><td>双边不同字段映射、严格类型、数值误差</td></tr><tr><td>ASSERTION</td><td>单边/多边条件断言；白名单表达式树</td></tr><tr><td>AGGREGATE_COMPARE</td><td>已上报明细数组 SUM/COUNT/KEYED_SET/ALL/ANY</td></tr><tr><td>COMPLETENESS</td><td>应到数据侧完整性；实例到期负责产生 MISSING</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>executor.type</th><th>位置</th></tr></thead><tbody><tr><td>BUILTIN</td><td>平台声明式规则执行器</td></tr><tr><td>SCRIPT</td><td>平台独立 Lua 子进程</td></tr><tr><td>EXTENSION</td><td>平台启动时注册的可信 Java 扩展</td></tr><tr><td>REMOTE / RPC / ROCKETMQ</td><td>保留的可选外部校验适配；默认不使用</td></tr></tbody></table></div>
+<h2 id="发布计划">发布计划</h2>
+<p>日常在工作台发布。仅做底层协议联调时，管理员 POST <code>/scenes</code>（不创建管理草稿），body 参考 <code>validation-examples/src/main/resources/plans/limit-pair.json</code>。相同 planId 内容不可覆盖，规则变更发布新计划。业务上报必须引用已发布计划，来源 principal 必须与 sources 授权一致。</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;checkId&quot;: &quot;LIMIT_DECISION_EQUAL&quot;,
+  &quot;mode&quot;: &quot;FIELD_COMPARE&quot;,
+  &quot;executorRef&quot;: &quot;platform&quot;,
+  &quot;required&quot;: true,
+  &quot;params&quot;: {
+    &quot;left&quot;: {&quot;path&quot;: &quot;/results/BASELINE/result/allowed&quot;},
+    &quot;right&quot;: {&quot;path&quot;: &quot;/results/CANDIDATE/result/pass&quot;},
+    &quot;operator&quot;: &quot;EQUAL&quot;
+  }
+}</code></pre>
+<p>执行器配置：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;executorRef&quot;: &quot;platform&quot;,
+  &quot;principal&quot;: &quot;platform&quot;,
+  &quot;type&quot;: &quot;BUILTIN&quot;,
+  &quot;timeoutMs&quot;: 5000
+}</code></pre>
+<h2 id="取值与比较">取值与比较</h2>
+<p>完整算子目录、参数、嵌套对象与集合组合见 <a href="expressions.html">算子明细与复杂取值</a>。管理员 POST <code>/operators</code> 可查询本节点实际部署的算子定义。</p>
+<p>取值根为 ValidationTask JSON，使用 JSON Pointer。每个操作数支持 <code>path</code>、<code>literal</code>、嵌套 <code>op</code>、<code>object</code>、<code>select</code>、<code>aggregate</code>；可指定 <code>transform</code>：DECIMAL、STRING、TRIM、MAP。MAP 对照值在 mapping 中配置，未映射返回 UNCOMPARABLE。</p>
+<p>比较支持 EQUAL、NOT_EQUAL、LTE、GTE、TOLERANCE，误差在 tolerance 中配置。数字用 BigDecimal；字符串不会隐式当数字。缺失或 null 默认不可比较；若需要显式合同校验可用兼容原子规则 EXISTS/TYPE。</p>
+<h2 id="单边限次断言">单边限次断言</h2>
+<p>运行 <code>bash scripts/run-single-example.sh</code> 查看无需业务校验器的完整单边流程。完整计划位于 <code>validation-examples/src/main/resources/plans/limit-single.json</code>，表达式树逻辑为：</p>
+<div class="code-label">text</div><pre tabindex="0"><code>actual.allowed == (usedTimes + requestedTimes &lt;= limitTimes)</code></pre>
+<p>规则依赖业务已经确认该判定约定；豁免、周期等条件必须补充到依据和规则。缺少可信规则只能观测，不能宣称新逻辑正确。</p>
+<p>表达式树白名单：ADD、SUBTRACT、MULTIPLY、EQUAL、LTE、GTE、AND、OR，最大嵌套 16；可选 when 不满足时输出 SKIP。没有任意 SpEL/反射/SQL 能力。</p>
+<h2 id="集合与汇总">集合与汇总</h2>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;checkId&quot;: &quot;COUNT_TOTAL&quot;,
+  &quot;mode&quot;: &quot;AGGREGATE_COMPARE&quot;,
+  &quot;params&quot;: {
+    &quot;left&quot;: {
+      &quot;source&quot;: {&quot;path&quot;: &quot;/results/BASELINE/result/items&quot;},
+      &quot;aggregate&quot;: &quot;SUM&quot;,
+      &quot;itemPath&quot;: &quot;/count&quot;
+    },
+    &quot;right&quot;: {
+      &quot;source&quot;: {&quot;path&quot;: &quot;/results/CANDIDATE/result/items&quot;},
+      &quot;aggregate&quot;: &quot;SUM&quot;,
+      &quot;itemPath&quot;: &quot;/count&quot;
+    },
+    &quot;operator&quot;: &quot;EQUAL&quot;
+  }
+}</code></pre>
+<p>COUNT 比较条数；KEYED_SET 用 keyPath 对齐明细，valuePath 指定比较值，重复明细键返回 UNCOMPARABLE。单数组上限 10000 条。当前不实现无限消息流的窗口拼接，多条数据先由接入适配聚合成有明确边界的结果数组。</p>
+<h2 id="平台-lua">平台 Lua</h2>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;checkId&quot;: &quot;LIMIT_SCRIPT&quot;,
+  &quot;mode&quot;: &quot;ASSERTION&quot;,
+  &quot;executorRef&quot;: &quot;lua&quot;,
+  &quot;params&quot;: {
+    &quot;script&quot;: &quot;return input.results.CANDIDATE.result.allowed == true&quot;
+  }
+}</code></pre>
+<p>lua 执行器 type=SCRIPT、principal=platform。脚本返回布尔值，其他类型为 ERROR。通过 LuaJ 实现，基于开源 Lua 引擎。脚本最多 16 KiB、输入 1 MiB、输出 64 KiB，单次独立 JVM 64 MiB 堆，最多两秒；超时强制终止。</p>
+<p>不加载 Java、io、os、package/debug 能力，不允许脚本查业务库。Lua 数字是浮点数；金额、超大整数等精确比较使用平台内置 BigDecimal 规则。子进程隔离不替代生产容器资源限制和脚本发布审核。</p>
+<p>使用 <code>scripts/run-server.sh</code> 的普通 classpath 启动方式；若自行 <code>java -jar</code> 启动 Boot 可执行包，需要通过 <code>-Dreconcile.script.classpath=...</code> 指向实际 engine/API/Lua/Jackson 依赖，嵌套 jar 不能直接作为子进程 classpath。当前每条规则新建进程，未做高并发脚本池。</p>
+<h2 id="平台-java-扩展">平台 Java 扩展</h2>
+<p>平台维护的模块实现 RuleExecutor，在平台 Spring 容器中注册为名为 <code>LIMIT_EXTENSION</code> 的 Bean，平台装配会在启动调度前自动注册；独立部署也可调用 <code>PlatformWorker.registerRule(&quot;LIMIT_EXTENSION&quot;, bean)</code>。计划 type=EXTENSION、principal=platform，规则 validatorId 填注册名称。普通接入方不依赖此接口。</p>
+<p>扩展必须只读、有限耗时，禁止任意无限阻塞；当前 Java 扩展在共享线程池执行，截止后状态会超时，但 Java 无法安全强杀不响应中断的任意代码。需要强隔离的扩展部署到受限执行环境，不能把不可信代码直接装入平台。</p>
+<h2 id="独立计算模块">独立计算模块</h2>
+<p>规则计算已抽成 <code>validation-rule-operators</code>，只依赖 Jackson，不依赖对账协议、规则引擎、Spring、数据库或采集 SDK。四类算子接口、默认实现、注册表和数值工具均在此模块中，原 Java 包名保留。</p>
+<p>算子只接收值和参数并返回计算结果；<code>validation-engine</code> 负责从任务中取值、组合运算并生成 CheckResult；<code>validation-server</code> 负责调度和落库。平台扩展只需要这四类计算接口时，可直接依赖独立模块；完整任务级扩展仍使用 engine 的 RuleExecutor。</p>
+<p>直接调用示例与依赖边界见 <a href="module-operators.html">独立算子模块</a>。</p>
+<h2 id="平台算子扩展">平台算子扩展</h2>
+<p>内置规则已拆成模式处理器和算子目录，执行链中不再使用 switch。四种模式由 <code>FieldCompareHandler</code>、<code>AssertionHandler</code>、<code>AggregateCompareHandler</code>、<code>CompletenessHandler</code> 分别处理；<code>RuleEvaluation</code> 负责有界取值和公共输入检查。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-rules-1-12cb67ba8414.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-rules-1-12cb67ba8414.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart LR
+    A[平台 Spring 扩展 Bean] --&gt; B[RuleOperatorRegistry 注册并冻结]
+    C[PlatformWorker 领取任务] --&gt; D[RuleEngine]
+    D --&gt; E[ConfiguredRuleExecutor 按模式查表]
+    E --&gt; F[独立模式处理器]
+    F --&gt; G[RuleEvaluation 取值和限制检查]
+    G --&gt; B
+    B --&gt; H[转换 / 比较 / 表达式 / 聚合算子]
+    H --&gt; I[统一 CheckResult]
+    I --&gt; J[平台保存认定与差异]</code></pre></details>
+<div class="table-wrap"><table><thead><tr><th>接口</th><th>配置引用</th><th>默认内置</th></tr></thead><tbody><tr><td>ValueTransformer</td><td>取值节点的 transform</td><td>DECIMAL、STRING、TRIM、MAP</td></tr><tr><td>ComparisonOperator</td><td>规则 params.operator</td><td>EQUAL、NOT_EQUAL、LTE、GTE、TOLERANCE</td></tr><tr><td>ExpressionOperator</td><td>表达式节点的 op</td><td>ADD、SUBTRACT、MULTIPLY、EQUAL、LTE、GTE、AND、OR</td></tr><tr><td>AggregateOperator</td><td>聚合节点的 aggregate</td><td>SUM、COUNT、KEYED_SET、ALL、ANY</td></tr></tbody></table></div>
+<p>普通业务方无需实现这些接口。平台新增通用能力时实现对应接口，在平台容器注册 Bean；Bean 名就是规则配置名称。复杂完整校验仍使用已有 RuleExecutor 扩展入口。</p>
+<h3 id="spring-注册示例">Spring 注册示例</h3>
+<p>以下 Bean 放在平台服务的配置类中，并通过平台扫描或 @Import 加载。示例定义可配置次数差距，不改变现有默认算子的含义。</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Configuration
+public class PlatformLimitOperators {
+    @Bean(name = &quot;LIMIT_DISTANCE&quot;)
+    public ComparisonOperator limitDistance() {
+        return (left, right, options) -&gt; {
+            BigDecimal distance = RuleValues.number(options.path(&quot;distance&quot;));
+            if (distance.signum() &lt; 0) {
+                throw new IllegalArgumentException(&quot;Negative distance&quot;);
+            }
+            return RuleValues.number(left).subtract(RuleValues.number(right))
+                .abs().compareTo(distance) &lt;= 0;
+        };
+    }
+}</code></pre>
+<p>平台已有 <code>RuleOperatorConfiguration</code> 自动发现四类 Bean，先注册全部扩展，再创建平台执行器。无需业务注册，也无需修改核心解释器。上例使用 engine.operator 包中的 ComparisonOperator、RuleValues 和 java.math.BigDecimal。</p>
+<p>计划仍配置 <code>executor.type=BUILTIN</code>、<code>principal=platform</code>，仅将比较名称指向新算子：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;checkId&quot;: &quot;LIMIT_COUNT_DISTANCE&quot;,
+  &quot;mode&quot;: &quot;FIELD_COMPARE&quot;,
+  &quot;executorRef&quot;: &quot;platform&quot;,
+  &quot;required&quot;: true,
+  &quot;params&quot;: {
+    &quot;left&quot;: {&quot;path&quot;: &quot;/results/BASELINE/result/count&quot;},
+    &quot;right&quot;: {&quot;path&quot;: &quot;/results/CANDIDATE/result/count&quot;},
+    &quot;operator&quot;: &quot;LIMIT_DISTANCE&quot;,
+    &quot;distance&quot;: 0
+  }
+}</code></pre>
+<h3 id="非-spring-平台注册">非 Spring 平台注册</h3>
+<div class="code-label">java</div><pre tabindex="0"><code>RuleOperatorRegistry registry = new RuleOperatorRegistry();
+registry.registerComparison(&quot;LIMIT_DISTANCE&quot;, platformComparison);
+PlatformWorker worker = new PlatformWorker(database, service, registry);
+worker.start();
+// 服务关闭时调用 worker.close()。</code></pre>
+<p>注册表构造时安装默认算子，创建引擎时冻结。不同类别可以使用同名算子；同类别重复名称、空实现、冻结后注册均拒绝。平台节点必须部署同一套算子代码，改变含义应使用新名称并发布对应计划；当前不提供热替换与跨节点目录同步。</p>
+<h3 id="执行与错误约定">执行与错误约定</h3>
+<ul><li>算子实现只读、线程安全、有限耗时；只能访问任务提供的固定依据，不反查实时变化的业务状态。当前仍共用平台执行池，不构成不可信 Java 代码沙箱。</li><li>缺少可比较输入抛出 <code>MissingRuleInputException</code>，平台生成 <code>UNCOMPARABLE</code>；参数错误、未注册算子、其他异常生成 <code>ERROR</code>。返回 Java null 也作为执行错误。</li><li>转换、表达式、聚合返回 JsonNode；比较返回 boolean。模式处理器生成统一结果，后台平台负责落库，不需要扩展自行上报。</li><li>表达式仍限制为二元表达式、最大深度 16；AND/OR 保留两侧均求值的语义。聚合输入必须为数组且最多 10000 条，扩展也受检查。</li><li>旧 <code>ruleType</code> 的原子规则改为独立方法查表派发，继续兼容旧配置。新增算子使用四类 SPI；新增完整语义使用平台 RuleExecutor。新的 RuleMode 仍需扩展协议枚举和模式映射，不属于动态算子注册。</li></ul>
+<h2 id="结果与处理">结果与处理</h2>
+<p>规则 PASS/FAIL/SKIP/UNCOMPARABLE/ERROR，实例 MATCH/PASS/DIFF/MISSING/ERROR/UNCOMPARABLE/WAIT/OBSERVED。required 规则全部成功才通过；SKIP 不是通过，缺边也不是差异相等。</p>
+<p>第一侧入库等待，第二侧齐全后同事务创建任务。重复事件去重、并发到达通过实例行锁串行处理。截止检查只查询到期索引并按主键读实例；迟到数据到齐可以继续生成任务并更新结果。</p>
+<p>差异查询 <code>/findings</code>，处理 <code>/findings/handle</code>；标记 FIXED 必须给出新的通过重验实例，原始结果不会被覆盖。分析/数仓可消费 <code>/outcomes</code>；该游标是运维读取接口，不是无损 CDC 协议，自增顺序不等于并发事务提交顺序，严格增量用数据库 CDC 或可靠发布。</p><nav class="reading-links" aria-label="继续阅读"><a href="configuration.html">上一篇：管理与发布配置</a><a href="expressions.html">下一篇：嵌套与集合规则</a></nav><footer>来源：docs/平台规则.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

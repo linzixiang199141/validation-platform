@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant B as 业务应用
+    participant SDK as 语言SDK
+    participant RPC as 平台RPC入口
+    participant DB as 平台存储
+    participant Engine as 平台规则执行
+    B->>SDK: 采集真实结果，冻结eventId与正文
+    SDK->>SDK: 签名principal加换行加原始正文
+    SDK->>RPC: gRPC StringValue / Thrift string
+    RPC->>RPC: 验签、授权、解析事件
+    RPC->>DB: 持久化并按共同键归组
+    RPC-->>SDK: code与ACCEPTED或DUPLICATE回执
+    SDK->>SDK: 投递指标，临时故障有限重试原事件
+    DB->>Engine: 满足条件后执行平台规则
+    Engine->>DB: 保存MATCH、DIFF或其他最终状态

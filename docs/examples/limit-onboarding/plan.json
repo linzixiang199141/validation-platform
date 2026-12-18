@@ -1,0 +1,37 @@
+{
+  "appId": "trade-source",
+  "sceneId": "LIMIT_CHECK",
+  "planId": "limit-onboarding",
+  "validationType": "PAIR_COMPARE",
+  "sources": {
+    "BASELINE": "trade-source",
+    "CANDIDATE": "trade-target"
+  },
+  "evidenceTimeoutMs": 30000,
+  "executors": {
+    "platform": {
+      "executorRef": "platform",
+      "principal": "platform",
+      "type": "BUILTIN",
+      "timeoutMs": 5000
+    }
+  },
+  "checks": [
+    {
+      "checkId": "decision",
+      "mode": "FIELD_COMPARE",
+      "validatorId": "BUILTIN",
+      "executorRef": "platform",
+      "required": true,
+      "params": {
+        "left": {
+          "path": "/results/BASELINE/result/allowed"
+        },
+        "right": {
+          "path": "/results/CANDIDATE/result/pass"
+        },
+        "operator": "EQUAL"
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1566.6019999999996 903.1099999999999" width="1566.6019999999996" height="903.1099999999999" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="EDIT" data-to="SAVE" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="804.3438333333331,76.9 804.3438333333331,88.9 641.0892499999998,88.9 641.0892499999998,100.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SAVE" data-to="DESIGN" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="641.0892499999998,137.8 641.0892499999998,161.8 369.74941666666655,161.8 369.74941666666655,547.51" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="DESIGN" data-to="CHILD" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="369.74941666666655,584.41 369.74941666666655,644.41" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SAVE" data-to="SCENE" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="641.0892499999998,137.8 641.0892499999998,161.8 674.5964166666665,161.8 674.5964166666665,185.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SAVE" data-to="LOG" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="641.0892499999998,137.8 641.0892499999998,161.8 954.2494166666664,161.8 954.2494166666664,270.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SCENE" data-to="TEST" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="674.5964166666665,222.70000000000002 674.5964166666665,270.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TEST" data-to="CHECK" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="674.5964166666665,307.6 674.5964166666665,343.6 822.5738333333331,343.6 822.5738333333331,386.3516666666667" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CHECK" data-to="EDIT" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="否" points="884.0771666666665,386.3516666666667 884.0771666666665,343.6 1099.0689166666664,343.6 1099.0689166666664,149.8 902.3071666666664,149.8 902.3071666666664,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CHECK" data-to="PUBLISH" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="是" points="853.3254999999998,540.11 853.3254999999998,644.41" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PUBLISH" data-to="PLAN" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="853.3254999999998,681.31 853.3254999999998,705.31 159.89849999999996,705.31 159.89849999999996,729.31" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PUBLISH" data-to="RULE" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="853.3254999999998,681.31 853.3254999999998,705.31 489.56899999999996,705.31 489.56899999999996,729.31" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PUBLISH" data-to="FREEZE" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="853.3254999999998,681.31 853.3254999999998,705.31 853.3254999999998,705.31 853.3254999999998,729.31" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PUBLISH" data-to="POINTER" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="853.3254999999998,681.31 853.3254999999998,705.31 1150.7624999999998,705.31 1150.7624999999998,729.31" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PUBLISH" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="853.3254999999998,681.31 853.3254999999998,705.31 1410.4084999999995,705.31 1410.4084999999995,729.31" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="FREEZE" data-to="DOWNLOAD" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="853.3254999999998,766.2099999999999 853.3254999999998,826.2099999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="CHECK" data-to="EDIT" data-label="否">
+  <rect x="1084.0689166666664" y="306.3" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1098.8339166666665" y="321.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">否</text>
+</g>
+<g class="edge-label" data-from="CHECK" data-to="PUBLISH" data-label="是">
+  <rect x="838.3254999999998" y="583.11" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="853.0904999999998" y="598.26" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">是</text>
+</g>
+<g class="node" data-id="EDIT" data-label="用户编辑场景、采集点、规则与执行器" data-shape="rectangle">
+  <rect x="706.3804999999998" y="40" width="293.89" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="853.3254999999997" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">用户编辑场景、采集点、规则与执行器</text>
+</g>
+<g class="node" data-id="SAVE" data-label="保存草稿" data-shape="rectangle">
+  <rect x="590.4742499999998" y="100.9" width="101.22999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="641.0892499999998" y="119.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">保存草稿</text>
+</g>
+<g class="node" data-id="DESIGN" data-label="managed_design 新内容生成快照" data-shape="rectangle">
+  <rect x="245.40491666666657" y="547.51" width="248.68899999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="369.74941666666655" y="565.96" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">managed_design 新内容生成快照</text>
+</g>
+<g class="node" data-id="CHILD" data-label="managed_capture / managed_rule / managed_executor" data-shape="rectangle">
+  <rect x="187.97741666666658" y="644.41" width="363.5439999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="369.74941666666655" y="662.86" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">managed_capture / managed_rule / managed_executor</text>
+</g>
+<g class="node" data-id="SCENE" data-label="managed_scene 更新draft_key与revision" data-shape="rectangle">
+  <rect x="528.7629166666666" y="185.8" width="291.6669999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="674.5964166666665" y="204.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">managed_scene 更新draft_key与revision</text>
+</g>
+<g class="node" data-id="LOG" data-label="managed_history 追加SAVE" data-shape="rectangle">
+  <rect x="848.4299166666665" y="270.70000000000005" width="211.63899999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="954.2494166666664" y="289.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">managed_history 追加SAVE</text>
+</g>
+<g class="node" data-id="TEST" data-label="读取已保存草稿并试算" data-shape="rectangle">
+  <rect x="579.5214166666665" y="270.70000000000005" width="190.14999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="674.5964166666665" y="289.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">读取已保存草稿并试算</text>
+</g>
+<g class="node" data-id="CHECK" data-label="结构与试算通过？" data-shape="diamond">
+  <polygon points="853.3254999999998,355.6 945.5804999999998,447.855 853.3254999999998,540.11 761.0704999999998,447.855" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="853.3254999999998" y="447.855" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">结构与试算通过？</text>
+</g>
+<g class="node" data-id="PUBLISH" data-label="发布事务：再次校验revision与草稿内容" data-shape="rectangle">
+  <rect x="704.1574999999998" y="644.41" width="298.33599999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="853.3254999999998" y="662.86" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">发布事务：再次校验revision与草稿内容</text>
+</g>
+<g class="node" data-id="PLAN" data-label="scene_plan / scene_plan_source" data-shape="rectangle">
+  <rect x="40" y="729.31" width="239.79699999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="159.89849999999996" y="747.76" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">scene_plan / scene_plan_source</text>
+</g>
+<g class="node" data-id="RULE" data-label="validation_rule / scene_plan_rule / validation_executor" data-shape="rectangle">
+  <rect x="307.79699999999997" y="729.31" width="363.5439999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="489.56899999999996" y="747.76" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_rule / scene_plan_rule / validation_executor</text>
+</g>
+<g class="node" data-id="FREEZE" data-label="managed_design 冻结reconcile_json与设计" data-shape="rectangle">
+  <rect x="699.3409999999999" y="729.31" width="307.9689999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="853.3254999999998" y="747.76" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">managed_design 冻结reconcile_json与设计</text>
+</g>
+<g class="node" data-id="POINTER" data-label="managed_scene 更新发布指针" data-shape="rectangle">
+  <rect x="1035.3099999999997" y="729.31" width="230.90499999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1150.7624999999998" y="747.76" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">managed_scene 更新发布指针</text>
+</g>
+<g class="node" data-id="H" data-label="managed_history 追加PUBLISH" data-shape="rectangle">
+  <rect x="1294.2149999999997" y="729.31" width="232.38699999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1410.4084999999995" y="747.76" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">managed_history 追加PUBLISH</text>
+</g>
+<g class="node" data-id="DOWNLOAD" data-label="下载采集配置，由业务侧加载到SDK" data-shape="rectangle">
+  <rect x="715.2724999999998" y="826.2099999999999" width="276.10599999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="853.3254999999998" y="844.66" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">下载采集配置，由业务侧加载到SDK</text>
+</g>
+</svg>

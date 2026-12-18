@@ -1,0 +1,21 @@
+flowchart LR
+  A[业务 SDK / RPC / ROCKETMQ 采集] --> B[平台接收证据]
+  B --> E[(validation_evidence)]
+  B --> C[(validation_case)]
+  B --> R[平台执行规则]
+  R --> T[(validation_task / validation_check_result)]
+  R --> C
+  R --> F[(validation_finding)]
+  C --> Q[有权限的场景和时间窗查询]
+  F --> Q
+  T --> Q
+  Q --> L[对账结果列表]
+  Q --> V[结果看板]
+  Q --> N[异常原因分析]
+  N -->|规则和原因下钻| L
+  L --> D[实例详情：各侧数据与实际/预期值]
+  E --> D
+  T --> D
+  D --> H[人工认定与重验关联]
+  H --> F
+  H --> FH[(validation_finding_history)]

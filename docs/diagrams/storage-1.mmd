@@ -1,0 +1,19 @@
+flowchart TD
+    UI[原工作台 / Vue工作台] -->|编辑并保存| CFG[6张 managed 配置管理表]
+    UI -->|样例试算，未发布不写运行结果| PREVIEW[平台规则引擎]
+    CFG -->|发布时重新校验并冻结| PLAN[5张已发布方案与规则表]
+    CFG -->|下载 reconcile.json| SDK[业务采集SDK]
+    SDK -->|采样后上报 OPEN / RESULT| API[平台接收入口]
+    PLAN -->|应到侧、身份与固定规则| API
+    API -->|同事务去重与归组| DATA[实例 / 证据 / 事件去重]
+    DATA -->|数据齐全创建任务| TASK[validation_task]
+    DATA -->|登记实例截止时间| QUEUE[durable_work]
+    TASK -->|登记派发与任务截止时间| QUEUE
+    QUEUE -->|DISPATCH队列| ENGINE[平台内置 / Lua / 扩展执行器]
+    ENGINE -->|完整任务报告| RESULT[validation_check_result]
+    RESULT --> SUMMARY[更新实例认定]
+    QUEUE -->|DEADLINE队列按ID检查缺边或超时| SUMMARY
+    SUMMARY --> ISSUE[异常主表 + 处理历史]
+    SUMMARY --> HISTORY[认定流水 + 当时证据关联 + 当时任务快照]
+    ISSUE --> READ[查询接口 / 排查与处理]
+    HISTORY --> READ

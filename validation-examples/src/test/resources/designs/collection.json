@@ -1,0 +1,218 @@
+{
+  "plan": {
+    "appId": "trade-source",
+    "sceneId": "LIMIT_CHECK",
+    "planId": "limit-items",
+    "validationType": "PAIR_COMPARE",
+    "sources": {},
+    "evidenceTimeoutMs": 30000,
+    "executors": {
+      "platform": {
+        "executorRef": "platform",
+        "principal": "platform",
+        "type": "BUILTIN",
+        "timeoutMs": 5000
+      }
+    },
+    "checks": [
+      {
+        "checkId": "LIMIT_ITEMS_EQUAL",
+        "mode": "FIELD_COMPARE",
+        "executorRef": "platform",
+        "validatorId": "BUILTIN",
+        "required": true,
+        "params": {
+          "left": {
+            "aggregate": "KEYED_SET",
+            "source": {
+              "select": {
+                "source": {
+                  "path": "/results/CANDIDATE/result/data/items"
+                },
+                "steps": [
+                  {
+                    "operation": "FILTER",
+                    "predicate": {
+                      "path": "/enabled"
+                    }
+                  },
+                  {
+                    "operation": "PROJECT",
+                    "value": {
+                      "object": {
+                        "key": {
+                          "path": "/limitCode"
+                        },
+                        "count": {
+                          "path": "/usage/count"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "keyPath": "/key",
+            "valuePath": "/count"
+          },
+          "right": {
+            "aggregate": "KEYED_SET",
+            "source": {
+              "select": {
+                "source": {
+                  "path": "/results/BASELINE/result/groups"
+                },
+                "steps": [
+                  {
+                    "operation": "FLATTEN",
+                    "value": {
+                      "path": "/limits"
+                    }
+                  },
+                  {
+                    "operation": "FILTER",
+                    "predicate": {
+                      "path": "/active"
+                    }
+                  },
+                  {
+                    "operation": "PROJECT",
+                    "value": {
+                      "object": {
+                        "key": {
+                          "path": "/id"
+                        },
+                        "count": {
+                          "path": "/used"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "keyPath": "/key",
+            "valuePath": "/count"
+          },
+          "operator": "EQUAL"
+        }
+      }
+    ]
+  },
+  "runId": "default",
+  "stage": "CALCULATION",
+  "sampleRate": 0.1,
+  "correlationMode": "RULE",
+  "scopeMethod": "",
+  "sharedContextProvided": false,
+  "queueCapacity": 1024,
+  "sendAttempts": 3,
+  "points": [
+    {
+      "principal": "trade-source",
+      "method": "",
+      "timing": "RETURN",
+      "binding": {
+        "bindingId": "limit-old",
+        "side": "BASELINE",
+        "resultPath": "/result",
+        "contextPath": "/args/0",
+        "keyPaths": {
+          "requestId": "/args/0/requestId"
+        },
+        "keyTransforms": {}
+      },
+      "sample": {
+        "args": [
+          {
+            "requestId": "LIMIT-1001",
+            "usedTimes": 4,
+            "requestedTimes": 1,
+            "limitTimes": 5,
+            "usedAmount": "800.00",
+            "requestedAmount": "200.00",
+            "limitAmount": "1000.00"
+          }
+        ],
+        "result": {
+          "groups": [
+            {
+              "limits": [
+                {
+                  "id": "A",
+                  "used": 2,
+                  "active": true
+                },
+                {
+                  "id": "X",
+                  "used": 9,
+                  "active": false
+                }
+              ]
+            },
+            {
+              "limits": [
+                {
+                  "id": "B",
+                  "used": 3,
+                  "active": true
+                }
+              ]
+            }
+          ]
+        },
+        "context": {}
+      }
+    },
+    {
+      "principal": "trade-source",
+      "method": "",
+      "timing": "RETURN",
+      "binding": {
+        "bindingId": "limit-new",
+        "side": "CANDIDATE",
+        "resultPath": "/result",
+        "contextPath": "/args/0",
+        "keyPaths": {
+          "requestId": "/args/0/requestId"
+        },
+        "keyTransforms": {}
+      },
+      "sample": {
+        "args": [
+          {
+            "requestId": "LIMIT-1001",
+            "usedTimes": 4,
+            "requestedTimes": 1,
+            "limitTimes": 5,
+            "usedAmount": "800.00",
+            "requestedAmount": "200.00",
+            "limitAmount": "1000.00"
+          }
+        ],
+        "result": {
+          "data": {
+            "items": [
+              {
+                "limitCode": "B",
+                "usage": {
+                  "count": 3
+                },
+                "enabled": true
+              },
+              {
+                "limitCode": "A",
+                "usage": {
+                  "count": 2
+                },
+                "enabled": true
+              }
+            ]
+          }
+        },
+        "context": {}
+      }
+    }
+  ],
+  "fixtures": []
+}

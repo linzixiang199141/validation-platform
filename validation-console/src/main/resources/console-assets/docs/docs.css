@@ -1,0 +1,40 @@
+:root{font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:#25334a;background:#f5f7fb;--accent:#245bd4}*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid #92b4ff;outline-offset:3px}header{height:72px;display:flex;align-items:center;gap:26px;padding:0 32px;background:#15233d;color:#c6d2e8}header a{color:#fff}header>a:last-child{margin-left:auto;font-size:14px}.brand{font-size:21px;font-weight:700}.layout{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1550px;margin:auto}aside{padding:26px 20px;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid #e1e7f0}nav{display:grid;gap:4px}nav a{display:block;padding:7px 12px;border-radius:6px;color:#4c5d75;font-size:14px}nav a[aria-current]{background:#e4ecff;color:#245bd4;font-weight:700}summary{cursor:pointer;font-weight:650;margin:24px 10px 10px}nav .level-3{padding-left:24px;font-size:13px}main{min-width:0;background:#fff;padding:36px 52px 60px}h1{font-size:32px;line-height:1.4;margin:0 0 20px}h2{font-size:23px;border-top:1px solid #e4eaf3;padding-top:26px;margin:38px 0 16px}h3{font-size:18px;margin-top:26px}h1,h2,h3{scroll-margin-top:20px}p,li{overflow-wrap:anywhere}p{margin:14px 0}.table-wrap{overflow:auto;margin:18px 0}table{border-collapse:collapse;font-size:14px;width:100%}th,td{border:1px solid #dce4ef;padding:10px 14px;text-align:left;vertical-align:top}th{background:#edf3fb;white-space:nowrap}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:#eef2f7;padding:2px 5px;border-radius:4px}pre{margin:0 0 24px;padding:20px;background:#142239;color:#e4efff;border-radius:0 0 8px 8px;overflow:auto;line-height:1.65;font-size:14px}pre code{background:none;padding:0;color:inherit;font-size:inherit;white-space:pre}.code-label{background:#223650;color:#c3d3eb;border-radius:8px 8px 0 0;padding:6px 16px;font-size:12px;font-weight:600;letter-spacing:.4px}.source-ref{font-size:12px;color:#6d7d92}.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style-position:inside;padding:0;counter-reset:flow}.flow li{background:#f0f5ff;border:1px solid #d7e3fb;border-radius:8px;padding:14px 18px;list-style:none}.flow li:before{counter-increment:flow;content:counter(flow,decimal-leading-zero);color:#3c69bd;font-weight:700;margin-right:10px}.flow span{font-size:12px;color:#5c6f8b}.flow strong{display:block;font-size:14px;margin-top:5px}footer{margin-top:44px;padding-top:18px;border-top:1px solid #e2e8f2;color:#687c95;font-size:12px}.skip{position:absolute;left:10px;top:-100px;background:white;padding:10px}.skip:focus{top:10px}@media(max-width:900px){.layout{grid-template-columns:220px minmax(0,1fr)}main{padding:28px 24px}.flow{grid-template-columns:1fr}}@media(max-width:650px){header{padding:0 16px;gap:10px}header span{display:none}.layout{display:block}aside{position:static;height:auto;border-bottom:1px solid #dce4ef;padding:12px}aside>nav{grid-template-columns:repeat(2,1fr)}main{padding:24px 18px}h1{font-size:26px}}@media print{header,aside,.skip{display:none}.layout{display:block}main{padding:0}pre{white-space:pre-wrap;color:#111;background:#f5f5f5}pre code{white-space:pre-wrap}.table-wrap{overflow:visible}}
+
+/* 分模块导航：正文来自模块 README，窄屏下保留可折叠分组。 */
+.module-nav{grid-column:1/-1;border-top:1px solid #e2e8f2;margin-top:6px}
+.module-nav summary{margin:10px 8px;line-height:1.5;color:#304967}
+.module-nav a{display:block;padding:8px 10px}
+.module-nav small{display:block;font-size:10px;line-height:1.45;overflow-wrap:anywhere;color:#66778e}
+
+/* 文档中心：按任务组织、支持本地搜索与无网络代码复制。 */
+.nav-caption{font-size:12px;color:#728098;font-weight:700;margin:22px 10px 4px}
+.breadcrumb{font-size:13px;color:#65758e;margin-bottom:10px}
+.page-summary{color:#65758e;border-left:3px solid #c1d5fb;padding-left:14px;margin-bottom:28px}
+.doc-search label{display:block;font-weight:650;font-size:14px;margin-bottom:8px}
+.doc-search input{width:100%;padding:10px;border:1px solid #b8c9e2;border-radius:6px;font:inherit;font-size:13px;background:white}
+.doc-search input:focus-visible,button:focus-visible{outline:3px solid #92b4ff;outline-offset:2px}
+#search-status{font-size:12px;line-height:1.5;color:#5e718a;margin:8px 0}
+#search-results{max-height:50vh;overflow:auto;background:#fff;border:1px solid #d8e3f3;border-radius:8px;margin-bottom:14px}
+#search-results a{display:block;padding:10px;border-bottom:1px solid #e8edf5;font-size:13px}
+#search-results span{display:block;color:#64758c;font-size:12px;line-height:1.5;margin-top:4px}
+.task-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:32px}
+.task-card{border:1px solid #d9e4f5;border-radius:8px;padding:18px;background:#f8faff;transition:background .15s}
+.task-card:hover{background:#edf3ff;text-decoration:none}
+.task-card strong{display:block;font-size:17px;margin-bottom:6px}
+.task-card span{color:#64758c;font-size:13px;line-height:1.6;display:block}
+.reading-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #e4eaf3;margin-top:32px;padding-top:18px}
+.code-label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.code-label button{margin-left:auto;background:#324c70;border:1px solid #637b9c;border-radius:4px;color:white;padding:3px 9px;cursor:pointer;font:inherit}
+.copy-status{font-size:12px;color:#d3e4ff}
+@media(max-width:650px){aside>nav{grid-template-columns:1fr}.task-cards{grid-template-columns:1fr}aside{max-height:50vh;overflow:auto}.nav-caption{margin-top:12px}}
+@media print{.doc-search,.code-label button,.copy-status,.reading-links{display:none}}
+
+/* 核心交互图：同源静态图片，窄屏可横向阅读，并支持打开原尺寸。 */
+.architecture-figure{margin:24px 0;border:1px solid #dce4ef;border-radius:8px;padding:12px;overflow:auto}
+.architecture-figure img{display:block;width:100%;min-width:0;height:auto}
+.architecture-figure figcaption{font-size:12px;color:#64758c;padding-top:10px}
+@media print{.architecture-figure{overflow:visible;break-inside:avoid}.architecture-figure img{min-width:0}}
+
+/* 矢量图保留中文可读尺寸，打开原图后可放大查看。 */
+.mermaid-figure img{min-width:0;width:100%;height:auto}
+@media print{.mermaid-figure img{min-width:0}}

@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant B as 业务计算或事务提交
+    participant S as 采集SDK
+    participant I as 平台入口
+    participant D as 租户库
+    participant W as 平台执行器
+    participant Q as 结果工作台
+    participant M as 运行监控
+    B->>S: 真实输入、结果、依据及关联字段
+    S->>I: HTTP/RPC/RocketMQ上报固定事件
+    I->>I: 认证、租户配额和数据侧授权
+    I->>D: 同事务去重、归组、保存证据与待执行工作
+    W->>D: 领取齐边任务或到期工作
+    W->>W: 事务外执行规则或复核缺边
+    W->>D: 保存检查结果、实例状态、差异与认定流水
+    Q->>D: 经授权接口查询和保存处理说明
+    I->>M: 内存记录调用、重试、耗时与拒绝指标
+    W->>M: 提交后记录结果变更

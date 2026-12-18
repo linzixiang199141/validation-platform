@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant R as 结果事务
+    participant D as 平台数据库
+    participant W as 通知线程
+    participant C as 通知渠道
+    participant U as 管理页面
+    R->>D: 结果、事件索引、批次和工作共同提交
+    W->>D: 到期领取工作，获得租约token
+    W->>D: 锁定批次并封存
+    D-->>W: 固定批次及最多10条样例索引
+    W->>C: POST通知，Idempotency-Key为deliveryId
+    alt 渠道返回2xx
+        C-->>W: 已接收
+        W->>D: 校验token，完成任务并登记确认时间
+    else 超时或非2xx
+        W->>D: 安全错误码、退避时间或DEAD
+    end
+    U->>D: 鉴权读取投递状态与事件索引
+    U->>D: 修复渠道后提交原任务审计补投

@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant B as 对账处理线程
+    participant M as 内存指标
+    participant E as OTLP 后台发送器
+    participant R as Prometheus 或 Collector
+    B->>M: 更新计数和耗时
+    Note over B,M: 业务线程不等待上报完成
+    loop 每个推送周期
+        E->>M: 采集累计指标和当前心跳
+        M-->>E: 返回指标快照
+        E->>R: POST OTLP/HTTP Protobuf
+        alt 接收成功
+            R-->>E: 成功响应
+        else 网络异常或接收失败
+            R-->>E: 错误或等待超时
+            E->>E: 可重试错误进行有界重试
+            Note over M,E: 后续周期继续采集累计值，Gauge 中间值不补发
+        end
+    end
+    Note over M,R: 进程宕机可能丢失未发送指标，精确账目以数据库为准

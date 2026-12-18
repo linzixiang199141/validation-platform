@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python 采集与 HTTP / RPC · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav" open><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a aria-current="page" href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一安装与前置配置">一、安装与前置配置</a><a class="level-2" href="#二最小接入代码">二、最小接入代码</a><a class="level-2" href="#三两侧怎样关联">三、两侧怎样关联</a><a class="level-2" href="#四采集与投递的影响">四、采集与投递的影响</a><a class="level-2" href="#五关键语义与监控">五、关键语义与监控</a><a class="level-2" href="#六扩展与本次范围">六、扩展与本次范围</a><a class="level-2" href="#七运行测试">七、运行测试</a><a class="level-2" href="#八rpc-可选安装与入口">八、RPC 可选安装与入口</a><a class="level-2" href="#九注册发现">九、注册发现</a><a class="level-3" href="#文件补传的批量与并发">文件补传的批量与并发</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 跨语言接入</div><p class="page-summary">模块依赖、配置、示例及生命周期。</p><h1 id="python-采集与-http-rpc-上报-sdk">Python 采集与 HTTP / RPC 上报 SDK</h1>
+<p>可选开启 <a href="file-buffer.html">文件缓冲与异步补传</a>：断网保留冻结事件，重启恢复，不建业务消息表。</p>
+<p>公共组件包装、HTTP/gRPC 自动采集适配和源消息接入见 <a href="low-intrusion.html">低侵入数据采集</a>。</p>
+<p>新增统一客户端入口，复用原有协议和采集配置；最小代码、资源所有权与四步向导见 <a href="quick-onboarding.html">简化接入</a>。</p>
+<p>独立 Python 包 <code>reconcile-evidence-sdk</code>，默认 HTTP 运行时仅使用标准库；gRPC、Thrift 通过可选依赖启用。支持 Python 3.10+ 语法；本次实际验收解释器为 Python 3.14.6，其他 Python 版本尚未运行兼容矩阵。业务侧不建本地消息表，不执行规则，不依赖 Java 或 Spring。</p>
+<h2 id="一安装与前置配置">一、安装与前置配置</h2>
+<p>在代码库根目录执行，安装到业务自己的虚拟环境：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>python -m pip install ./validation-sdk-python</code></pre>
+<p>平台先发布限额限次计划、配置双方来源身份。已有 <a href="example-plan-json.html">限额计划</a> 对比 BASELINE 的 <code>allowed</code> 与 CANDIDATE 的 <code>pass</code>。本模块 <a href="example-reconcile-json.html">采集配置</a> 对应这份计划，只有 bindings，不包含 Java methods/scopes。</p>
+<p>采集配置可从平台复制/下载后按绑定使用。Python 只读取 bindings；根级 Java delivery、切面、传播或定时拉取配置不会自动生效。线程池与 HTTP 参数在 Python 装配时明确配置。携带非空 methods/scopes 会直接拒绝，避免误以为已经自动采集。</p>
+<h2 id="二最小接入代码">二、最小接入代码</h2>
+<div class="code-label">python</div><pre tabindex="0"><code>import os
+from reconcile_sdk import (
+    Collector, DeliveryOptions, DeliveryMode, EvidencePublisher,
+    HttpEvidenceTransport, OverflowPolicy,
+)
+
+transport = HttpEvidenceTransport(
+    os.environ[&quot;RECONCILE_URL&quot;],
+    os.environ[&quot;RECONCILE_TOKEN&quot;],
+    timeout_seconds=3,
+)
+publisher = EvidencePublisher(transport, DeliveryOptions(
+    mode=DeliveryMode.ASYNC,
+    overflow=OverflowPolicy.DROP_AND_COUNT,
+    capacity=1024, workers=2, attempts=3,
+))
+collector = Collector.from_config(&quot;reconcile.json&quot;, publisher)
+
+# 实际业务结果计算完成后，采集真实值，不在 SDK 再算一遍业务规则。
+accepted = collector.capture(
+    &quot;limit-candidate&quot;,
+    args=[{&quot;bizRequestNo&quot;: &quot;request-1001&quot;, &quot;ruleCode&quot;: &quot;daily&quot;}],
+    result={&quot;pass&quot;: True},
+    context={&quot;usedCount&quot;: 2, &quot;limitCount&quot;: 3},
+)
+# 应用关闭钩子调用，而不是每个请求都创建/关闭线程池。
+publisher.close(timeout=5)
+print(publisher.metrics.snapshot())</code></pre>
+<p>完整可运行样例：<a href="example-limit_capture-py.html">limit_capture.py</a>。通过环境注入地址和 CANDIDATE 来源令牌，不将令牌写进配置文件。</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>python validation-sdk-python/docs/examples/limit_capture.py --request-id request-1001 --rule-code daily</code></pre>
+<h2 id="三两侧怎样关联">三、两侧怎样关联</h2>
+<p>Java 将 <code>requestId</code> 映射到 <code>operation</code>、<code>limitRuleId</code> 映射到 <code>item</code>；Python 将 <code>bizRequestNo</code>、<code>ruleCode</code> 映射到同名别名。双方值相同，摘要键相同。双方 appId、sceneId、planId、runId、stage 也必须一致。随包示例已对齐 <a href="example-reconcile-baseline-json.html">Java BASELINE 采集配置</a>，runId 为 onboarding-001；不要混用 runId 为 http-demo-001 的原始 HTTP 事件样例。</p>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>使用方式</th></tr></thead><tbody><tr><td>RULE</td><td>bindings 定义 keyPaths、keyTransforms，支持嵌套对象和数组下标；空值/缺字段拒绝采集</td></tr><tr><td>CONTEXT</td><td>入口建立 <code>correlation_scope(scene_id, match_key)</code>，后续同场景采集读取它</td></tr></tbody></table></div>
+<div class="code-label">python</div><pre tabindex="0"><code>from reconcile_sdk import correlation_scope
+with correlation_scope(&quot;LIMIT_CHECK&quot;, &quot;共享的业务操作键&quot;):
+    # binding 的 correlationMode 必须是 CONTEXT。
+    collector.capture(&quot;context-binding&quot;, args=[], result={&quot;pass&quot;: True})</code></pre>
+<p>CONTEXT 使用 ContextVar；此示例不意味着自动跨 RPC 传递。跨系统必须由业务/中间件显式传递并恢复同一键；新线程需显式复制上下文。使用线程池时不可假设上下文天然继承。多进程服务在 fork 后创建 Publisher，不能把父进程已运行的线程池带给子进程。</p>
+<h2 id="四采集与投递的影响">四、采集与投递的影响</h2>
+<div class="table-wrap"><table><thead><tr><th>配置</th><th>行为</th></tr></thead><tbody><tr><td>ASYNC + DROP_AND_COUNT（默认）</td><td>冻结事件后入有界内存队列，满时丢弃并计数；业务线程不等待网络</td></tr><tr><td>ASYNC + CALLER_RUNS</td><td>队列满时调用线程同步发送，可能增加业务延迟</td></tr><tr><td>SYNC</td><td>调用线程发送并等待回执，适合联调或明确接受同步延迟的场景</td></tr></tbody></table></div>
+<p>快照序列化、取键、采样仍发生在采集调用线程；限制 1 MiB、10000 节点、64 层，接入方只传必要字段，不传 ORM 实体/任意对象。ASYNC 不意味着零耗时。普通采集/发送异常被 capture 隔离为 false 和计数；显式 prepare/send 则向调用方暴露异常供联调。</p>
+<p>重试固定 eventId、observedAt 与原始请求字节。网络、429、5xx 有界退避重试，其他错误不盲目重试。HTTP timeout 是 socket 超时，不是可强杀线程的端到端总时限。</p>
+<p>默认内存模式无持久化补偿；进程崩溃、队列溢出或关闭超时可能丢数据。开启文件缓冲后未确认数据保留供重启补传，具体关闭语义见文件缓冲文档。内存模式 close 有界等待，超时丢弃未开始的数据并统计；文件模式 close 停止补传并保留文件。正在执行的网络调用不能强制中断。flush/close 返回 true 的内存模式仅表示处理完；文件模式还要求所有保留文件已回收，最终质量仍看平台结果。</p>
+<h2 id="五关键语义与监控">五、关键语义与监控</h2>
+<div class="table-wrap"><table><thead><tr><th>返回值 / 指标</th><th>含义</th></tr></thead><tbody><tr><td>capture=true（未采样）</td><td>采样策略决定跳过，sampledOut 增加</td></tr><tr><td>publish=true（ASYNC）</td><td>入队成功，还没有平台确认</td></tr><tr><td>publish=true（SYNC/CALLER_RUNS）</td><td>平台回执 ACCEPTED/DUPLICATE，还没有最终对账结果</td></tr><tr><td>queued / delivered</td><td>入队数 / 获得平台确认的事件数</td></tr><tr><td>failed / captureFailed</td><td>总失败数 / 构造采集事件失败数</td></tr><tr><td>dropped / shutdownDropped</td><td>队列满丢弃 / 关闭超时丢弃</td></tr><tr><td>retried / callerRuns / closedRejected</td><td>重试次数 / 满队列主线程发送次数 / 关闭后提交次数</td></tr></tbody></table></div>
+<p>计数通过 metrics.snapshot() 接入宿主监控，不在 SDK 绑定某个监控服务。failed 包含丢弃和采集失败，统计时不要将这些子指标再相加作为总失败数。</p>
+<p>数据阶段为 COMMITTED 时，业务必须在成功提交之后采集；本模块不会拦截 Python 数据库事务。缺边截止时间由平台首次接收事件后计算，不由客户端时间触发。</p>
+<h2 id="六扩展与本次范围">六、扩展与本次范围</h2>
+<p>EvidenceTransport 是通道接口，send 接收冻结事件，返回真实 Receipt，失败抛出包含可重试标记的 TransportError。现有实现为 HTTP/HTTPS、gRPC、Thrift。RPC 支持 DIRECT/REGISTRY，独立身份签名；注册发现支持Nacos、ZooKeeper、Consul、Eureka、etcd。RocketMQ及自动通道降级尚未实现。详细安装、服务端配置、TLS 与调用示例见 <a href="cross-language-rpc.html">跨语言 RPC 接入</a>。</p>
+<p>规则全部保存在平台，字段比较、单边校验、复杂规则沿用平台实现。Python 只提供真实结果与必要依据。不需要业务方实现 RuleValidator。</p>
+<h2 id="七运行测试">七、运行测试</h2>
+<div class="code-label">bash</div><pre tabindex="0"><code>python -m pip install &#x27;./validation-sdk-python[test]&#x27;
+PYTHONPATH=validation-sdk-python/src python -m unittest discover -s validation-sdk-python/tests -v</code></pre>
+<p>Java/Python真实联调位于 validation-examples 的 CrossLanguageContractTest；启动独立 H2 和随机端口。设置 VALIDATION_PYTHON 可指定解释器。共享键规则与错误语义见 <a href="contract.html">协议模块</a>。</p>
+<h2 id="八rpc-可选安装与入口">八、RPC 可选安装与入口</h2>
+<div class="code-label">bash</div><pre tabindex="0"><code>python -m pip install &#x27;./validation-sdk-python[rpc]&#x27;</code></pre>
+<p>从 reconcile_sdk.rpc 导入 GrpcEvidenceTransport、ThriftEvidenceTransport 或 create_rpc_transport；将创建的通道传给现有 EvidencePublisher，Collector 无需改动。HTTP用户无需安装这些 extras。单独使用一种协议时选择 [grpc] 或 [thrift]。</p>
+<p><a href="example-limit_rpc-py.html">完整RPC采集脚本</a> 复用同目录reconcile.json：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>python validation-sdk-python/docs/examples/limit_rpc.py --protocol GRPC --port 9091 --plaintext --request-id request-1001</code></pre>
+<p>先从环境安全注入RECONCILE_RPC_SECRET。当前本地Java监听为明文，所以示例显式plaintext；gRPC不设置时默认TLS。修改THRIFT和9092可运行Thrift样例。先关闭Publisher，再关闭RPC通道。</p>
+<p>源码 rpc/common.py 负责签名和回执，rpc/grpc_transport.py、rpc/thrift_transport.py 负责实际调用，rpc/__init__.py 提供协议工厂。RPC单测单独放在tests_rpc，不影响仅标准库的HTTP测试。</p>
+<h2 id="九注册发现">九、注册发现</h2>
+<p>通过create_rpc_transport的mode=&quot;REGISTRY&quot;和DiscoveryOptions接入Nacos、ZooKeeper、Consul、Eureka、etcd。后台刷新、本地轮询、健康过滤、故障缓存期限和连接摘除共用一套逻辑，采集方法不变。ZooKeeper另安装zookeeper extra。详细字段、服务端配置和真实测试范围见 <a href="cross-language-discovery.html">Python/Go注册发现</a>。</p>
+<h3 id="文件补传的批量与并发">文件补传的批量与并发</h3>
+<p>文件模式默认每目录 2 个发送者、每批最多 64 条 / 256 KiB，不等待凑满或写满 100 MiB。同文件仅一个在途批次，部分失败只确认连续成功前缀；已封口且全部确认才删除。原生 HTTP 使用 <code>/evidence/batch</code>；其他未提供批量能力的通道保留逐条协议，按文件并行。接入旧 HTTP 服务端先关闭文件批量开关。三种语言配置与恢复边界见<a href="file-buffer.html">文件缓冲与异步补传</a>。</p><nav class="reading-links" aria-label="继续阅读"><a href="onboarding.html">业务接入总流程</a><a href="reporting-modules.html">选择上报通道</a></nav><footer>来源：validation-sdk-python/README.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

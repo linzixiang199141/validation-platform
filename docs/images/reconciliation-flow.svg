@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1240" viewBox="0 0 1280 1240" role="img" aria-labelledby="title desc">
+<title id="title">对账核心交互流程</title>
+<desc id="desc">使用方配置并发布场景，加载采集配置后上报真实数据；平台认证、去重和关联，数据齐备后异步执行规则，缺边到期复核，最后保存结论并查询、排查和关联修复后的重验。</desc>
+<defs>
+<marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"/></marker>
+<marker id="arrow-purple" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9333ea"/></marker>
+<marker id="arrow-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#dc2626"/></marker>
+<marker id="arrow-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#16a34a"/></marker>
+</defs>
+<rect width="1280" height="1240" fill="#ffffff" data-graph-role="background"/>
+<g font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+<text x="40" y="48" text-anchor="start" font-size="30" font-weight="600" fill="#111827">对账核心交互流程</text>
+<text x="40" y="78" text-anchor="start" font-size="18" font-weight="400" fill="#6b7280">业务提供真实数据，平台负责关联与校验，使用方定位并处理问题。</text>
+<text x="40" y="125" text-anchor="start" font-size="19" font-weight="600" fill="#111827">一、接入准备</text>
+<text x="40" y="318" text-anchor="start" font-size="19" font-weight="600" fill="#111827">二、每笔数据的处理</text>
+<path id="configure-publish" data-graph-role="edge" data-source="configure" data-target="publish" d=" M 340 205 L 440 205" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow-purple)"/>
+<path id="publish-load" data-graph-role="edge" data-source="publish" data-target="load" d=" M 800 205 L 900 205" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow-purple)"/>
+<path id="load-capture" data-graph-role="edge" data-source="load" data-target="capture" d=" M 1065 260 L 1065 285 L 620 285 L 620 360" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow-purple)"/>
+<path id="business-capture" data-graph-role="edge" data-source="business" data-target="capture" d=" M 340 415 L 440 415" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+<path id="capture-receive" data-graph-role="edge" data-source="capture" data-target="receive" d=" M 800 415 L 900 415" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+<path id="receive-associate" data-graph-role="edge" data-source="receive" data-target="associate" d=" M 1065 470 L 1065 580" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+<path id="associate-ready" data-graph-role="edge" data-source="associate" data-target="ready" d=" M 900 635 L 730 635" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+<path id="ready-deadline" data-graph-role="edge" data-source="ready" data-target="deadline" d=" M 510 635 L 340 635" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow-purple)"/>
+<path id="ready-engine" data-graph-role="edge" data-source="ready" data-target="engine" d=" M 620 690 L 620 800" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow-purple)"/>
+<path id="engine-outcome" data-graph-role="edge" data-source="engine" data-target="outcome" d=" M 620 945 L 620 1040" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+<path id="deadline-outcome" data-graph-role="edge" data-source="deadline" data-target="outcome" d=" M 190 690 L 190 1095 L 440 1095" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow-red)"/>
+<path id="outcome-review" data-graph-role="edge" data-source="outcome" data-target="review" d=" M 800 1095 L 900 1095" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+<rect id="configure" data-node-id="configure" data-graph-role="node" x="40" y="150" width="300" height="110" rx="8" fill="#faf5ff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="60" y="181" text-anchor="start" font-size="21" font-weight="600" fill="#111827">1  配置场景</text>
+<text x="60" y="211" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">提交样例、关联字段、比对规则</text>
+<text x="60" y="235" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">试算确认后保存并发布</text>
+<rect id="publish" data-node-id="publish" data-graph-role="node" x="440" y="150" width="360" height="110" rx="8" fill="#faf5ff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="460" y="181" text-anchor="start" font-size="21" font-weight="600" fill="#111827">2  平台保存计划</text>
+<text x="460" y="211" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">固定应到侧、规则与等待时间</text>
+<text x="460" y="235" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">实例引用固定计划，不逐请求建规则</text>
+<rect id="load" data-node-id="load" data-graph-role="node" x="900" y="150" width="330" height="110" rx="8" fill="#faf5ff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="920" y="181" text-anchor="start" font-size="21" font-weight="600" fill="#111827">3  加载采集配置</text>
+<text x="920" y="211" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">按生产者下载 reconcile.json</text>
+<text x="920" y="235" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">业务应用加载；当前不自动推送</text>
+<rect id="business" data-node-id="business" data-graph-role="node" x="40" y="360" width="300" height="110" rx="8" fill="#eff6ff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="60" y="391" text-anchor="start" font-size="21" font-weight="600" fill="#111827">4  业务产生真实数据</text>
+<text x="60" y="421" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">双边：旧／新，或上游／下游</text>
+<text x="60" y="445" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">单边：结果 + 执行当时的依据</text>
+<rect id="capture" data-node-id="capture" data-graph-role="node" x="440" y="360" width="360" height="110" rx="8" fill="#eff6ff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="460" y="391" text-anchor="start" font-size="21" font-weight="600" fill="#111827">5  SDK / AOP 采集</text>
+<text x="460" y="421" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">提取字段、生成关联键、采样上报</text>
+<text x="460" y="445" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">HTTP / RPC / RocketMQ</text>
+<rect id="receive" data-node-id="receive" data-graph-role="node" x="900" y="360" width="330" height="110" rx="8" fill="#eff6ff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="920" y="391" text-anchor="start" font-size="21" font-weight="600" fill="#111827">6  平台接收</text>
+<text x="920" y="421" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">认证、租户配额、数据侧授权</text>
+<text x="920" y="445" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">eventId 去重；内容冲突拒绝</text>
+<rect id="associate" data-node-id="associate" data-graph-role="node" x="900" y="580" width="330" height="110" rx="8" fill="#eff6ff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="920" y="611" text-anchor="start" font-size="21" font-weight="600" fill="#111827">7  关联并保存证据</text>
+<text x="920" y="641" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">同实例按 side 保存数据</text>
+<text x="920" y="665" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">首次创建登记截止时间与到期工作</text>
+<polygon id="ready" data-graph-role="node" data-node-id="ready" points="620,580 730,635 620,690 510,635" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="620" y="631" text-anchor="middle" font-size="19" font-weight="600" fill="#111827">应到数据</text>
+<text x="620" y="656" text-anchor="middle" font-size="19" font-weight="600" fill="#111827">已齐？</text>
+<rect id="deadline" data-node-id="deadline" data-graph-role="node" x="40" y="580" width="300" height="110" rx="8" fill="#fef2f2" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="60" y="611" text-anchor="start" font-size="21" font-weight="600" fill="#111827">等待与到期复核</text>
+<text x="60" y="641" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">未到期保持 WAIT；到期按键检查</text>
+<text x="60" y="665" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">调度：MySQL 工作队列／RocketMQ</text>
+<rect id="engine" data-node-id="engine" data-graph-role="node" x="440" y="800" width="360" height="145" rx="8" fill="#faf5ff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="460" y="831" text-anchor="start" font-size="21" font-weight="600" fill="#111827">8  平台异步执行规则</text>
+<text x="460" y="861" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">事务提交后派发，读取固定计划</text>
+<text x="460" y="885" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">双边字段比较／单边业务验收</text>
+<text x="460" y="909" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">内置算子、Lua 或平台规则扩展</text>
+<text x="460" y="933" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">执行超时按错误汇总</text>
+<rect id="outcome" data-node-id="outcome" data-graph-role="node" x="440" y="1040" width="360" height="110" rx="8" fill="#f0fdf4" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="460" y="1071" text-anchor="start" font-size="21" font-weight="600" fill="#111827">9  保存结论与逐规则明细</text>
+<text x="460" y="1101" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">MATCH / PASS / DIFF</text>
+<text x="460" y="1125" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">MISSING / ERROR / UNCOMPARABLE</text>
+<rect id="review" data-node-id="review" data-graph-role="node" x="900" y="1040" width="330" height="110" rx="8" fill="#f0fdf4" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="920" y="1071" text-anchor="start" font-size="21" font-weight="600" fill="#111827">10  查询、排查与修复</text>
+<text x="920" y="1101" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">查看两侧值、规则明细及处理记录</text>
+<text x="920" y="1125" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">修复后新 runId 重验，关联通过实例</text>
+<text x="390" y="191" text-anchor="middle" font-size="16" font-weight="400" fill="#9333ea">发布</text>
+<text x="850" y="191" text-anchor="middle" font-size="16" font-weight="400" fill="#9333ea">下载</text>
+<text x="775" y="275" text-anchor="start" font-size="15" font-weight="400" fill="#9333ea">加载配置</text>
+<text x="390" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#2563eb">快照</text>
+<text x="850" y="401" text-anchor="middle" font-size="16" font-weight="400" fill="#2563eb">事件</text>
+<text x="1080" y="530" text-anchor="start" font-size="16" font-weight="400" fill="#2563eb">同事务入库</text>
+<text x="815" y="620" text-anchor="middle" font-size="16" font-weight="400" fill="#2563eb">归组后判断</text>
+<text x="425" y="620" text-anchor="middle" font-size="16" font-weight="400" fill="#9333ea">否</text>
+<text x="642" y="754" text-anchor="start" font-size="16" font-weight="400" fill="#9333ea">是：登记任务，提交后派发</text>
+<text x="642" y="991" text-anchor="start" font-size="16" font-weight="400" fill="#16a34a">幂等接收报告并汇总结论</text>
+<text x="850" y="1081" text-anchor="middle" font-size="16" font-weight="400" fill="#2563eb">查询</text>
+<text x="208" y="822" text-anchor="start" font-size="18" font-weight="600" fill="#dc2626">到期仍缺边</text>
+<text x="208" y="852" text-anchor="start" font-size="17" font-weight="400" fill="#dc2626">MISSING</text>
+<text x="900" y="812" text-anchor="start" font-size="19" font-weight="600" fill="#111827">如何理解“已齐”</text>
+<text x="900" y="847" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">双边计划：两侧都到达</text>
+<text x="900" y="877" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">单边计划：配置的单侧到达</text>
+<text x="900" y="912" text-anchor="start" font-size="16" font-weight="400" fill="#dc2626">缺少一边不会自动改为单边校验</text>
+<text x="40" y="1190" text-anchor="start" font-size="16" font-weight="400" fill="#6b7280">关联范围：同一租户内 appId + sceneId + planId + runId + stage + matchKey；side 区分数据角色。</text>
+<line x1="40" y1="1220" x2="76" y2="1220" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="none" data-graph-role="legend"/>
+<text x="86" y="1225" text-anchor="start" font-size="15" font-weight="400" fill="#6b7280">数据流</text>
+<line x1="280" y1="1220" x2="316" y2="1220" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="7 5" data-graph-role="legend"/>
+<text x="326" y="1225" text-anchor="start" font-size="15" font-weight="400" fill="#6b7280">配置／异步调度</text>
+<line x1="575" y1="1220" x2="611" y2="1220" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="none" data-graph-role="legend"/>
+<text x="621" y="1225" text-anchor="start" font-size="15" font-weight="400" fill="#6b7280">规则报告与结论</text>
+<line x1="880" y1="1220" x2="916" y2="1220" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7 5" data-graph-role="legend"/>
+<text x="926" y="1225" text-anchor="start" font-size="15" font-weight="400" fill="#6b7280">缺边到期结果</text>
+</g></svg>

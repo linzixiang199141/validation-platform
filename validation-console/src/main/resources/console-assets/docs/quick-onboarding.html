@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>向导与统一客户端 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav" open><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a aria-current="page" href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav"><summary>查询结果与排查</summary><a href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一当前已实现与后续范围">一、当前已实现与后续范围</a><a class="level-2" href="#二四步向导">二、四步向导</a><a class="level-2" href="#三python-最小接入">三、Python 最小接入</a><a class="level-2" href="#四go-最小接入">四、Go 最小接入</a><a class="level-2" href="#五java普通-spring-和-boot">五、Java、普通 Spring 和 Boot</a><a class="level-2" href="#六接收与质量认定的边界">六、接收与质量认定的边界</a><a class="level-2" href="#七能力边界">七、能力边界</a><a class="level-2" href="#八关键代码位置">八、关键代码位置</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 接入业务应用</div><p class="page-summary">四步向导以及 Java/Python/Go 简化采集门面。</p><h1 id="四步向导与统一采集客户端">四步向导与统一采集客户端</h1>
+<h2 id="一当前已实现与后续范围">一、当前已实现与后续范围</h2>
+<p>本次落地第一阶段：Java/Python/Go 统一客户端门面，以及 Vue 工作台的四步接入向导。复用原有认证、采集快照、关联键、确定性采样、有界投递、平台规则和配置管理，不改事件或数据库协议。</p>
+<div class="table-wrap"><table><thead><tr><th>能力</th><th>状态</th><th>边界</th></tr></thead><tbody><tr><td>Java / Python / Go 统一采集入口</td><td>已实现</td><td>兼容已有 Collector/Publisher/Transport，自定义通道可继续注入</td></tr><tr><td>四步向导、后端试算、保存发布、下载</td><td>已实现</td><td>Vue 工作台；原版工作台保留并提供跳转</td></tr><tr><td>Spring / Boot / XML 显式采集门面</td><td>已实现</td><td>共用 AOP 的采集器和线程池，不重复装配</td></tr><tr><td>Python / Go gRPC、Thrift 简化入口</td><td>已实现</td><td>沿用直连、注册发现和身份认证，不新增协议降级</td></tr><tr><td>平台订阅已有业务消息</td><td>TODO</td><td>已有 RocketMQ 证据入口不等于订阅任意业务消息</td></tr><tr><td>CDC、权威清单、补数、完整性核查</td><td>TODO</td><td>不将全量 SDK 采集称为无遗漏对账</td></tr><tr><td>持续窗口、增量预聚合与流计算集群</td><td>TODO</td><td>尚未替换当前数据库执行与有界在线分析</td></tr></tbody></table></div>
+<h2 id="二四步向导">二、四步向导</h2>
+<p>打开平台 <code>/studio-vue</code>，连接平台后选择“快速接入 · 四步向导”。接入文档可在 <code>/studio/docs/quick-onboarding.html</code> 阅读。</p>
+<ol><li>数据从哪里来：填写归属应用、场景、生产者身份和样例；选择 SDK 显式采集或 Spring 方法采集。支持双边或单边。</li><li>哪些数据属于同一笔：选择业务请求号、限额规则编号等字段，双方映射到相同别名。样例取值由后端使用真实 SDK 算法校验是否一致。</li><li>比较什么：从后端目录选择比较算子，可添加多条规则。字段路径相对于 result，支持嵌套和数组下标。单边使用 JSON 常量作为预期；复杂计算、集合与脚本进入完整编辑器配置。</li><li>等待多久：设置从平台首次接收起的等待时间及双方共同采样比例。提交事实要求全量并确认在提交成功后采集。</li></ol>
+<p>向导生成唯一计划标识、双方 binding 标识、共同 runId、默认平台执行器等内部参数。生成物进入原有 Design 协议，通过 <code>/designer/preview</code> 调用真实后端，不在浏览器运行比对。保存、发布和按生产者下载仍走既有接口；生成草稿不会自动发布。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-quick-onboarding-1-06abf2da38f6.svg" target="_blank" rel="noopener" aria-label="查看大图：交互时序图"><img src="diagram-quick-onboarding-1-06abf2da38f6.svg" alt="交互时序图" loading="lazy"></a><figcaption>交互时序图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>sequenceDiagram
+    participant U as 接入方
+    participant W as 四步向导
+    participant P as 平台设计服务
+    participant E as 规则引擎
+    participant S as 业务SDK
+    U-&gt;&gt;W: 填写来源、关联键、规则和等待时间
+    W-&gt;&gt;P: 提交标准设计草稿
+    P-&gt;&gt;P: 生成双方配置并核对关联键
+    P-&gt;&gt;E: 执行真实样例和声明的预期
+    E--&gt;&gt;W: 实际值、预期值、逐项结论
+    U-&gt;&gt;P: 保存并显式发布
+    U-&gt;&gt;P: 按生产者下载已发布配置
+    U-&gt;&gt;S: 加载配置并采集真实业务结果
+    S-&gt;&gt;P: 上报证据</code></pre></details>
+<p>每条规则可声明“样例应通过”或“样例应发现差异”。后端会检查声明与实际结论是否一致，防止把配置语法正确误当成规则认定正确。正式发布前仍需增加边界、拒绝和缺失数据样例。</p>
+<p>向导目前仅处理各侧一份结果；未实现的消息订阅和 CDC 显示为不可选。它不改造灰度分流、不替业务执行新老逻辑，也不自动保证影子写隔离。</p>
+<h2 id="三python-最小接入">三、Python 最小接入</h2>
+<p>安装核心包，HTTP 不需要额外 RPC 依赖：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>python -m pip install ./validation-sdk-python</code></pre>
+<p>部署环境注入 <code>RECONCILE_URL</code>（平台根地址）和 <code>RECONCILE_TOKEN</code>（该应用上报令牌）。从平台下载对应生产者的 <code>reconcile.json</code>，使用其中的 bindingId：</p>
+<div class="code-label">python</div><pre tabindex="0"><code>from reconcile_sdk import ReconcileClient
+
+# 应用启动创建，应用关闭时 close；不要每个业务请求都创建。
+client = ReconcileClient.from_config(&quot;reconcile.json&quot;)
+
+accepted = client.capture(
+    &quot;下载配置里的bindingId&quot;,
+    args=[{&quot;requestId&quot;: &quot;request-1001&quot;, &quot;ruleCode&quot;: &quot;daily&quot;}],
+    result={&quot;pass&quot;: True},  # 使用业务真实结果
+    context={&quot;usedCount&quot;: 2, &quot;requestedCount&quot;: 1, &quot;limitCount&quot;: 3},
+)
+
+print(client.metrics.snapshot())
+# 在应用关闭钩子中调用：先排空投递器，再关闭本客户端拥有的通道。
+client.close()</code></pre>
+<p>gRPC/Thrift 同样不需要手工组装 Publisher：</p>
+<div class="code-label">bash</div><pre tabindex="0"><code>python -m pip install &#x27;./validation-sdk-python[grpc]&#x27;</code></pre>
+<div class="code-label">python</div><pre tabindex="0"><code>import os
+from reconcile_sdk import ReconcileClient, DeliveryOptions, DeliveryMode
+
+client = ReconcileClient.from_rpc_config(
+    &quot;reconcile.json&quot;, &quot;GRPC&quot;,
+    mode=&quot;DIRECT&quot;, host=&quot;127.0.0.1&quot;, port=9091,
+    principal=&quot;trade-target&quot;, secret=os.environ[&quot;RECONCILE_RPC_SECRET&quot;],
+    plaintext=True,  # 仅用于服务端明确配置了明文监听的环境
+    delivery=DeliveryOptions(mode=DeliveryMode.SYNC),  # 联调等待接收回执
+)</code></pre>
+<p>注册中心沿用 <code>mode=&quot;REGISTRY&quot;</code> 与 <code>DiscoveryOptions</code>，不传 host/port。详细连接配置见 <a href="cross-language-discovery.html">Python/Go 注册发现</a>。HTTP 不会因为门面导入而安装或启动 RPC。</p>
+<p>若需使用现有通道：<code>ReconcileClient.from_config(path, transport=transport, delivery=options)</code> 默认借用，不关闭宿主管理的通道。显式 <code>own_transport=True</code> 才转交关闭责任；配置失败也会回收转交的通道。门面自行创建的通道始终自行关闭。</p>
+<p>Python 投递选项仍通过 DeliveryOptions 显式传入；平台文件中的 Java 专用投递参数不会自动映射。非空 methods/scopes 仍被拒绝，Python 没有 Spring AOP。多进程应用在 fork 后创建客户端。</p>
+<h2 id="四go-最小接入">四、Go 最小接入</h2>
+<p>核心模块支持直接装配 HTTP；自定义通道使用 <code>NewClient</code>，需要转交通道关闭责任时使用 <code>NewOwnedClient</code>。</p>
+<div class="code-label">go</div><pre tabindex="0"><code>import (
+    &quot;context&quot;
+    &quot;os&quot;
+    reconcile &quot;io.reconcile/validation-sdk-go&quot;
+)
+
+// 以下代码位于返回 error 的应用初始化函数中；客户端存为应用级对象。
+client, err := reconcile.NewHTTPClient(
+    &quot;reconcile.json&quot;, os.Getenv(&quot;RECONCILE_URL&quot;), os.Getenv(&quot;RECONCILE_TOKEN&quot;),
+    reconcile.DefaultDeliveryOptions(),
+)
+if err != nil { return err }
+
+accepted := client.Capture(context.Background(), &quot;下载配置里的bindingId&quot;, reconcile.Observation{
+    Args: []any{map[string]any{&quot;requestId&quot;: &quot;request-1001&quot;, &quot;ruleCode&quot;: &quot;daily&quot;}},
+    Result: map[string]any{&quot;pass&quot;: true},
+    Context: map[string]any{&quot;usedCount&quot;: 2, &quot;requestedCount&quot;: 1, &quot;limitCount&quot;: 3},
+})
+_ = accepted
+// 应用关闭钩子执行；无 deadline 时最多等待五秒，关闭超时返回 error。
+err = client.Close(context.Background())</code></pre>
+<p>可选 RPC 模块新增 <code>evidencerpc.NewClient(configPath, protocol, connection, delivery)</code>：沿用原有 Options，自动拥有并关闭 RPC 通道。核心采集包不引入 gRPC/Thrift；可选 httpcapture 包使用 httpsnoop。</p>
+<h2 id="五java普通-spring-和-boot">五、Java、普通 Spring 和 Boot</h2>
+<p>依赖、通道 Bean 和配置文件加载沿用原有接入文档。普通 Spring Java 配置、XML 和 Boot starter 现在都会提供 <code>io.reconcile.sdk.client.ReconcileClient</code> Bean，与 AOP 共用同一个 Collector、Publisher 和指标。</p>
+<div class="code-label">java</div><pre tabindex="0"><code>@Autowired
+private ReconcileClient reconcileClient;
+
+// 计算完成时采集已有真实结果；不要在这里重算业务预期。
+boolean accepted = reconcileClient.capture(
+    &quot;下载配置里的bindingId&quot;, new Object[]{request}, actualResult, calculationContext);</code></pre>
+<p>业务无需处理门面的关闭：原有 Spring Publisher Bean 在容器销毁时排空。门面在 Spring 模式 close 不关闭共享资源。AOP 已覆盖的方法不要再显式 capture，避免重复采集。</p>
+<p>非 Spring Java 应用使用 <code>ReconcileClient.create(bindings, transport, deliveryOptions)</code> 自动装配默认解析器和投递器；关闭门面后，再由宿主关闭自己提供的通道。该工厂不负责解析 Spring methods/scopes。</p>
+<h2 id="六接收与质量认定的边界">六、接收与质量认定的边界</h2>
+<div class="table-wrap"><table><thead><tr><th>信号</th><th>代表什么</th><th>不代表什么</th></tr></thead><tbody><tr><td>ASYNC capture=true</td><td>入队或因采样跳过</td><td>平台已入库、对账已通过</td></tr><tr><td>SYNC HTTP/RPC=true</td><td>平台返回 ACCEPTED/DUPLICATE</td><td>最终 MATCH/PASS</td></tr><tr><td>flush/close 排空成功</td><td>已接受事件处理结束</td><td>每条都发送成功；须看 delivered/failed</td></tr><tr><td>全量采集</td><td>所有符合采集点条件的请求尝试上报</td><td>业务全覆盖或无漏报</td></tr><tr><td>双边一致</td><td>已收到两侧结果在规则下相同</td><td>两边不可能同时犯错</td></tr></tbody></table></div>
+<p>平台仍需实际发布场景、授权上报生产者，并启用所需入口。密钥不写入采集 JSON。客户端不增加 Outbox 或消息表；有界内存队列依旧可能因崩溃、溢出或关闭超时丢失。</p>
+<p>限额限次的单边认定需要采集计算当时的已用值、本次申请量和规则配置。校验时重新查询变化后的累计值，可能把正确结果判为差异。没有可靠预期或独立约束时，只能标记为观察，不能宣称质量验证通过。</p>
+<h2 id="七能力边界">七、能力边界</h2>
+<p>向导完成的是配置生成与样例试算，不能自动部署采集点、保证全量无遗漏或替代真实业务验收。已有消息订阅、CDC、权威清单、持续窗口与增量统计的当前状态统一见 <a href="reliability.html">可靠性与演进</a>。第一次操作从 <a href="quickstart.html">快速开始</a> 开始。</p>
+<h2 id="八关键代码位置">八、关键代码位置</h2>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>作用</th></tr></thead><tbody><tr><td>validation-sdk-python/src/reconcile_sdk/client.py</td><td>Python HTTP/RPC 门面与资源所有权</td></tr><tr><td>validation-sdk-go/client.go</td><td>Go 核心门面与有界关闭</td></tr><tr><td>validation-transport-go-rpc/client.go</td><td>Go 可选 RPC 的一站装配</td></tr><tr><td>validation-sdk/src/main/java/io/reconcile/sdk/client/ReconcileClient.java</td><td>Java 显式采集入口</td></tr><tr><td>validation-console-vue/src/features/onboarding</td><td>四步页面、样例检查与 Design 草稿构造</td></tr><tr><td>validation-console-vue/src/state/workbench.ts</td><td>调用真实后端试算及已有保存、发布、下载</td></tr><tr><td>validation-examples/src/test/java/io/reconcile/QuickOnboardingTest.java</td><td>与前端共用草稿的真实规则引擎契约测试</td></tr></tbody></table></div><nav class="reading-links" aria-label="继续阅读"><a href="sdk.html">上一篇：Java SDK 详解</a><a href="cross-language.html">下一篇：Python / Go 接入</a></nav><footer>来源：docs/简化接入与平台演进.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

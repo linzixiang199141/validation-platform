@@ -1,0 +1,21 @@
+# 用 RocketMqServerApplication 启动，并显式加载此文件。
+validation:
+  server:
+    scheduling-mode: ROCKETMQ
+  rocketmq:
+    namesrv-addr: ${ROCKETMQ_NAMESRV_ADDR:127.0.0.1:9876}
+    producer-group: reconcile-platform-producer
+    schedule-group: reconcile-platform-schedule
+    evidence-group: reconcile-platform-evidence
+    dispatch-topic: reconcile-dispatch
+    deadline-topic: reconcile-deadline
+    evidence-topic: reconcile-evidence
+    platform-secret: ${RECONCILE_PLATFORM_MESSAGE_SECRET}
+    producer-secrets:
+      trade-source: ${RECONCILE_SOURCE_MESSAGE_SECRET}
+      trade-target: ${RECONCILE_TARGET_MESSAGE_SECRET}
+    send-timeout-ms: 3000
+    consume-thread-min: 2
+    consume-thread-max: 8
+    max-reconsume-times: 16
+    max-delay-ms: 86400000

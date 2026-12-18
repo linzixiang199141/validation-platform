@@ -1,0 +1,12 @@
+flowchart LR
+    Java[平台Java协议入口] -->|注册、续约、摘除| Registry[所选注册中心]
+    Poll[SDK固定后台刷新器] -->|查询健康节点| Registry
+    Registry --> Validate[校验目录、实例上限、协议、别名与TLS]
+    Validate --> Cache[本地不可变节点快照]
+    Capture[真实结果采集] --> Publisher[Publisher有界投递]
+    Publisher --> Select[本地轮询选一个节点]
+    Cache --> Select
+    Select --> RPC[gRPC或Thrift连接]
+    RPC --> Platform[平台验签、授权、归组与比对]
+    Poll -->|查询失败| Stale[按最后成功时间限制旧地址有效期]
+    Stale --> Cache

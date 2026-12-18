@@ -1,0 +1,658 @@
+{
+  "groups": [
+    {
+      "title": "开始使用",
+      "items": [
+        {
+          "path": "docs/README.md",
+          "slug": "index",
+          "title": "文档首页",
+          "summary": "按任务查找操作、接入、运维和开发说明。",
+          "keywords": "导航 目录"
+        },
+        {
+          "path": "docs/快速开始.md",
+          "slug": "quickstart",
+          "title": "快速开始",
+          "summary": "用一组限额限次数据走通试算、发布、上报和查结果。",
+          "keywords": "入门 体验"
+        },
+        {
+          "path": "docs/场景选择与验证边界.md",
+          "slug": "scenarios",
+          "title": "选择验证场景",
+          "summary": "旁路、灰度、单边新逻辑、写入和上下游对账怎么选。",
+          "keywords": "新接口 灰度 影子"
+        },
+        {
+          "path": "docs/核心概念.md",
+          "slug": "concepts",
+          "title": "核心概念",
+          "summary": "应用、租户、计划、阶段、关联键与回执有什么区别。",
+          "keywords": "side planId runId stage matchKey bindingId"
+        }
+      ]
+    },
+    {
+      "title": "配置场景与规则",
+      "items": [
+        {
+          "path": "docs/规则工作台.md",
+          "slug": "workbench",
+          "title": "工作台操作",
+          "summary": "上传样例、配置采集和关联、编排规则、试算与发布。",
+          "keywords": "ValidationType RuleMode ExecutorType"
+        },
+        {
+          "path": "docs/配置统一管理.md",
+          "slug": "configuration",
+          "title": "管理与发布配置",
+          "summary": "保存、复制、查看历史、按生产者下载、暂停及下线。",
+          "keywords": "reconcile.json"
+        },
+        {
+          "path": "docs/平台规则.md",
+          "slug": "rules",
+          "title": "规则配置与执行",
+          "summary": "字段比较、断言、聚合、完整性和执行器。",
+          "keywords": "Lua BUILTIN SINGLE_VALIDATE"
+        },
+        {
+          "path": "docs/算子明细与复杂取值.md",
+          "slug": "expressions",
+          "title": "嵌套与集合规则",
+          "summary": "JSON Pointer、金额、数组、过滤、投影与集合汇总。",
+          "keywords": "算子 复杂表达式"
+        }
+      ]
+    },
+    {
+      "title": "接入业务应用",
+      "items": [
+        {
+          "path": "docs/业务系统接入指南.md",
+          "slug": "onboarding",
+          "title": "业务接入总流程",
+          "summary": "身份准备、框架选择、接入代码和验收。",
+          "keywords": "Spring Python Go"
+        },
+        {
+          "path": "docs/低侵入数据采集.md",
+          "slug": "low-intrusion",
+          "title": "低侵入数据采集",
+          "summary": "公共组件、Python/Go HTTP与gRPC拦截、已有业务消息和CDC接入。",
+          "keywords": "AOP ASGI HTTP CDC Debezium RocketMQ"
+        },
+        {
+          "path": "docs/SDK接入.md",
+          "slug": "sdk",
+          "title": "Java SDK 详解",
+          "summary": "Spring XML、JavaConfig、Boot、注解、事务和线程池。",
+          "keywords": "AOP AFTER_COMMIT CALLER_RUNS"
+        },
+        {
+          "path": "docs/简化接入与平台演进.md",
+          "slug": "quick-onboarding",
+          "title": "向导与统一客户端",
+          "summary": "四步向导以及 Java/Python/Go 简化采集门面。",
+          "keywords": "ReconcileClient"
+        },
+        {
+          "path": "docs/跨语言接入.md",
+          "slug": "cross-language",
+          "title": "Python / Go 接入",
+          "summary": "非 Java 应用的采集与标准事件协议。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/分模块接入导航.md",
+          "slug": "reporting-modules",
+          "title": "按模块选择上报通道",
+          "summary": "选择客户端依赖及对应服务端。",
+          "keywords": "HTTP OpenFeign Dubbo gRPC Thrift SOFA bRPC Tars"
+        },
+        {
+          "path": "docs/ROCKETMQ接入.md",
+          "slug": "rocketmq",
+          "title": "RocketMQ 上报",
+          "summary": "消息采集、HTTP 降级、确认与重试。",
+          "keywords": "消息队列"
+        },
+        {
+          "path": "docs/跨语言RPC接入.md",
+          "slug": "cross-language-rpc",
+          "title": "Python / Go RPC",
+          "summary": "两种语言的 gRPC、Thrift 及支持边界。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/跨系统关联与可配置上下文传递.md",
+          "slug": "correlation",
+          "title": "关联与上下文传递",
+          "summary": "共享上下文或规则取键，区分同一次业务操作。",
+          "keywords": "TTL 跨线程"
+        },
+        {
+          "path": "docs/注册中心与直连接入.md",
+          "slug": "discovery",
+          "title": "直连与注册发现",
+          "summary": "协议支持矩阵、地址模式与失败拦截。",
+          "keywords": "Nacos Eureka Consul ZooKeeper etcd SOFARegistry"
+        },
+        {
+          "path": "docs/Python-Go注册发现.md",
+          "slug": "cross-language-discovery",
+          "title": "Python / Go 注册发现",
+          "summary": "语言客户端的目录、缓存与配置。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/客户端无消息表.md",
+          "slug": "client-delivery",
+          "title": "客户端可靠性边界",
+          "summary": "默认内存投递、可选文件补传和无客户端 Outbox。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/文件缓冲与异步补传.md",
+          "slug": "file-buffer",
+          "title": "文件缓冲与异步补传",
+          "summary": "Java、Python、Go 断网暂存、重启恢复、配额和持久化边界。",
+          "keywords": "文件 磁盘 配额 重试 持久 缓冲"
+        }
+      ]
+    },
+    {
+      "title": "查询结果与排查",
+      "items": [
+        {
+          "path": "docs/对账结果与异常分析.md",
+          "slug": "results",
+          "title": "结果、异常与看板",
+          "summary": "查看证据和规则明细，标记处理并关联修复后的实例。",
+          "keywords": "DIFF FIXED 查询"
+        },
+        {
+          "path": "docs/上报事件与联调.md",
+          "slug": "reporting-contract",
+          "title": "事件协议与联调",
+          "summary": "字段、回执、双边样例与完整验收顺序。",
+          "keywords": "ACCEPTED DUPLICATE"
+        },
+        {
+          "path": "docs/常见问题.md",
+          "slug": "faq",
+          "title": "常见问题",
+          "summary": "没有数据、一直等待、缺边、规则错误与冲突怎么查。",
+          "keywords": "WAIT MISSING UNCOMPARABLE 409"
+        }
+      ]
+    },
+    {
+      "title": "部署与运维",
+      "items": [
+        {
+          "path": "docs/部署与运行.md",
+          "slug": "deployment",
+          "title": "部署与运行",
+          "summary": "H2、IDEA、发行包、配置与运行验收。",
+          "keywords": "启动 JDK Maven"
+        },
+        {
+          "path": "docs/本地MySQL运行.md",
+          "slug": "local-mysql",
+          "title": "本地 MySQL",
+          "summary": "私有配置、数据库结构和启动方式。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/多协议接入与租户隔离.md",
+          "slug": "transports-tenancy",
+          "title": "协议入口与租户配置",
+          "summary": "服务端开关、可信身份、独立库和 Topic 配置。",
+          "keywords": "多租户 限流"
+        },
+        {
+          "path": "docs/监控平台接入.md",
+          "slug": "monitoring",
+          "title": "运行监控与告警",
+          "summary": "Prometheus/Grafana/Alertmanager 和 SkyWalking 的接入配置。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/容量与隔离.md",
+          "slug": "capacity",
+          "title": "容量与隔离",
+          "summary": "已有租户资源隔离以及分表、归档和压测约束。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/可靠上报与问题处理路线.md",
+          "slug": "reliability",
+          "title": "可靠性与能力边界",
+          "summary": "幂等、重试、问题通知及后续建设优先级。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/身份与审批体系接入TODO.md",
+          "slug": "identity-approval",
+          "title": "身份与审批待接入项",
+          "summary": "SSO、访问授权和外部审批流程的明确边界。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/失败任务与补投.md",
+          "slug": "work-operations",
+          "title": "失败任务与补投",
+          "summary": "查看平台队列死信、按原任务安全补投并追溯操作。",
+          "keywords": "DEAD durable_work 审计 重试 租约"
+        },
+        {
+          "path": "docs/业务异常通知.md",
+          "slug": "business-notifications",
+          "title": "业务异常通知与处理",
+          "summary": "场景订阅、窗口合并、Webhook投递、失败重试和处理状态。",
+          "keywords": "notification Webhook 通知 订阅 死信 合并"
+        },
+        {
+          "path": "docs/调度与超时扩展.md",
+          "slug": "work-scheduling",
+          "title": "调度与超时扩展",
+          "summary": "索引批抢、固定分桶、有界并行、租约续期及存量迁移。",
+          "keywords": "DEADLINE durable_work SKIP_LOCKED 续租 容量 清理"
+        },
+        {
+          "path": "docs/数据生命周期与限速补偿.md",
+          "slug": "data-lifecycle",
+          "title": "数据生命周期与限速补偿",
+          "summary": "完成任务回收、批量归档、历史回读与RocketMQ低频超时补偿。",
+          "keywords": "归档 回收 保留 冷存储 补偿 DEAD"
+        }
+      ]
+    },
+    {
+      "title": "架构与开发",
+      "items": [
+        {
+          "path": "docs/整体设计与接入指南.md",
+          "slug": "architecture",
+          "title": "整体架构",
+          "summary": "配置与数据两条链路、模块职责和专题设计入口。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/比对执行与超时.md",
+          "slug": "execution",
+          "title": "比对执行与超时",
+          "summary": "写入触发、事务外执行、幂等报告与到期检查。",
+          "keywords": "deadline durable_work"
+        },
+        {
+          "path": "docs/模块能力介绍.md",
+          "slug": "modules",
+          "title": "模块能力",
+          "summary": "各模块解决什么问题、在哪里引入和扩展。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/代码包结构.md",
+          "slug": "packages",
+          "title": "代码导航",
+          "summary": "按职责定位源码实现。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/存储设计.md",
+          "slug": "storage",
+          "title": "存储设计",
+          "summary": "各表的用途、写入时机、事务与数据流。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/数据库字段字典.md",
+          "slug": "schema",
+          "title": "数据库字段字典",
+          "summary": "表和字段的语义、键与查询说明。",
+          "keywords": "MyBatis SQL"
+        },
+        {
+          "path": "docs/算子目录与扩展.md",
+          "slug": "operator-extension",
+          "title": "算子扩展",
+          "summary": "服务端目录、中文元数据与平台 SPI。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/Vue工作台.md",
+          "slug": "vue-development",
+          "title": "Vue 开发",
+          "summary": "Vue 3 + TypeScript 模块、构建与资源发布。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/前端模块设计.md",
+          "slug": "console-development",
+          "title": "原版工作台开发",
+          "summary": "ES modules 目录与边界。",
+          "keywords": ""
+        },
+        {
+          "path": "docs/文档维护.md",
+          "slug": "docs-maintenance",
+          "title": "文档维护",
+          "summary": "目录、单一正文、生成与链接检查。",
+          "keywords": ""
+        }
+      ]
+    },
+    {
+      "title": "历史参考",
+      "items": [
+        {
+          "path": "docs/验证结果.md",
+          "slug": "verification-history",
+          "title": "历史验证记录",
+          "summary": "各阶段测试的当时环境和边界，不是当前环境状态。",
+          "keywords": ""
+        }
+      ]
+    }
+  ],
+  "moduleGroups": [
+    {
+      "title": "采集组件",
+      "items": [
+        {
+          "path": "validation-spring/README.md",
+          "slug": "module-spring",
+          "title": "普通 Spring / Spring MVC",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-spring"
+        },
+        {
+          "path": "validation-spring-boot-starter/README.md",
+          "slug": "module-boot",
+          "title": "Spring Boot starter",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-spring-boot-starter"
+        },
+        {
+          "path": "validation-source-rocketmq/README.md",
+          "slug": "source-rocketmq",
+          "title": "业务消息 / CDC 数据源",
+          "summary": "独立Spring消费组、原文映射、平台确认后ACK与部署。",
+          "keywords": "Debezium SourceProcessor"
+        }
+      ]
+    },
+    {
+      "title": "跨语言接入",
+      "items": [
+        {
+          "path": "validation-contract/README.md",
+          "slug": "contract",
+          "title": "语言无关协议",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-contract"
+        },
+        {
+          "path": "validation-sdk-python/README.md",
+          "slug": "sdk-python",
+          "title": "Python 采集与 HTTP / RPC",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-sdk-python"
+        },
+        {
+          "path": "validation-sdk-go/README.md",
+          "slug": "sdk-go",
+          "title": "Go 采集与 HTTP",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-sdk-go"
+        },
+        {
+          "path": "validation-transport-go-rpc/README.md",
+          "slug": "sdk-go-rpc",
+          "title": "Go gRPC / Thrift",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-go-rpc"
+        }
+      ]
+    },
+    {
+      "title": "上报客户端",
+      "items": [
+        {
+          "path": "validation-sdk/README.md",
+          "slug": "report-http",
+          "title": "原生 HTTP / 核心 SDK",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-sdk"
+        },
+        {
+          "path": "validation-transport-http-discovery/README.md",
+          "slug": "report-http-discovery",
+          "title": "HTTP 注册发现",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-http-discovery"
+        },
+        {
+          "path": "validation-transport-openfeign/README.md",
+          "slug": "report-openfeign",
+          "title": "OpenFeign",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-openfeign"
+        },
+        {
+          "path": "validation-transport-rocketmq/README.md",
+          "slug": "report-rocketmq",
+          "title": "RocketMQ",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-rocketmq"
+        },
+        {
+          "path": "validation-transport-rpc/README.md",
+          "slug": "report-rpc",
+          "title": "RPC 公共配置",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-rpc"
+        },
+        {
+          "path": "validation-transport-dubbo/README.md",
+          "slug": "report-dubbo",
+          "title": "Dubbo",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-dubbo"
+        },
+        {
+          "path": "validation-transport-grpc/README.md",
+          "slug": "report-grpc",
+          "title": "gRPC",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-grpc"
+        },
+        {
+          "path": "validation-transport-thrift/README.md",
+          "slug": "report-thrift",
+          "title": "Thrift",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-thrift"
+        },
+        {
+          "path": "validation-transport-sofa/README.md",
+          "slug": "report-sofa",
+          "title": "SOFARPC",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-sofa"
+        },
+        {
+          "path": "validation-transport-brpc/README.md",
+          "slug": "report-brpc",
+          "title": "bRPC Java",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-brpc"
+        },
+        {
+          "path": "validation-transport-tars/README.md",
+          "slug": "report-tars",
+          "title": "Tars",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-tars"
+        }
+      ]
+    },
+    {
+      "title": "平台服务端",
+      "items": [
+        {
+          "path": "validation-server/README.md",
+          "slug": "server-http",
+          "title": "HTTP / OpenFeign 服务端",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-server"
+        },
+        {
+          "path": "validation-transport-rpc-server/README.md",
+          "slug": "server-rpc",
+          "title": "RPC 公共入口",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-rpc-server"
+        },
+        {
+          "path": "validation-transport-rocketmq-server/README.md",
+          "slug": "server-rocketmq",
+          "title": "RocketMQ 消费与调度",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-rocketmq-server"
+        },
+        {
+          "path": "validation-transport-dubbo-server/README.md",
+          "slug": "server-dubbo",
+          "title": "Dubbo 服务端",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-dubbo-server"
+        },
+        {
+          "path": "validation-transport-grpc-server/README.md",
+          "slug": "server-grpc",
+          "title": "gRPC 服务端",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-grpc-server"
+        },
+        {
+          "path": "validation-transport-thrift-server/README.md",
+          "slug": "server-thrift",
+          "title": "Thrift 服务端",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-thrift-server"
+        },
+        {
+          "path": "validation-transport-sofa-server/README.md",
+          "slug": "server-sofa",
+          "title": "SOFARPC 服务端",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-sofa-server"
+        },
+        {
+          "path": "validation-transport-brpc-server/README.md",
+          "slug": "server-brpc",
+          "title": "bRPC Java 服务端",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-brpc-server"
+        },
+        {
+          "path": "validation-transport-tars-server/README.md",
+          "slug": "server-tars",
+          "title": "Tars 服务端",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-transport-tars-server"
+        },
+        {
+          "path": "validation-server-distribution/README.md",
+          "slug": "server-distribution",
+          "title": "发行打包与协议选择",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-server-distribution"
+        }
+      ]
+    },
+    {
+      "title": "监控平台",
+      "items": [
+        {
+          "path": "validation-monitoring-api/README.md",
+          "slug": "monitoring-api",
+          "title": "监控通用接口",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-monitoring-api"
+        },
+        {
+          "path": "validation-monitoring-prometheus/README.md",
+          "slug": "monitoring-prometheus",
+          "title": "Prometheus / Grafana / Alertmanager",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-monitoring-prometheus"
+        },
+        {
+          "path": "validation-monitoring-otlp/README.md",
+          "slug": "monitoring-otlp",
+          "title": "OTLP 主动推送",
+          "summary": "主动推送到 Prometheus 或 Collector，支持与拉取组合。",
+          "keywords": "OTLP 推送 validation-monitoring-otlp"
+        },
+        {
+          "path": "validation-monitoring-skywalking/README.md",
+          "slug": "monitoring-skywalking",
+          "title": "Apache SkyWalking",
+          "summary": "模块依赖、配置、示例及生命周期。",
+          "keywords": "validation-monitoring-skywalking"
+        }
+      ]
+    },
+    {
+      "title": "开发与部署参考",
+      "items": [
+        {
+          "path": "validation-rule-operators/README.md",
+          "slug": "module-operators",
+          "title": "计算算子模块",
+          "summary": "算子 SPI 与工程说明。",
+          "keywords": ""
+        },
+        {
+          "path": "validation-console/README.md",
+          "slug": "module-console",
+          "title": "原版工作台模块",
+          "summary": "资源与前端校验。",
+          "keywords": ""
+        },
+        {
+          "path": "validation-console-vue/README.md",
+          "slug": "module-console-vue",
+          "title": "Vue 工作台模块",
+          "summary": "前端开发和构建。",
+          "keywords": ""
+        },
+        {
+          "path": "deploy/monitoring/README.md",
+          "slug": "monitoring-deployment",
+          "title": "监控部署物料",
+          "summary": "看板与告警文件的部署位置。",
+          "keywords": ""
+        },
+        {
+          "path": "README.md",
+          "slug": "project-overview",
+          "title": "项目首页",
+          "summary": "仓库入口和运行方法。",
+          "keywords": ""
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "path": "docs/images/reconciliation-flow.png",
+      "name": "reconciliation-flow.png"
+    }
+  ]
+}

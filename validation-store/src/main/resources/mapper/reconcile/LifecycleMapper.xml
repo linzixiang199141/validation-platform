@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.reconcile.store.mapper.LifecycleMapper">
+<select id="candidates" timeout="5" resultType="io.reconcile.store.entity.CaseRecord">
+ SELECT * FROM validation_case WHERE archived_at=0 AND status=#{status} AND updated_at &lt;= #{before}
+ AND (updated_at &gt; #{afterAt} OR (updated_at=#{afterAt} AND case_id &gt; #{afterId}))
+ ORDER BY updated_at,case_id LIMIT #{limit}
+</select>
+<select id="payloadCharacters" timeout="5" resultType="long">
+ SELECT COALESCE((SELECT SUM(COALESCE(CHAR_LENGTH(input_json),0)+COALESCE(CHAR_LENGTH(result_json),0)+COALESCE(CHAR_LENGTH(context_json),0)+COALESCE(CHAR_LENGTH(execution_error),0)) FROM validation_evidence WHERE case_id=#{caseId}),0)
+ +COALESCE((SELECT SUM(COALESCE(CHAR_LENGTH(message),0)+COALESCE(CHAR_LENGTH(expected_json),0)+COALESCE(CHAR_LENGTH(actual_json),0)+COALESCE(CHAR_LENGTH(evidence_json),0)) FROM validation_check_result WHERE case_id=#{caseId}),0)
+</select>
+<select id="waitingTasks" timeout="5" resultType="boolean">SELECT EXISTS(SELECT 1 FROM validation_task WHERE case_id=#{caseId} AND status='WAIT')</select>
+<select id="blockingWork" timeout="5" resultType="boolean">
+ SELECT EXISTS(SELECT 1 FROM durable_work WHERE case_id=#{caseId}
+ AND (state='DEAD' OR (state='PENDING' AND (lease_until &gt; #{now} OR queue_name='NOTIFICATION'))))
+ OR EXISTS(SELECT 1 FROM notification_event e JOIN notification_delivery d ON d.delivery_id=e.delivery_id
+ WHERE e.case_id=#{caseId} AND d.delivered_at IS NULL)
+</select>
+<select id="blockingLegacyWork" timeout="5" resultType="boolean">
+ SELECT EXISTS(SELECT 1 FROM durable_work WHERE work_id IN
+ <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+ AND (state='DEAD' OR (state='PENDING' AND lease_until &gt; #{now})))
+</select>
+<update id="retireWork" timeout="5">
+ UPDATE durable_work SET state='DONE',completed_at=#{now},lease_until=0,lease_token=NULL
+ WHERE (case_id=#{caseId} OR work_id IN
+ <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>)
+ AND queue_name IN ('DISPATCH','DEADLINE','ROCKETMQ_OUTBOUND') AND state='PENDING' AND lease_until &lt;= #{now}
+</update>
+<update id="archive" timeout="5">
+ UPDATE validation_case SET archive_key=#{p.key},archive_offset=#{p.offset},archive_length=#{p.length},
+ archive_digest=#{p.digest},archived_at=#{now} WHERE case_id=#{caseId} AND archived_at=0
+</update>
+<update id="clearEvidence" timeout="5">
+ UPDATE validation_evidence SET input_json=NULL,result_json=NULL,context_json=NULL,execution_error=NULL WHERE case_id=#{caseId}
+</update>
+<update id="clearChecks" timeout="5">
+ UPDATE validation_check_result SET message=NULL,expected_json=NULL,actual_json=NULL,evidence_json=NULL WHERE case_id=#{caseId}
+</update>
+<select id="overdueCases" timeout="5" resultType="io.reconcile.store.entity.CaseRecord">
+ SELECT * FROM validation_case WHERE status='WAIT' AND deadline_at &lt;= #{before}
+ AND (deadline_at &gt; #{afterAt} OR (deadline_at=#{afterAt} AND case_id &gt; #{afterId}))
+ ORDER BY deadline_at,case_id LIMIT #{limit}
+</select>
+<select id="overdueTasks" timeout="5" resultType="io.reconcile.store.entity.StorageRows$TaskRow">
+ SELECT task_id,case_id,deadline_at FROM validation_task WHERE status='WAIT' AND deadline_at &lt;= #{before}
+ AND (deadline_at &gt; #{afterAt} OR (deadline_at=#{afterAt} AND task_id &gt; #{afterId}))
+ ORDER BY deadline_at,task_id LIMIT #{limit}
+</select>
+</mapper>

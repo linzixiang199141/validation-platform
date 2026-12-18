@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1287.6499999999999 590" width="1287.6499999999999" height="590" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="B" x1="84.025" y1="70" x2="84.025" y2="560" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="S" x1="252.823" y1="70" x2="252.823" y2="560" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="T" x1="485.7175" y1="70" x2="485.7175" y2="560" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="A" x1="727.5039999999999" y1="70" x2="727.5039999999999" y2="560" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="D" x1="905.194" y1="70" x2="905.194" y2="560" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="W" x1="1068.4344999999998" y1="70" x2="1068.4344999999998" y2="560" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="C" x1="1217.6499999999999" y1="70" x2="1217.6499999999999" y2="560" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="B" data-to="S" data-label="采集业务输入、真实结果、关联字段" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="84.025" y1="90" x2="252.823" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="168.424" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">采集业务输入、真实结果、关联字段</text>
+</g>
+<g class="message" data-from="S" data-to="T" data-label="携带固定身份、eventId上报" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="252.823" y1="130" x2="485.7175" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="369.27025" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">携带固定身份、eventId上报</text>
+</g>
+<g class="message" data-from="T" data-to="A" data-label="HTTP令牌或消息／RPC签名" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="485.7175" y1="170" x2="727.5039999999999" y2="170" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="606.6107499999999" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP令牌或消息／RPC签名</text>
+</g>
+<g class="message" data-from="A" data-to="A" data-label="解析可信tenantId、校验应用、限流" data-line-style="solid" data-arrow-head="filled" data-self="true">
+  <polyline points="727.5039999999999,210 757.5039999999999,210 757.5039999999999,230 727.5039999999999,230" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="765.5039999999999" y="220" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">解析可信tenantId、校验应用、限流</text>
+</g>
+<g class="message" data-from="A" data-to="D" data-label="持久化采集数据与待执行任务" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="727.5039999999999" y1="280" x2="905.194" y2="280" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="816.3489999999999" y="270" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">持久化采集数据与待执行任务</text>
+</g>
+<g class="message" data-from="D" data-to="S" data-label="HTTP／RPC返回平台接收回执" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="905.194" y1="320" x2="252.823" y2="320" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="579.0085" y="310" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">HTTP／RPC返回平台接收回执</text>
+</g>
+<g class="message" data-from="D" data-to="W" data-label="数据齐全触发比对／到期检查" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="905.194" y1="360" x2="1068.4344999999998" y2="360" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="986.8142499999999" y="350" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">数据齐全触发比对／到期检查</text>
+</g>
+<g class="message" data-from="W" data-to="D" data-label="写入规则结果、差异及统计数据" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="1068.4344999999998" y1="400" x2="905.194" y2="400" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="986.8142499999999" y="390" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">写入规则结果、差异及统计数据</text>
+</g>
+<g class="message" data-from="C" data-to="A" data-label="携带租户管理员身份查询" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="1217.6499999999999" y1="440" x2="727.5039999999999" y2="440" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="972.5769999999999" y="430" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">携带租户管理员身份查询</text>
+</g>
+<g class="message" data-from="A" data-to="D" data-label="只查询身份所属租户" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="727.5039999999999" y1="480" x2="905.194" y2="480" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="816.3489999999999" y="470" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">只查询身份所属租户</text>
+</g>
+<g class="message" data-from="D" data-to="C" data-label="场景配置、结果、异常分析" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="905.194" y1="520" x2="1217.6499999999999" y2="520" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="1061.422" y="510" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">场景配置、结果、异常分析</text>
+</g>
+<g class="actor" data-id="B" data-label="业务采集点" data-type="participant">
+  <rect x="30.000000000000007" y="30" width="108.05" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="84.025" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">业务采集点</text>
+</g>
+<g class="actor" data-id="S" data-label="SDK与发送线程池" data-type="participant">
+  <rect x="178.05" y="30" width="149.546" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="252.823" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">SDK与发送线程池</text>
+</g>
+<g class="actor" data-id="T" data-label="HTTP／Feign／RPC／RocketMQ" data-type="participant">
+  <rect x="367.596" y="30" width="236.24299999999997" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="485.7175" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">HTTP／Feign／RPC／RocketMQ</text>
+</g>
+<g class="actor" data-id="A" data-label="平台认证与租户授权" data-type="participant">
+  <rect x="643.8389999999999" y="30" width="167.32999999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="727.5039999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">平台认证与租户授权</text>
+</g>
+<g class="actor" data-id="D" data-label="租户数据库" data-type="participant">
+  <rect x="851.169" y="30" width="108.05" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="905.194" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">租户数据库</text>
+</g>
+<g class="actor" data-id="W" data-label="租户比对Worker" data-type="participant">
+  <rect x="999.2189999999998" y="30" width="138.43099999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1068.4344999999998" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">租户比对Worker</text>
+</g>
+<g class="actor" data-id="C" data-label="工作台" data-type="participant">
+  <rect x="1177.6499999999999" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1217.6499999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">工作台</text>
+</g>
+</svg>

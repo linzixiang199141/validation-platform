@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant B as 业务系统
+    participant P as 对账平台
+    participant M as 内存指标与通用适配层
+    participant PR as Prometheus
+    participant G as Grafana
+    participant A as Alertmanager
+    participant S as SkyWalking Agent
+    participant O as OAP与SkyWalking UI
+    B->>P: HTTP/RPC/RocketMQ上报数据
+    P->>P: 幂等入库、规则执行、提交结果
+    P->>M: 记录次数、耗时、重试与已提交结果变更
+    PR->>M: 携带独立凭据抓取 /internal/prometheus
+    M-->>PR: 进程内运行指标
+    G->>PR: 查询运行看板
+    PR->>A: 规则命中，进入分组与抑制流程
+    M->>S: 同一次打点交给官方Meter适配器
+    S->>O: Agent周期异步发送
+    O->>O: MAL聚合、看板、告警规则

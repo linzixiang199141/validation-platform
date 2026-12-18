@@ -1,0 +1,204 @@
+{
+  "plan": {
+    "appId": "trade-source",
+    "sceneId": "LIMIT_CHECK",
+    "planId": "limit-quality",
+    "validationType": "PAIR_COMPARE",
+    "sources": {},
+    "evidenceTimeoutMs": 30000,
+    "executors": {
+      "platform": {
+        "executorRef": "platform",
+        "principal": "platform",
+        "type": "BUILTIN",
+        "timeoutMs": 5000
+      }
+    },
+    "checks": [
+      {
+        "checkId": "OLD_NEW_EQUAL",
+        "mode": "FIELD_COMPARE",
+        "executorRef": "platform",
+        "validatorId": "BUILTIN",
+        "required": true,
+        "params": {
+          "left": {
+            "path": "/results/CANDIDATE/result/allowed"
+          },
+          "right": {
+            "path": "/results/BASELINE/result/allowed"
+          },
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "checkId": "TIMES_CORRECT",
+        "mode": "FIELD_COMPARE",
+        "executorRef": "platform",
+        "validatorId": "BUILTIN",
+        "required": true,
+        "params": {
+          "left": {
+            "path": "/results/CANDIDATE/result/timesAllowed"
+          },
+          "right": {
+            "op": "LTE",
+            "args": [
+              {
+                "op": "ADD",
+                "args": [
+                  {
+                    "path": "/results/CANDIDATE/evidence/usedTimes"
+                  },
+                  {
+                    "path": "/results/CANDIDATE/evidence/requestedTimes"
+                  }
+                ]
+              },
+              {
+                "path": "/results/CANDIDATE/evidence/limitTimes"
+              }
+            ]
+          },
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "checkId": "AMOUNT_CORRECT",
+        "mode": "FIELD_COMPARE",
+        "executorRef": "platform",
+        "validatorId": "BUILTIN",
+        "required": true,
+        "params": {
+          "left": {
+            "path": "/results/CANDIDATE/result/amountAllowed"
+          },
+          "right": {
+            "op": "LTE",
+            "args": [
+              {
+                "op": "ADD",
+                "args": [
+                  {
+                    "path": "/results/CANDIDATE/evidence/usedAmount",
+                    "transform": "DECIMAL"
+                  },
+                  {
+                    "path": "/results/CANDIDATE/evidence/requestedAmount",
+                    "transform": "DECIMAL"
+                  }
+                ]
+              },
+              {
+                "path": "/results/CANDIDATE/evidence/limitAmount",
+                "transform": "DECIMAL"
+              }
+            ]
+          },
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "checkId": "FINAL_DECISION",
+        "mode": "FIELD_COMPARE",
+        "executorRef": "platform",
+        "validatorId": "BUILTIN",
+        "required": true,
+        "params": {
+          "left": {
+            "path": "/results/CANDIDATE/result/allowed"
+          },
+          "right": {
+            "op": "AND",
+            "args": [
+              {
+                "path": "/results/CANDIDATE/result/timesAllowed"
+              },
+              {
+                "path": "/results/CANDIDATE/result/amountAllowed"
+              }
+            ]
+          },
+          "operator": "EQUAL"
+        }
+      }
+    ]
+  },
+  "runId": "default",
+  "stage": "CALCULATION",
+  "sampleRate": 0.1,
+  "correlationMode": "RULE",
+  "scopeMethod": "",
+  "sharedContextProvided": false,
+  "queueCapacity": 1024,
+  "sendAttempts": 3,
+  "points": [
+    {
+      "principal": "trade-source",
+      "method": "",
+      "timing": "RETURN",
+      "binding": {
+        "bindingId": "limit-old",
+        "side": "BASELINE",
+        "resultPath": "/result",
+        "contextPath": "/args/0",
+        "keyPaths": {
+          "requestId": "/args/0/requestId"
+        },
+        "keyTransforms": {}
+      },
+      "sample": {
+        "args": [
+          {
+            "requestId": "LIMIT-1001",
+            "usedTimes": 4,
+            "requestedTimes": 1,
+            "limitTimes": 5,
+            "usedAmount": "800.00",
+            "requestedAmount": "200.00",
+            "limitAmount": "1000.00"
+          }
+        ],
+        "result": {
+          "allowed": true
+        },
+        "context": {}
+      }
+    },
+    {
+      "principal": "trade-source",
+      "method": "",
+      "timing": "RETURN",
+      "binding": {
+        "bindingId": "limit-new",
+        "side": "CANDIDATE",
+        "resultPath": "/result",
+        "contextPath": "/args/0",
+        "keyPaths": {
+          "requestId": "/args/0/requestId"
+        },
+        "keyTransforms": {}
+      },
+      "sample": {
+        "args": [
+          {
+            "requestId": "LIMIT-1001",
+            "usedTimes": 4,
+            "requestedTimes": 1,
+            "limitTimes": 5,
+            "usedAmount": "800.00",
+            "requestedAmount": "200.00",
+            "limitAmount": "1000.00"
+          }
+        ],
+        "result": {
+          "allowed": true,
+          "timesAllowed": true,
+          "amountAllowed": true
+        },
+        "context": {}
+      }
+    }
+  ],
+  "fixtures": []
+}

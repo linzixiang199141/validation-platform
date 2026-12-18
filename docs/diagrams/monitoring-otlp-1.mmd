@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant B as 对账处理线程
+    participant M as 内存指标
+    participant E as 后台发送器
+    participant R as Prometheus 或 Collector
+    B->>M: 更新次数与耗时
+    Note over B,M: 不等待监控网络请求
+    loop 按 interval 定时执行
+        E->>M: 采集累计快照
+        M-->>E: 指标与心跳
+        E->>R: OTLP/HTTP 推送
+        R-->>E: 成功或失败响应
+    end

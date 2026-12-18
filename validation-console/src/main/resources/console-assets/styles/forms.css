@@ -1,0 +1,112 @@
+/* 表单、按钮和操作区域 */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  border: 1px solid #d7dfeb;
+  border-radius: 7px;
+  padding: 8px 13px;
+  background: white;
+  color: #33445f;
+  cursor: pointer;
+}
+button:hover {
+  border-color: #436ee9;
+  color: #254ecd;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.primary,
+#connect {
+  background: #315fe5;
+  color: white;
+  border-color: #315fe5;
+}
+button.danger {
+  color: #bf3d42;
+}
+button.secondary {
+  background: transparent;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #d5ddeb;
+  border-radius: 6px;
+  background: white;
+  padding: 8px 10px;
+  color: #18253c;
+}
+textarea {
+  font:
+    12px/1.7 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  resize: vertical;
+  min-height: 100px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #afc3ff;
+  outline-offset: 1px;
+}
+input[type="checkbox"] {
+  width: auto;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.field > span {
+  font-size: 12px;
+  color: #617087;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.compact {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.checkline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+.file-label {
+  display: inline-block;
+}
+.file-label input {
+  max-width: 240px;
+  font-size: 12px;
+}
+fieldset {
+  border: 1px solid #e4eaf3;
+  border-radius: 7px;
+  margin: 10px 0;
+  padding: 12px;
+}
+legend {
+  color: #73839b;
+  font-size: 12px;
+}

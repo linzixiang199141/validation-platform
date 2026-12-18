@@ -1,0 +1,82 @@
+# Apache SkyWalking OAP 10.1.0 MAL 配置；文件名 reconcile-platform（不含扩展名）加入活动列表。
+# 输入来自官方 Micrometer toolkit 9.3.0；Counter 无 Prometheus _total，Timer 单位毫秒。
+expSuffix: instance(['service'], ['instance'], Layer.GENERAL)
+metricPrefix: meter
+metricsRules:
+  - name: reconcile_operations
+    exp: reconcile_platform_operations.increase("PT1M").sum(['service', 'instance', 'operation', 'outcome'])
+  - name: reconcile_inflight
+    exp: reconcile_platform_inflight.sum(['service', 'instance', 'operation'])
+  - name: reconcile_duration_count
+    exp: reconcile_platform_operation_duration_count.increase("PT1M").sum(['service', 'instance', 'operation'])
+  - name: reconcile_duration_ms
+    exp: reconcile_platform_operation_duration_sum.increase("PT1M").sum(['service', 'instance', 'operation'])
+  - name: reconcile_work
+    exp: reconcile_platform_work.increase("PT1M").sum(['service', 'instance', 'event'])
+  - name: reconcile_result_changes
+    exp: reconcile_platform_result_changes.increase("PT1M").sum(['service', 'instance', 'status'])
+  - name: reconcile_tenant_rejections
+    exp: reconcile_platform_tenant_rejections.increase("PT1M").sum(['service', 'instance', 'tenant'])
+  # 告警专用标量：去除业务标签，保留 service/instance 身份。
+  - name: reconcile_evidence_errors
+    exp: reconcile_platform_operations.tagEqual('operation', 'EVIDENCE').tagEqual('outcome', 'ERROR').increase("PT1M").sum(['service', 'instance'])
+  - name: reconcile_dead_work
+    exp: reconcile_platform_work.tagMatch('event', 'DISPATCH_DEAD|DEADLINE_DEAD|MQ_SEND_DEAD|NOTIFICATION_DEAD').increase("PT1M").sum(['service', 'instance'])
+  - name: reconcile_message_retries
+    exp: reconcile_platform_work.tagMatch('event', 'MQ_SEND_RETRY|MQ_CONSUME_RETRY').increase("PT1M").sum(['service', 'instance'])
+  - name: reconcile_business_case_created
+    exp: reconcile_business_case_created.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_evidence_accepted
+    exp: reconcile_business_evidence_accepted.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_evidence_late
+    exp: reconcile_business_evidence_late.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_evidence_execution_error
+    exp: reconcile_business_evidence_execution_error.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_case_ready
+    exp: reconcile_business_case_ready.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_case_ready_late
+    exp: reconcile_business_case_ready_late.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_case_timeout
+    exp: reconcile_business_case_timeout.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_missing_sides
+    exp: reconcile_business_missing_sides.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_case_late_recovery
+    exp: reconcile_business_case_late_recovery.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_task_created
+    exp: reconcile_business_task_created.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_task_reported
+    exp: reconcile_business_task_reported.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_task_timeout
+    exp: reconcile_business_task_timeout.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_task_report_late
+    exp: reconcile_business_task_report_late.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_task_late_recovery
+    exp: reconcile_business_task_late_recovery.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_finding_created
+    exp: reconcile_business_finding_created.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_finding_reopened
+    exp: reconcile_business_finding_reopened.increase("PT1M").sum(['service', 'instance', 'validation_type'])
+  - name: reconcile_business_case_completed
+    exp: reconcile_business_case_completed.increase("PT1M").sum(['service', 'instance', 'validation_type', 'status'])
+  - name: reconcile_business_check_results
+    exp: reconcile_business_check_results.increase("PT1M").sum(['service', 'instance', 'validation_type', 'executor_type', 'status', 'required'])
+  - name: reconcile_business_rule_timeouts
+    exp: reconcile_business_rule_timeouts.increase("PT1M").sum(['service', 'instance', 'validation_type', 'cause'])
+  - name: reconcile_business_finding_handled
+    exp: reconcile_business_finding_handled.increase("PT1M").sum(['service', 'instance', 'resolution'])
+  - name: reconcile_business_stage_duration_count
+    exp: reconcile_business_stage_duration_count.increase("PT1M").sum(['service', 'instance', 'validation_type', 'phase'])
+  - name: reconcile_business_stage_duration_ms
+    exp: reconcile_business_stage_duration_sum.increase("PT1M").sum(['service', 'instance', 'validation_type', 'phase'])
+  - name: reconcile_business_rule_execution_count
+    exp: reconcile_business_rule_execution_count.increase("PT1M").sum(['service', 'instance', 'executor_type'])
+  - name: reconcile_business_rule_execution_ms
+    exp: reconcile_business_rule_execution_sum.increase("PT1M").sum(['service', 'instance', 'executor_type'])
+  - name: reconcile_business_case_timeout_all
+    exp: reconcile_business_case_timeout.increase("PT1M").sum(['service', 'instance'])
+  - name: reconcile_business_task_timeout_all
+    exp: reconcile_business_task_timeout.increase("PT1M").sum(['service', 'instance'])
+  - name: reconcile_business_rule_timeouts_all
+    exp: reconcile_business_rule_timeouts.increase("PT1M").sum(['service', 'instance'])
+  - name: reconcile_business_differences_all
+    exp: reconcile_business_case_completed.tagEqual('status', 'DIFF').increase("PT1M").sum(['service', 'instance'])

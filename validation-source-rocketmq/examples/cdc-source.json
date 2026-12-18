@@ -1,0 +1,36 @@
+{
+  "format": "DEBEZIUM_MYSQL",
+  "sourceNamespace": "limit-db-source",
+  "topic": "limit-cdc-events",
+  "consumerGroup": "reconcile-limit-candidate",
+  "maxMessageBytes": 1048576,
+  "consumerThreads": 2,
+  "maxReconsumeTimes": 16,
+  "binding": {
+    "bindingId": "limit-source",
+    "appId": "trade-source",
+    "sceneId": "LIMIT_CHECK",
+    "planId": "limit-config",
+    "runId": "default",
+    "side": "CANDIDATE",
+    "stage": "COMMITTED",
+    "correlationMode": "RULE",
+    "keyPaths": {
+      "operation": "/args/0/record/bizRequestNo",
+      "item": "/args/0/record/ruleCode"
+    },
+    "keyTransforms": {
+      "operation": "STRING",
+      "item": "STRING"
+    },
+    "resultPath": "/result",
+    "contextPath": "/context",
+    "sampleRate": 1
+  },
+  "database": "trade",
+  "table": "limit_decision",
+  "operations": [
+    "c",
+    "u"
+  ]
+}

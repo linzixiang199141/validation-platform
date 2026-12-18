@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant I as 平台接收入口
+    participant D as 租户数据库
+    participant S as 内部调度发送器
+    participant M as RocketMQ
+    participant W as 平台Worker
+    I->>D: 同事务保存证据、任务和待发登记
+    D-->>I: 提交成功
+    S->>D: 有界领取待发工作
+    S->>M: 普通执行消息或到期定时消息
+    M->>W: 投递执行或到期检查
+    W->>D: 按caseId或taskId读取，复核状态与截止时间
+    W->>D: 幂等保存结果或缺边认定
+    W-->>M: 持久化成功后确认；失败请求重投

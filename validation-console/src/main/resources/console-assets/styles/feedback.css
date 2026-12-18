@@ -1,0 +1,65 @@
+/* 状态反馈、提示与空态 */
+.callout {
+  background: #f0f5ff;
+  border-left: 3px solid #587fea;
+  padding: 12px 15px;
+  border-radius: 4px;
+  margin: 12px 0;
+  color: #496080;
+}
+.error {
+  background: #fff0f0;
+  color: #b13e42;
+  border-color: #d35a5e;
+}
+.warn {
+  background: #fff8e9;
+  color: #94702a;
+  border-color: #d2a540;
+}
+.success {
+  background: #edf9f3;
+  color: #227851;
+  border-color: #37a572;
+}
+.status {
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 3px 7px;
+  background: #eef2f8;
+  font-weight: 650;
+}
+.status.PASS {
+  color: #23714e;
+  background: #eaf7ef;
+}
+.status.FAIL,
+.status.ERROR {
+  color: #ae373b;
+  background: #fdeced;
+}
+.status.UNCOMPARABLE,
+.status.SKIP {
+  color: #8e6a22;
+  background: #fff5dd;
+}
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: #8390a5;
+}
+#notice:empty {
+  display: none;
+}
+#toast {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  max-width: 600px;
+  background: #1e304d;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 9px;
+  z-index: 20;
+  box-shadow: 0 5px 25px #0002;
+}

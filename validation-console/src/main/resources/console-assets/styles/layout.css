@@ -1,0 +1,142 @@
+/* 页面框架、面板与网格布局 */
+.topbar {
+  height: 74px;
+  background: #15233d;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 28px;
+}
+.brand {
+  font-size: 21px;
+  display: flex;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.topnote {
+  color: #a8bad6;
+  font-size: 12px;
+}
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+  font-size: 12px;
+}
+.auth input {
+  width: 220px;
+  background: #233553;
+  color: white;
+  border-color: #455575;
+}
+.auth label {
+  white-space: nowrap;
+}
+#connection {
+  color: #b9c8e0;
+  min-width: 45px;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: calc(100vh - 74px);
+}
+.sidebar {
+  background: white;
+  border-right: 1px solid #e3e9f1;
+  padding: 30px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #8a97ab;
+  text-transform: uppercase;
+}
+nav {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+}
+nav button {
+  text-align: left;
+  padding: 13px;
+  border: 0;
+}
+nav button.active {
+  color: #2855d0;
+  background: #edf2ff;
+  font-weight: 600;
+}
+.side-note {
+  font-size: 12px;
+  color: #8a97ab;
+  border-top: 1px solid #edf0f6;
+  margin: 12px 0;
+  padding-top: 18px;
+}
+main {
+  padding: 30px 36px;
+  max-width: 1650px;
+  width: 100%;
+  min-width: 0;
+}
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.badge {
+  font-size: 12px;
+  color: #3159b7;
+  background: #e9effd;
+  border: 1px solid #dce6fc;
+  border-radius: 20px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+.panel {
+  background: white;
+  border: 1px solid #e0e6ef;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 10px #1d345503;
+}
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.full {
+  grid-column: 1/-1;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.overflow {
+  overflow: auto;
+}
+
+.docs-link { display:block; padding:10px 12px; border:1px solid #dce5f2; border-radius:6px; color:#245bd4; text-decoration:none; }

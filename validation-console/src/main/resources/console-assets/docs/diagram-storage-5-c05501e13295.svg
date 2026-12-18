@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1546.8059999999998 495.69999999999993" width="1546.8059999999998" height="495.69999999999993" style="--bg:#ffffff;--fg:#25334a;--line:#8190a5;--accent:#245bd4;--muted:#4c5d75;background:var(--bg)">
+<style>
+  500;600;700&amp;display=swap');
+  text { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="CASE" data-to="PLAN" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="plan_key" points="175.316,229.54999999999998 455.9619999999999,229.54999999999998 455.9619999999999,90.89999999999998 559.4309999999998,90.89999999999992" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PLAN" data-to="SRC" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="plan_key" points="671.0349999999999,84.74999999999994 986.906,84.74999999999994 986.906,58.44999999999999 1089.397,58.44999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PLAN" data-to="BIND" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="plan_key" points="671.0349999999999,97.04999999999993 717.1719999999999,97.04999999999993 717.1719999999999,123.34999999999997 822.2389999999999,123.34999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BIND" data-to="RULE" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="rule_id" points="964.9649999999999,117.19999999999999 1298.504,117.19999999999999 1298.504,94.97499999999997 1365.418,94.97499999999997 1365.418,239.77499999999998 1377.418,239.77499999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BIND" data-to="EXE" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="plan_key + executor_ref" points="964.9649999999999,129.49999999999997 1009.5039999999999,129.49999999999997 1009.5039999999999,151.72499999999997 1181.649,151.72499999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CASE" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="case_id" points="175.316,235.7 699.6439999999999,235.7 699.6439999999999,194.67499999999998 1156.908,194.67499999999998 1156.908,268.15 1181.649,268.15" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CASE" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="case_id" points="175.316,241.84999999999997 822.2389999999999,241.84999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="T" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="task_id" points="953.1089999999999,241.84999999999997 1042.282,241.85 1042.282,333.04999999999995 1089.397,333.04999999999995" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="RULE" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="rule_id" points="1273.619,339.2 1365.418,339.2 1365.418,252.075 1377.418,252.075" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CASE" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="case_id" points="175.316,247.99999999999997 441.6279999999998,247.99999999999997 441.6279999999998,306.75 559.4309999999998,306.75" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="FH" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="case_id" points="703.6389999999998,306.75 822.2389999999999,306.75" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CASE" data-to="O" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="case_id" points="175.316,254.14999999999998 187.316,254.14999999999998 187.316,404.1 294.98199999999997,404.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="O" data-to="OE" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="outcome_id" points="449.56399999999996,397.95 564.9799999999999,397.95 564.9799999999999,371.65 688.0899999999999,371.65" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OE" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="case_id + side" points="904.9159999999999,371.65 1054.282,371.65 1054.282,280.45 1181.649,280.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="O" data-to="OT" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="outcome_id" points="449.56399999999996,410.25 485.56399999999996,410.25 485.56399999999996,436.54999999999995 608.674,436.55" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="OT" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="task_id，按当时状态决定是否加载报告" points="795.8599999999999,436.55 1066.282,436.54999999999995 1066.282,345.34999999999997 1089.397,345.34999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="CASE" data-to="PLAN" data-label="plan_key">
+  <rect x="463.9619999999999" y="74.89999999999998" width="61.606" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="494.7649999999999" y="90.04999999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">plan_key</text>
+</g>
+<g class="edge-label" data-from="PLAN" data-to="SRC" data-label="plan_key">
+  <rect x="994.9060000000001" y="42.44999999999999" width="61.606" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1025.709" y="57.59999999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">plan_key</text>
+</g>
+<g class="edge-label" data-from="PLAN" data-to="BIND" data-label="plan_key">
+  <rect x="725.1719999999999" y="107.34999999999997" width="61.606" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="755.9749999999999" y="122.49999999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">plan_key</text>
+</g>
+<g class="edge-label" data-from="BIND" data-to="RULE" data-label="rule_id">
+  <rect x="1306.504" y="78.97499999999997" width="50.91400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1331.961" y="94.12499999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">rule_id</text>
+</g>
+<g class="edge-label" data-from="BIND" data-to="EXE" data-label="plan_key + executor_ref">
+  <rect x="1017.5039999999999" y="135.72499999999997" width="132.886" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1083.947" y="150.87499999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">plan_key + executor_ref</text>
+</g>
+<g class="edge-label" data-from="CASE" data-to="E" data-label="case_id">
+  <rect x="1093.242" y="178.67499999999998" width="55.666000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1121.075" y="193.825" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">case_id</text>
+</g>
+<g class="edge-label" data-from="CASE" data-to="T" data-label="case_id">
+  <rect x="707.6439999999999" y="225.85" width="55.666000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="735.4769999999999" y="241" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">case_id</text>
+</g>
+<g class="edge-label" data-from="T" data-to="R" data-label="task_id">
+  <rect x="982.18" y="225.85" width="52.102000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1008.231" y="241" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">task_id</text>
+</g>
+<g class="edge-label" data-from="R" data-to="RULE" data-label="rule_id">
+  <rect x="1306.504" y="323.2" width="50.91400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1331.961" y="338.34999999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">rule_id</text>
+</g>
+<g class="edge-label" data-from="CASE" data-to="F" data-label="case_id">
+  <rect x="449.6279999999998" y="290.75" width="55.666000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="477.46099999999984" y="305.9" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">case_id</text>
+</g>
+<g class="edge-label" data-from="F" data-to="FH" data-label="case_id">
+  <rect x="737.5019999999998" y="290.75" width="55.666000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="765.3349999999998" y="305.9" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">case_id</text>
+</g>
+<g class="edge-label" data-from="CASE" data-to="O" data-label="case_id">
+  <rect x="195.316" y="388.1" width="55.666000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="223.149" y="403.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">case_id</text>
+</g>
+<g class="edge-label" data-from="O" data-to="OE" data-label="outcome_id">
+  <rect x="572.9799999999999" y="355.65" width="71.11" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="608.5349999999999" y="370.79999999999995" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">outcome_id</text>
+</g>
+<g class="edge-label" data-from="OE" data-to="E" data-label="case_id + side">
+  <rect x="948.9159999999999" y="355.65" width="85.36600000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="991.5989999999999" y="370.79999999999995" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">case_id + side</text>
+</g>
+<g class="edge-label" data-from="O" data-to="OT" data-label="outcome_id">
+  <rect x="493.5639999999999" y="420.54999999999995" width="71.11" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="529.1189999999999" y="435.69999999999993" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">outcome_id</text>
+</g>
+<g class="edge-label" data-from="OT" data-to="R" data-label="task_id，按当时状态决定是否加载报告">
+  <rect x="839.8599999999999" y="420.54999999999995" width="218.422" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="949.0709999999999" y="435.69999999999993" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">task_id，按当时状态决定是否加载报告</text>
+</g>
+<g class="node" data-id="CASE" data-label="validation_case" data-shape="rectangle">
+  <rect x="40" y="223.39999999999998" width="135.316" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="107.658" y="241.84999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_case</text>
+</g>
+<g class="node" data-id="PLAN" data-label="scene_plan" data-shape="rectangle">
+  <rect x="559.4309999999998" y="72.44999999999993" width="111.604" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="615.2329999999998" y="90.89999999999993" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">scene_plan</text>
+</g>
+<g class="node" data-id="SRC" data-label="scene_plan_source" data-shape="rectangle">
+  <rect x="1089.397" y="40" width="161.99200000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1170.393" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">scene_plan_source</text>
+</g>
+<g class="node" data-id="BIND" data-label="scene_plan_rule" data-shape="rectangle">
+  <rect x="822.2389999999999" y="104.89999999999998" width="142.726" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="893.6019999999999" y="123.34999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">scene_plan_rule</text>
+</g>
+<g class="node" data-id="RULE" data-label="validation_rule" data-shape="rectangle">
+  <rect x="1377.418" y="227.47499999999997" width="129.38800000000003" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1442.1119999999999" y="245.92499999999995" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_rule</text>
+</g>
+<g class="node" data-id="EXE" data-label="validation_executor" data-shape="rectangle">
+  <rect x="1181.649" y="133.27499999999998" width="159.02800000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1261.163" y="151.72499999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_executor</text>
+</g>
+<g class="node" data-id="E" data-label="validation_evidence" data-shape="rectangle">
+  <rect x="1181.649" y="255.84999999999997" width="160.51" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1261.904" y="274.29999999999995" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_evidence</text>
+</g>
+<g class="node" data-id="T" data-label="validation_task" data-shape="rectangle">
+  <rect x="822.2389999999999" y="223.39999999999998" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="887.674" y="241.84999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_task</text>
+</g>
+<g class="node" data-id="R" data-label="validation_check_result" data-shape="rectangle">
+  <rect x="1089.397" y="320.75" width="184.22199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1181.5079999999998" y="339.2" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_check_result</text>
+</g>
+<g class="node" data-id="F" data-label="validation_finding" data-shape="rectangle">
+  <rect x="559.4309999999998" y="288.29999999999995" width="144.20800000000003" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="631.5349999999999" y="306.74999999999994" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_finding</text>
+</g>
+<g class="node" data-id="FH" data-label="validation_finding_history" data-shape="rectangle">
+  <rect x="822.2389999999999" y="288.29999999999995" width="193.114" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="918.7959999999999" y="306.74999999999994" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_finding_history</text>
+</g>
+<g class="node" data-id="O" data-label="validation_outcome" data-shape="rectangle">
+  <rect x="294.98199999999997" y="385.65" width="154.582" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="372.27299999999997" y="404.09999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_outcome</text>
+</g>
+<g class="node" data-id="OE" data-label="validation_outcome_evidence" data-shape="rectangle">
+  <rect x="688.0899999999999" y="353.2" width="216.826" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="796.5029999999999" y="371.65" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_outcome_evidence</text>
+</g>
+<g class="node" data-id="OT" data-label="validation_outcome_task" data-shape="rectangle">
+  <rect x="608.674" y="418.1" width="187.18599999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="702.2669999999999" y="436.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">validation_outcome_task</text>
+</g>
+</svg>

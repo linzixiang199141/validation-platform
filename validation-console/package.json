@@ -1,0 +1,13 @@
+{
+  "name": "validation-console",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "python3 ../scripts/build-docs.py --check && node scripts/check-modules.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "diagram": "node scripts/render-mermaid.mjs"
+  },
+  "devDependencies": {
+    "beautiful-mermaid": "1.1.3"
+  }
+}

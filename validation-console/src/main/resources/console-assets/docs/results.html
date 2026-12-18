@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结果、异常与看板 · 对账平台文档</title><link rel="stylesheet" href="docs.css"><script type="module" src="docs.js"></script></head><body><a class="skip" href="#content">跳到正文</a><header><a class="brand" href="index.html">◈ 文档中心</a><span>实时对账平台</span><a href="/studio-vue/" target="_blank" rel="noopener">打开工作台 ↗</a></header><div class="layout"><aside><section class="doc-search" aria-label="搜索文档"><label for="doc-query">搜索文档</label><input id="doc-query" type="search" placeholder="如 Spring、缺边、RocketMQ" autocomplete="off" aria-controls="search-results"><p id="search-status" role="status"></p><div id="search-results" hidden></div></section><nav aria-label="文档导航"><a href="index.html">文档首页</a><a href="quickstart.html">首次使用：快速开始</a><p class="nav-caption">使用指南</p><details class="module-nav"><summary>开始使用</summary><a href="index.html">文档首页</a><a href="quickstart.html">快速开始</a><a href="scenarios.html">选择验证场景</a><a href="concepts.html">核心概念</a></details><details class="module-nav"><summary>配置场景与规则</summary><a href="workbench.html">工作台操作</a><a href="configuration.html">管理与发布配置</a><a href="rules.html">规则配置与执行</a><a href="expressions.html">嵌套与集合规则</a></details><details class="module-nav"><summary>接入业务应用</summary><a href="onboarding.html">业务接入总流程</a><a href="low-intrusion.html">低侵入数据采集</a><a href="sdk.html">Java SDK 详解</a><a href="quick-onboarding.html">向导与统一客户端</a><a href="cross-language.html">Python / Go 接入</a><a href="reporting-modules.html">按模块选择上报通道</a><a href="rocketmq.html">RocketMQ 上报</a><a href="cross-language-rpc.html">Python / Go RPC</a><a href="correlation.html">关联与上下文传递</a><a href="discovery.html">直连与注册发现</a><a href="cross-language-discovery.html">Python / Go 注册发现</a><a href="client-delivery.html">客户端可靠性边界</a><a href="file-buffer.html">文件缓冲与异步补传</a></details><details class="module-nav" open><summary>查询结果与排查</summary><a aria-current="page" href="results.html">结果、异常与看板</a><a href="reporting-contract.html">事件协议与联调</a><a href="faq.html">常见问题</a></details><details class="module-nav"><summary>部署与运维</summary><a href="deployment.html">部署与运行</a><a href="local-mysql.html">本地 MySQL</a><a href="transports-tenancy.html">协议入口与租户配置</a><a href="monitoring.html">运行监控与告警</a><a href="capacity.html">容量与隔离</a><a href="reliability.html">可靠性与能力边界</a><a href="identity-approval.html">身份与审批待接入项</a><a href="work-operations.html">失败任务与补投</a><a href="business-notifications.html">业务异常通知与处理</a><a href="work-scheduling.html">调度与超时扩展</a><a href="data-lifecycle.html">数据生命周期与限速补偿</a></details><details class="module-nav"><summary>架构与开发</summary><a href="architecture.html">整体架构</a><a href="execution.html">比对执行与超时</a><a href="modules.html">模块能力</a><a href="packages.html">代码导航</a><a href="storage.html">存储设计</a><a href="schema.html">数据库字段字典</a><a href="operator-extension.html">算子扩展</a><a href="vue-development.html">Vue 开发</a><a href="console-development.html">原版工作台开发</a><a href="docs-maintenance.html">文档维护</a></details><details class="module-nav"><summary>历史参考</summary><a href="verification-history.html">历史验证记录</a></details><p class="nav-caption">模块配置参考</p><details class="module-nav"><summary>采集组件</summary><a href="module-spring.html">普通 Spring / Spring MVC</a><a href="module-boot.html">Spring Boot starter</a><a href="source-rocketmq.html">业务消息 / CDC 数据源</a></details><details class="module-nav"><summary>跨语言接入</summary><a href="contract.html">语言无关协议</a><a href="sdk-python.html">Python 采集与 HTTP / RPC</a><a href="sdk-go.html">Go 采集与 HTTP</a><a href="sdk-go-rpc.html">Go gRPC / Thrift</a></details><details class="module-nav"><summary>上报客户端</summary><a href="report-http.html">原生 HTTP / 核心 SDK</a><a href="report-http-discovery.html">HTTP 注册发现</a><a href="report-openfeign.html">OpenFeign</a><a href="report-rocketmq.html">RocketMQ</a><a href="report-rpc.html">RPC 公共配置</a><a href="report-dubbo.html">Dubbo</a><a href="report-grpc.html">gRPC</a><a href="report-thrift.html">Thrift</a><a href="report-sofa.html">SOFARPC</a><a href="report-brpc.html">bRPC Java</a><a href="report-tars.html">Tars</a></details><details class="module-nav"><summary>平台服务端</summary><a href="server-http.html">HTTP / OpenFeign 服务端</a><a href="server-rpc.html">RPC 公共入口</a><a href="server-rocketmq.html">RocketMQ 消费与调度</a><a href="server-dubbo.html">Dubbo 服务端</a><a href="server-grpc.html">gRPC 服务端</a><a href="server-thrift.html">Thrift 服务端</a><a href="server-sofa.html">SOFARPC 服务端</a><a href="server-brpc.html">bRPC Java 服务端</a><a href="server-tars.html">Tars 服务端</a><a href="server-distribution.html">发行打包与协议选择</a></details><details class="module-nav"><summary>监控平台</summary><a href="monitoring-api.html">监控通用接口</a><a href="monitoring-prometheus.html">Prometheus / Grafana / Alertmanager</a><a href="monitoring-otlp.html">OTLP 主动推送</a><a href="monitoring-skywalking.html">Apache SkyWalking</a></details><details class="module-nav"><summary>开发与部署参考</summary><a href="module-operators.html">计算算子模块</a><a href="module-console.html">原版工作台模块</a><a href="module-console-vue.html">Vue 工作台模块</a><a href="monitoring-deployment.html">监控部署物料</a><a href="project-overview.html">项目首页</a></details></nav><details open><summary>本页目录</summary><nav aria-label="本页目录"><a class="level-2" href="#一当前可以使用的能力">一、当前可以使用的能力</a><a class="level-2" href="#二数据和页面如何串起来">二、数据和页面如何串起来</a><a class="level-2" href="#三对账结果与异常处理">三、对账结果与异常处理</a><a class="level-2" href="#四看板口径">四、看板口径</a><a class="level-2" href="#五接口与代码">五、接口与代码</a><a class="level-2" href="#六查询边界与权限">六、查询边界与权限</a><a class="level-2" href="#七扩展方案与-todo">七、扩展方案与 TODO</a><a class="level-2" href="#八本地验证">八、本地验证</a><a class="level-2" href="#数据保留与归档">数据保留与归档</a></nav></details></aside><main id="content"><div class="breadcrumb"><a href="index.html">文档中心</a> / 查询结果与排查</div><p class="page-summary">查看证据和规则明细，标记处理并关联修复后的实例。</p><h1 id="对账结果异常分析与基础看板">对账结果、异常分析与基础看板</h1>
+<h2 id="一当前可以使用的能力">一、当前可以使用的能力</h2>
+<p>Vue 控制台地址：<code>http://127.0.0.1:9080/studio-vue</code>。左侧新增“对账结果”“异常分析”“结果看板”。输入平台访问令牌、应用标识和场景标识后查询。可以从已打开的配置场景带入应用/场景，也可以直接输入。发布配置本身不会生成实例，需要真实上报采集数据。</p>
+<div class="table-wrap"><table><thead><tr><th>页面</th><th>当前实现</th><th>数据来源</th></tr></thead><tbody><tr><td>对账结果</td><td>时间、应用、场景、计划、阶段、业务键、结果状态、人工状态、异常规则筛选；游标分页</td><td><code>validation_case</code> + <code>validation_finding</code></td></tr><tr><td>实例详情</td><td>应到/实到侧、各侧输入/结果/上下文、冻结规则、逐规则预期值/实际值、任务状态、截止时间</td><td><code>validation_evidence</code>、<code>scene_plan*</code>、<code>validation_rule</code>、<code>validation_task</code>、<code>validation_check_result</code></td></tr><tr><td>异常分析</td><td>按计划、规则、原因码、规则状态、必选标记统计异常规则数和去重实例数；分组下钻</td><td><code>validation_check_result</code> + 实例、规则绑定</td></tr><tr><td>异常处理</td><td>待处理、符合预期、已修复、已忽略；必填说明，保留操作历史</td><td><code>validation_finding</code>、<code>validation_finding_history</code></td></tr><tr><td>结果看板</td><td>实例量、当前状态分布、校验类型、人工处理状态、差异率、创建时间分段图</td><td>授权范围内的实例当前状态</td></tr></tbody></table></div>
+<p>原版 <code>validation-console</code> 保留。新结果页面位于 <code>validation-console-vue</code>，通过 Spring MVC 接口读取真实数据。轻量演示 <code>PlatformHttpServer</code> 未新增结果分析接口。</p>
+<h2 id="二数据和页面如何串起来">二、数据和页面如何串起来</h2>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-results-1-ba0d90b75211.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-results-1-ba0d90b75211.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart LR
+  A[业务 SDK / RPC / ROCKETMQ 采集] --&gt; B[平台接收证据]
+  B --&gt; E[(validation_evidence)]
+  B --&gt; C[(validation_case)]
+  B --&gt; R[平台执行规则]
+  R --&gt; T[(validation_task / validation_check_result)]
+  R --&gt; C
+  R --&gt; F[(validation_finding)]
+  C --&gt; Q[有权限的场景和时间窗查询]
+  F --&gt; Q
+  T --&gt; Q
+  Q --&gt; L[对账结果列表]
+  Q --&gt; V[结果看板]
+  Q --&gt; N[异常原因分析]
+  N --&gt;|规则和原因下钻| L
+  L --&gt; D[实例详情：各侧数据与实际/预期值]
+  E --&gt; D
+  T --&gt; D
+  D --&gt; H[人工认定与重验关联]
+  H --&gt; F
+  H --&gt; FH[(validation_finding_history)]</code></pre></details>
+<p>看板不用 <code>validation_outcome</code> 的行数作为实例数：同一个实例可能多次产生变更流水，直接计数会重复。<code>MISSING</code> 后迟到恢复为 <code>PASS</code> 时，当前看板显示通过，同时保留异常处理历史。</p>
+<h2 id="三对账结果与异常处理">三、对账结果与异常处理</h2>
+<p>列表按 <code>(created_at, case_id)</code> 降序游标分页，每页默认 50 条、最多 100 条，不做全表总数统计。各侧 JSON 只在打开单条详情后读取。</p>
+<p>详情按计划实际声明的 <code>side</code> 展示：单边只显示 <code>CANDIDATE</code>，双边展示两侧；缺失侧显示“尚未到达”。逐规则展示 <code>expected</code>、<code>actual</code>、<code>reasonCode</code>、<code>message</code> 和诊断证据，没有上报的值不补造。</p>
+<figure class="architecture-figure mermaid-figure"><a href="diagram-results-2-f502282d93f6.svg" target="_blank" rel="noopener" aria-label="查看大图：架构流程图"><img src="diagram-results-2-f502282d93f6.svg" alt="架构流程图" loading="lazy"></a><figcaption>架构流程图 · 点击查看大图，可使用浏览器缩放</figcaption></figure><details><summary>查看图表源码（Mermaid）</summary><div class="code-label">mermaid</div><pre tabindex="0"><code>flowchart TD
+  A[异常列表 / 规则原因组] --&gt; B[打开具体实例]
+  B --&gt; C[查看采集快照与逐规则实际/预期]
+  C --&gt; D{人工处理结论}
+  D --&gt;|待处理 / 符合预期 / 已忽略| E[填写依据并保存]
+  D --&gt;|已修复| F[修复业务或平台规则并重新执行]
+  F --&gt; G[产生另一个 PASS / MATCH 实例]
+  G --&gt; H[填写新实例标识和修复说明]
+  H --&gt; I[服务端校验应用、场景、业务键、阶段一致]
+  I --&gt; E
+  E --&gt; J[写处理状态和追加历史]
+  J --&gt; K[原始实例比对结论仍保留]</code></pre></details>
+<ul><li><code>DIFF</code> 是比对结论；<code>FIXED</code> 是人工处理结论。标记修复不能把原始 <code>DIFF</code> 改成 <code>PASS</code>。</li><li>修复关联要求另一条实例通过，不能引用自身；重验通常更换 <code>runId</code>。</li><li>没有可靠对照或校验规则时，<code>OBSERVED</code> 只表示已经观察，不代表新逻辑质量通过。</li><li>非必选规则失败不一定使实例 <code>DIFF</code>。异常分析保留“必选”列，按规则下钻会显示这些实例。</li><li>缺数、未执行或超时可能没有规则报告，直接从状态卡片进入对应实例，不伪造错误根因。</li></ul>
+<h2 id="四看板口径">四、看板口径</h2>
+<p>所有卡片、分组和图表针对<strong>同一查询时间窗内创建、且当前身份可读取的实例</strong>。时间窗左闭右开，前端本地时间转 epoch 毫秒。统计结果表示本次读取时的最新状态。</p>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>定义</th></tr></thead><tbody><tr><td>实例总数</td><td>去重 <code>case_id</code> 数</td></tr><tr><td>已获得通过或差异结论</td><td><code>MATCH + PASS + DIFF</code></td></tr><tr><td>差异率</td><td><code>DIFF / (MATCH + PASS + DIFF)</code>；分母为零显示“—”</td></tr><tr><td>等待 / 缺数 / 执行异常 / 无法判定</td><td>分别统计 <code>WAIT / MISSING / ERROR / UNCOMPARABLE</code>，不混进差异率分母</td></tr><tr><td>待人工处理</td><td>这些实例中异常记录 <code>resolution=OPEN</code> 的数量；可能包含迟到后恢复通过的历史异常</td></tr><tr><td>仅观察</td><td><code>OBSERVED</code>，不计算为质量通过</td></tr><tr><td>异常规则数</td><td>实际保存的异常规则报告数，包含 <code>FAIL / ERROR / UNCOMPARABLE / SKIP</code></td></tr><tr><td>影响实例数</td><td>每个异常组内对 <code>case_id</code> 去重；各原因组之间不能直接相加当作总异常实例数</td></tr></tbody></table></div>
+<p>时间图将查询范围分为最多 24 段，蓝柱为各段创建的实例数，红柱为其中当前差异数。<strong>这不是历史状态回放</strong>，迟到或后续规则回报会改变较早时间段的当前结果。</p>
+<p>应用、场景、时间窗、计划、阶段、业务键、当前状态、人工状态、异常规则筛选均影响统计分母。异常分析的默认实例列表额外限制“曾产生异常记录”，而顶部原因统计保留整个查询范围，用于发现非必选规则异常。页面明确分别展示口径。</p>
+<h2 id="五接口与代码">五、接口与代码</h2>
+<div class="table-wrap"><table><thead><tr><th>入口</th><th>用途</th><th>实现</th></tr></thead><tbody><tr><td><code>POST /observability/cases</code></td><td>筛选、游标分页</td><td><code>ObservabilityController</code> → <code>ObservabilityService.list</code></td></tr><tr><td><code>POST /observability/detail</code></td><td>实例一致性详情</td><td><code>ObservabilityService.detail</code></td></tr><tr><td><code>POST /observability/overview</code></td><td>看板与异常分组</td><td><code>ObservabilityService.overview</code></td></tr><tr><td><code>POST /findings/handle</code></td><td>人工处理</td><td>复用 <code>ValidationService.handleFinding</code></td></tr></tbody></table></div>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;appId&quot;: &quot;trade-source&quot;,
+  &quot;sceneId&quot;: &quot;LIMIT_CHECK&quot;,
+  &quot;fromAt&quot;: 1795017600000,
+  &quot;toAt&quot;: 1795104000000,
+  &quot;limit&quot;: 50,
+  &quot;status&quot;: &quot;DIFF&quot;
+}</code></pre>
+<p>示例时间仅说明协议，实际查询通过页面选择时间。下一页携带响应返回的 <code>beforeCreatedAt</code> 和 <code>beforeCaseId</code>。<code>planId</code>、<code>stage</code>、<code>matchKey</code>、<code>resolution</code>、<code>checkId</code>、<code>reasonCode</code>、<code>checkStatus</code> 均支持精确筛选；<code>reasonCodeMissing=true</code> 查询未提供原因码的异常，与 <code>reasonCode</code> 互斥。</p>
+<p>详情请求：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{&quot;id&quot;:&quot;平台返回的64位caseId&quot;}</code></pre>
+<p>处理请求：</p>
+<div class="code-label">json</div><pre tabindex="0"><code>{
+  &quot;caseId&quot;: &quot;待处理的实例标识&quot;,
+  &quot;resolution&quot;: &quot;FIXED&quot;,
+  &quot;note&quot;: &quot;已修复限次边界判断，重验通过&quot;,
+  &quot;verifiedCaseId&quot;: &quot;另一个同业务键的通过实例标识&quot;
+}</code></pre>
+<p>新增协议位于 <code>validation-api/.../ObservabilityModels.java</code>；查询 SQL 位于 <code>validation-store/src/main/resources/mapper/reconcile/ObservabilityMapper.xml</code>；Vue 页面按列表、详情、分析、看板、API、状态层分模块位于 <code>validation-console-vue/src/features/observability/</code>。</p>
+<h2 id="六查询边界与权限">六、查询边界与权限</h2>
+<ul><li>应用和场景必填，最大七天；单次精确分析最多 5000 个实例、20000 条异常规则，超限整体拒绝，不返回假全量。实例列表仍可以独立翻页查询。</li><li>Mapper 查询设置 5 秒超时；每服务进程最多并发两次统计，繁忙返回 429。超时仍受 JDBC 驱动支持影响，这些限制不等于已具备大规模分析存储。</li><li>新初始化库包含 <code>(app_id, scene_id, created_at, case_id)</code> 索引。已有库迁移 SQL 为 <code>validation-store/src/main/resources/migrations/observability-index-mysql.sql</code>，不自动执行；本次不修改用户已有本地数据库。已有索引可完成查询，但大数据上线前需要补索引并评估执行计划。</li><li>列表和统计沿用详情权限：归属应用、管理员、计划中的数据来源、该实例实际任务执行主体可读；其他身份返回空结果，详情访问拒绝。</li><li>人工处理只允许归属应用或管理员。接入OIDC 身份提供方、组织权限和审批仍在原 TODO 范围内。</li><li>同一统计/详情使用只读一致性事务；列表翻页属于多次查询，实例状态并发变化可能影响筛选成员。该页面不是审计级固定快照导出。</li><li>Vue 更改身份或条件立即清空旧数据，取消未完成请求并废弃迟到响应。处理请求超时先重新查询确认，不自动重试写入。</li><li>不定时刷新、不新增业务方表、不改变 SDK 采集链路。接口和看板基于现有平台数据库。</li></ul>
+<h2 id="七扩展方案与-todo">七、扩展方案与 TODO</h2>
+<div class="table-wrap"><table><thead><tr><th>标识</th><th>预留方案</th><th>当前边界 / 后续验收</th></tr></thead><tbody><tr><td>OBS-01</td><td>从事务提交后的 CDC 订阅实例结果变更，按 <code>case_id + event_seq</code> 幂等聚合；当前状态变更先撤销旧桶贡献再加入新贡献</td><td>未来支撑分钟/日聚合与数仓看板；需要处理乱序、迟到、重放和数据回补。本次仍是有界在线查询</td></tr><tr><td>OBS-02</td><td>查询路由按 appId/sceneId 分片；独立分析库、租户配额、按应用限流、读资源隔离</td><td>当前固定表名、单进程统计并发限制；跨分片聚合不可直接扩大现有 SQL</td></tr><tr><td>OBS-03</td><td>平台接收、查询、调度与执行内存埋点，专用 Prometheus 抓取端点</td><td>首批已实现：调用结果、耗时分桶、内部消息重试、租户拒绝、提交后结果变更；Broker 积压、SDK 丢弃、JVM/连接池及真实监控系统联调待补。当前任务 <code>cost_ms</code> 仍不作为可靠耗时依据</td></tr><tr><td>OBS-04</td><td>告警规则按场景+窗口+最小样本量配置差异率、缺数率、执行异常，接告警渠道，支持去重和恢复通知</td><td>本次无告警发送、自动归因或自动处理；不能仅凭一条差异就判定全局异常</td></tr><tr><td>OBS-05</td><td>冻结重验依据、处理记录审计、负责人分派与工单/审批集成</td><td>当前仅人工备注和通过实例关联，<code>owner</code> 是最后处理者，不是工单指派人</td></tr><tr><td>OBS-06</td><td>平台持久化采集上报计数、应采集基数与采样策略，定义端到端覆盖率</td><td>当前缺少完整预期分母，不展示采集完整率，不用收到的数据数冒充全部业务流量</td></tr></tbody></table></div>
+<p>未来流水消费不能把 <code>validation_outcome.sequence_id</code> 简单视为事务提交顺序：并发事务可能先分配序号后提交。需采用提交顺序 CDC 或有安全回看、幂等和补偿的方案后再对外宣称增量不丢数据。</p>
+<p>新增运行监控启用方式、告警模板及可靠性路线见 <a href="reliability.html">可靠上报与问题处理路线</a>。运行指标不改变本页看板的业务统计口径。</p>
+<h2 id="八本地验证">八、本地验证</h2>
+<ol><li>在 IDEA 重新启动 <code>io.reconcile.server.ServerApplication</code>，刷新 <code>/studio-vue</code>。</li><li>查询已有真实接入场景，确认成功、差异、等待、缺数按实际状态显示；没有数据先执行采集上报。</li><li>从异常原因组下钻，检查上下文、规则配置和实际/预期值。单边不会展示不存在的对照结果。</li><li>按原业务键重新执行生成另一个通过实例，再标记已修复。查看原实例仍为差异，人工状态为已修复。</li></ol>
+<p>自动化验证使用隔离 H2 数据库，不往用户 MySQL 写测试数据；前端验证包括身份切换、旧响应隔离、游标、处理校验和空样本展示。实际 ROCKETMQ、生产规模性能和认证/告警对接不在本次验证范围。</p>
+<p>本次验证结果：后端 44 项测试通过，前端 28 项测试通过，Vue 类型检查、生产构建与资源摘要检查通过。无头 Chrome 使用随机端口和独立 H2 库完成真实采集 → 结果详情 → 人工处理 → 原因下钻 → 看板差异率 → 状态下钻；两条实例（一条差异、一条通过）显示差异率 50%。临时测试服务在验证后关闭。</p>
+<h2 id="数据保留与归档">数据保留与归档</h2>
+<p>大字段归档、完成任务清理、详情透明回读与低频到期复核见 <a href="data-lifecycle.html">数据生命周期与限速补偿</a>。已有库部署前先执行该文档列出的生命周期迁移；新能力默认关闭，未自动修改本地数据库。</p><nav class="reading-links" aria-label="继续阅读"><a href="reporting-contract.html">下一篇：事件协议与联调</a></nav><footer>来源：docs/对账结果与异常分析.md · 随平台构建更新 · <a href="index.html">返回文档首页</a></footer></main></div></body></html>

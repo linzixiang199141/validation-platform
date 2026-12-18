@@ -1,0 +1,22 @@
+**/target/
+data/
+*.mv.db
+*.trace.db
+config/*-auth.json
+
+# 本机数据库密码和管理员令牌
+config/application-local.yml
+
+.idea/
+*.iml
+
+**/node_modules/
+
+# Developer caches and local runtime files
+.joycode/
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.local
+*.log

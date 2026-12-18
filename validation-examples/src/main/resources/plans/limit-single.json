@@ -1,0 +1,55 @@
+{
+  "appId": "trade-source",
+  "sceneId": "LIMIT_CHECK",
+  "planId": "limit-single",
+  "validationType": "SINGLE_VALIDATE",
+  "sources": {
+    "CANDIDATE": "trade-source"
+  },
+  "evidenceTimeoutMs": 30000,
+  "executors": {
+    "platform": {
+      "executorRef": "platform",
+      "principal": "platform",
+      "type": "BUILTIN",
+      "timeoutMs": 5000
+    }
+  },
+  "checks": [
+    {
+      "checkId": "LIMIT_ACCEPTANCE",
+      "mode": "ASSERTION",
+      "executorRef": "platform",
+      "required": true,
+      "params": {
+        "assertion": {
+          "op": "EQUAL",
+          "args": [
+            {
+              "path": "/results/CANDIDATE/result/allowed"
+            },
+            {
+              "op": "LTE",
+              "args": [
+                {
+                  "op": "ADD",
+                  "args": [
+                    {
+                      "path": "/results/CANDIDATE/evidence/usedTimes"
+                    },
+                    {
+                      "path": "/results/CANDIDATE/evidence/requestedTimes"
+                    }
+                  ]
+                },
+                {
+                  "path": "/results/CANDIDATE/evidence/limitTimes"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
