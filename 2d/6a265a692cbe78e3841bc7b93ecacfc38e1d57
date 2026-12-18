@@ -1,0 +1,2140 @@
+.gitignore
+  h_d81984b2cbd546 1-22
+README.md
+  h_d81984b2cbd546 1-53
+config/maven-settings.xml
+  h_d81984b2cbd546 1-6
+config/rocketmq-example.yml
+  h_d81984b2cbd546 1-21
+config/spring-cloud-consul-example.yml
+  h_d81984b2cbd546 1-28
+deploy/monitoring/README.md
+  h_d81984b2cbd546 1-24
+deploy/monitoring/alertmanager.yml
+  h_d81984b2cbd546 1-26
+deploy/monitoring/grafana-dashboard.json
+  h_d81984b2cbd546 1-1054
+deploy/monitoring/grafana/dashboard-provisioned.json
+  h_d81984b2cbd546 1-1045
+deploy/monitoring/grafana/dashboards.yml
+  h_d81984b2cbd546 1-10
+deploy/monitoring/grafana/datasources.yml
+  h_d81984b2cbd546 1-8
+deploy/monitoring/otel-collector.yml
+  h_d81984b2cbd546 1-38
+deploy/monitoring/platform-alerts-push.yml
+  h_d81984b2cbd546 1-68
+deploy/monitoring/platform-alerts.yml
+  h_d81984b2cbd546 1-59
+deploy/monitoring/prometheus-otlp.yml
+  h_d81984b2cbd546 1-12
+deploy/monitoring/prometheus.yml
+  h_d81984b2cbd546 1-21
+deploy/monitoring/skywalking/alarm-rules.yml
+  h_d81984b2cbd546 1-45
+deploy/monitoring/skywalking/reconcile-platform.yaml
+  h_d81984b2cbd546 1-82
+docs/Python-Go注册发现.md
+  h_d81984b2cbd546 1-200
+docs/README.md
+  h_d81984b2cbd546 1-56
+docs/ROCKETMQ接入.md
+  h_d81984b2cbd546 1-94
+docs/SDK接入.md
+  h_d81984b2cbd546 1-340
+docs/Vue工作台.md
+  h_d81984b2cbd546 1-128
+docs/assets/overall-design/render_figures.py
+  h_d81984b2cbd546 1-204
+docs/catalog.json
+  h_d81984b2cbd546 1-658
+docs/diagrams/architecture-1.mmd
+  h_d81984b2cbd546 1-15
+docs/diagrams/architecture-2.mmd
+  h_d81984b2cbd546 1-18
+docs/diagrams/business-notifications-1.mmd
+  h_d81984b2cbd546 1-18
+docs/diagrams/business-notifications-2.mmd
+  h_d81984b2cbd546 1-19
+docs/diagrams/configuration-1.mmd
+  h_d81984b2cbd546 1-15
+docs/diagrams/console-development-1.mmd
+  h_d81984b2cbd546 1-10
+docs/diagrams/correlation-1.mmd
+  h_d81984b2cbd546 1-14
+docs/diagrams/correlation-2.mmd
+  h_d81984b2cbd546 1-15
+docs/diagrams/cross-language-1.mmd
+  h_d81984b2cbd546 1-18
+docs/diagrams/cross-language-discovery-1.mmd
+  h_d81984b2cbd546 1-12
+docs/diagrams/cross-language-rpc-1.mmd
+  h_d81984b2cbd546 1-12
+docs/diagrams/cross-language-rpc-2.mmd
+  h_d81984b2cbd546 1-15
+docs/diagrams/data-lifecycle-1.mmd
+  h_d81984b2cbd546 1-14
+docs/diagrams/data-lifecycle-2.mmd
+  h_d81984b2cbd546 1-17
+docs/diagrams/discovery-1.mmd
+  h_d81984b2cbd546 1-17
+docs/diagrams/execution-1.mmd
+  h_d81984b2cbd546 1-14
+docs/diagrams/file-buffer-1.mmd
+  h_d81984b2cbd546 1-26
+docs/diagrams/file-buffer-2.mmd
+  h_d81984b2cbd546 1-20
+docs/diagrams/file-buffer-batch.mmd
+  h_d81984b2cbd546 1-20
+docs/diagrams/file-buffer-flow.mmd
+  h_d81984b2cbd546 1-26
+docs/diagrams/low-intrusion-1.mmd
+  h_d81984b2cbd546 1-16
+docs/diagrams/modules-1.mmd
+  h_d81984b2cbd546 1-20
+docs/diagrams/modules-2.mmd
+  h_d81984b2cbd546 1-17
+docs/diagrams/monitoring-1.mmd
+  h_d81984b2cbd546 1-19
+docs/diagrams/monitoring-2.mmd
+  h_d81984b2cbd546 1-17
+docs/diagrams/monitoring-3.mmd
+  h_d81984b2cbd546 1-20
+docs/diagrams/monitoring-4.mmd
+  h_d81984b2cbd546 1-8
+docs/diagrams/monitoring-5.mmd
+  h_d81984b2cbd546 1-25
+docs/diagrams/monitoring-otlp-1.mmd
+  h_d81984b2cbd546 1-13
+docs/diagrams/onboarding-1.mmd
+  h_d81984b2cbd546 1-14
+docs/diagrams/quick-onboarding-1.mmd
+  h_d81984b2cbd546 1-15
+docs/diagrams/reliability-1.mmd
+  h_d81984b2cbd546 1-18
+docs/diagrams/report-openfeign-1.mmd
+  h_d81984b2cbd546 1-18
+docs/diagrams/reporting-modules-1.mmd
+  h_d81984b2cbd546 1-12
+docs/diagrams/results-1.mmd
+  h_d81984b2cbd546 1-21
+docs/diagrams/results-2.mmd
+  h_d81984b2cbd546 1-12
+docs/diagrams/rocketmq-1.mmd
+  h_d81984b2cbd546 1-15
+docs/diagrams/rules-1.mmd
+  h_d81984b2cbd546 1-10
+docs/diagrams/scenarios-1.mmd
+  h_d81984b2cbd546 1-11
+docs/diagrams/sdk-1.mmd
+  h_d81984b2cbd546 1-17
+docs/diagrams/server-rocketmq-1.mmd
+  h_d81984b2cbd546 1-15
+docs/diagrams/server-rpc-1.mmd
+  h_d81984b2cbd546 1-11
+docs/diagrams/source-rocketmq-1.mmd
+  h_d81984b2cbd546 1-13
+docs/diagrams/storage-1.mmd
+  h_d81984b2cbd546 1-19
+docs/diagrams/storage-2.mmd
+  h_d81984b2cbd546 1-16
+docs/diagrams/storage-3.mmd
+  h_d81984b2cbd546 1-23
+docs/diagrams/storage-4.mmd
+  h_d81984b2cbd546 1-18
+docs/diagrams/storage-5.mmd
+  h_d81984b2cbd546 1-17
+docs/diagrams/transports-tenancy-1.mmd
+  h_d81984b2cbd546 1-19
+docs/diagrams/transports-tenancy-2.mmd
+  h_d81984b2cbd546 1-16
+docs/diagrams/transports-tenancy-3.mmd
+  h_d81984b2cbd546 1-16
+docs/diagrams/vue-development-1.mmd
+  h_d81984b2cbd546 1-8
+docs/diagrams/work-operations-1.mmd
+  h_d81984b2cbd546 1-13
+docs/diagrams/work-scheduling-1.mmd
+  h_d81984b2cbd546 1-20
+docs/diagrams/workbench-1.mmd
+  h_d81984b2cbd546 1-10
+docs/examples/limit-onboarding/HttpCollectionConfiguration.java
+  h_d81984b2cbd546 1-20
+docs/examples/limit-onboarding/RocketMqCollectionConfiguration.java
+  h_d81984b2cbd546 1-43
+docs/examples/limit-onboarding/collection-http.xml
+  h_d81984b2cbd546 1-22
+docs/examples/limit-onboarding/evidence-baseline.json
+  h_d81984b2cbd546 1-27
+docs/examples/limit-onboarding/evidence-candidate.json
+  h_d81984b2cbd546 1-27
+docs/examples/limit-onboarding/plan.json
+  h_d81984b2cbd546 1-37
+docs/examples/limit-onboarding/reconcile-baseline.json
+  h_d81984b2cbd546 1-34
+docs/examples/limit-onboarding/reconcile-candidate.json
+  h_d81984b2cbd546 1-34
+docs/images/reconciliation-flow.svg
+  h_d81984b2cbd546 1-103
+docs/上报事件与联调.md
+  h_d81984b2cbd546 1-140
+docs/业务异常通知.md
+  h_d81984b2cbd546 1-186
+docs/业务系统接入指南.md
+  h_d81984b2cbd546 1-365
+docs/代码包结构.md
+  h_d81984b2cbd546 1-76
+docs/低侵入数据采集.md
+  h_d81984b2cbd546 1-197
+docs/分模块接入导航.md
+  h_d81984b2cbd546 1-92
+docs/前端模块设计.md
+  h_d81984b2cbd546 1-88
+docs/可靠上报与问题处理路线.md
+  h_d81984b2cbd546 1-98
+docs/场景选择与验证边界.md
+  h_d81984b2cbd546 1-59
+docs/多协议接入与租户隔离.md
+  h_d81984b2cbd546 1-398
+docs/失败任务与补投.md
+  h_d81984b2cbd546 1-118
+docs/存储设计.md
+  h_d81984b2cbd546 1-317
+docs/客户端无消息表.md
+  h_d81984b2cbd546 1-25
+docs/容量与隔离.md
+  h_d81984b2cbd546 1-47
+docs/对账结果与异常分析.md
+  h_d81984b2cbd546 1-172
+docs/常见问题.md
+  h_d81984b2cbd546 1-63
+docs/平台规则.md
+  h_d81984b2cbd546 1-233
+docs/快速开始.md
+  h_d81984b2cbd546 1-108
+docs/数据库字段字典.md
+  h_d81984b2cbd546 1-681
+docs/数据生命周期与限速补偿.md
+  h_d81984b2cbd546 1-181
+docs/整体设计与接入指南.md
+  h_d81984b2cbd546 1-119
+docs/文件缓冲与异步补传.md
+  h_d81984b2cbd546 1-396
+docs/文档维护.md
+  h_d81984b2cbd546 1-32
+docs/本地MySQL运行.md
+  h_d81984b2cbd546 1-50
+docs/核心概念.md
+  h_d81984b2cbd546 1-73
+docs/模块能力介绍.md
+  h_d81984b2cbd546 1-241
+docs/比对执行与超时.md
+  h_d81984b2cbd546 1-81
+docs/注册中心与直连接入.md
+  h_d81984b2cbd546 1-331
+docs/监控平台接入.md
+  h_d81984b2cbd546 1-438
+docs/简化接入与平台演进.md
+  h_d81984b2cbd546 1-178
+docs/算子明细与复杂取值.md
+  h_d81984b2cbd546 1-240
+docs/算子目录与扩展.md
+  h_d81984b2cbd546 1-66
+docs/规则工作台.md
+  h_d81984b2cbd546 1-140
+docs/调度与超时扩展.md
+  h_d81984b2cbd546 1-123
+docs/跨系统关联与可配置上下文传递.md
+  h_d81984b2cbd546 1-165
+docs/跨语言RPC接入.md
+  h_d81984b2cbd546 1-169
+docs/跨语言接入.md
+  h_d81984b2cbd546 1-97
+docs/身份与审批体系接入TODO.md
+  h_d81984b2cbd546 1-31
+docs/部署与运行.md
+  h_d81984b2cbd546 1-88
+docs/配置统一管理.md
+  h_d81984b2cbd546 1-141
+docs/验证结果.md
+  h_d81984b2cbd546 1-155
+pom.xml
+  h_d81984b2cbd546 1-168
+scripts/benchmark-file-buffer.py
+  h_d81984b2cbd546 1-84
+scripts/build-docs.py
+  h_d81984b2cbd546 1-393
+scripts/build.sh
+  h_d81984b2cbd546 1-6
+scripts/run-example.sh
+  h_d81984b2cbd546 1-6
+scripts/run-platform-example.sh
+  h_d81984b2cbd546 1-6
+scripts/run-server.sh
+  h_d81984b2cbd546 1-6
+scripts/run-single-example.sh
+  h_d81984b2cbd546 1-6
+scripts/tests/test_docs.py
+  h_d81984b2cbd546 1-102
+validation-api/pom.xml
+  h_d81984b2cbd546 1-16
+validation-api/src/main/java/io/reconcile/api/exception/ProtocolException.java
+  h_d81984b2cbd546 1-13
+validation-api/src/main/java/io/reconcile/api/exception/package-info.java
+  h_d81984b2cbd546 1-4
+validation-api/src/main/java/io/reconcile/api/http/HttpJsonClient.java
+  h_d81984b2cbd546 1-67
+validation-api/src/main/java/io/reconcile/api/http/HttpJsonServer.java
+  h_d81984b2cbd546 1-98
+validation-api/src/main/java/io/reconcile/api/http/package-info.java
+  h_d81984b2cbd546 1-4
+validation-api/src/main/java/io/reconcile/api/model/IsolationProfile.java
+  h_d81984b2cbd546 1-26
+validation-api/src/main/java/io/reconcile/api/model/Models.java
+  h_d81984b2cbd546 1-357
+validation-api/src/main/java/io/reconcile/api/model/NotificationModels.java
+  h_d81984b2cbd546 1-183
+validation-api/src/main/java/io/reconcile/api/model/ObservabilityModels.java
+  h_d81984b2cbd546 1-164
+validation-api/src/main/java/io/reconcile/api/model/WorkOperationsModels.java
+  h_d81984b2cbd546 1-108
+validation-api/src/main/java/io/reconcile/api/model/package-info.java
+  h_d81984b2cbd546 1-4
+validation-api/src/main/java/io/reconcile/api/security/Signatures.java
+  h_d81984b2cbd546 1-47
+validation-api/src/main/java/io/reconcile/api/security/TenantContext.java
+  h_d81984b2cbd546 1-47
+validation-api/src/main/java/io/reconcile/api/security/package-info.java
+  h_d81984b2cbd546 1-4
+validation-api/src/main/java/io/reconcile/api/support/Json.java
+  h_d81984b2cbd546 1-91
+validation-api/src/main/java/io/reconcile/api/support/package-info.java
+  h_d81984b2cbd546 1-4
+validation-api/src/main/java/io/reconcile/api/transport/BatchEvidenceTransport.java
+  h_d81984b2cbd546 1-7
+validation-api/src/main/java/io/reconcile/api/transport/EvidenceBatch.java
+  h_d81984b2cbd546 1-88
+validation-api/src/main/java/io/reconcile/api/transport/EvidenceTransport.java
+  h_d81984b2cbd546 1-10
+validation-api/src/main/java/io/reconcile/api/transport/ValidationGateway.java
+  h_d81984b2cbd546 1-15
+validation-api/src/main/java/io/reconcile/api/transport/package-info.java
+  h_d81984b2cbd546 1-4
+validation-console-vue/.gitignore
+  h_d81984b2cbd546 1-4
+validation-console-vue/README.md
+  h_d81984b2cbd546 1-28
+validation-console-vue/index.html
+  h_d81984b2cbd546 1-12
+validation-console-vue/package-lock.json
+  h_d81984b2cbd546 1-3147
+validation-console-vue/package.json
+  h_d81984b2cbd546 1-29
+validation-console-vue/pom.xml
+  h_d81984b2cbd546 1-6
+validation-console-vue/scripts/check-assets.mjs
+  h_d81984b2cbd546 1-55
+validation-console-vue/scripts/package-assets.mjs
+  h_d81984b2cbd546 1-45
+validation-console-vue/src/App.vue
+  h_d81984b2cbd546 1-295
+validation-console-vue/src/api/platform.ts
+  h_d81984b2cbd546 1-125
+validation-console-vue/src/components/ArtifactPanel.vue
+  h_d81984b2cbd546 1-38
+validation-console-vue/src/components/JsonEditor.vue
+  h_d81984b2cbd546 1-67
+validation-console-vue/src/domain/design.ts
+  h_d81984b2cbd546 1-86
+validation-console-vue/src/features/capture/CaptureEditor.vue
+  h_d81984b2cbd546 1-220
+validation-console-vue/src/features/capture/PropagationEditor.vue
+  h_d81984b2cbd546 1-101
+validation-console-vue/src/features/history/HistoryPage.vue
+  h_d81984b2cbd546 1-72
+validation-console-vue/src/features/management/SceneList.vue
+  h_d81984b2cbd546 1-205
+validation-console-vue/src/features/notifications/NotificationsPage.vue
+  h_d81984b2cbd546 1-50
+validation-console-vue/src/features/notifications/api.ts
+  h_d81984b2cbd546 1-54
+validation-console-vue/src/features/notifications/state.ts
+  h_d81984b2cbd546 1-40
+validation-console-vue/src/features/notifications/types.ts
+  h_d81984b2cbd546 1-72
+validation-console-vue/src/features/observability/CaseDetail.vue
+  h_d81984b2cbd546 1-229
+validation-console-vue/src/features/observability/Dashboard.vue
+  h_d81984b2cbd546 1-162
+validation-console-vue/src/features/observability/ExceptionAnalysis.vue
+  h_d81984b2cbd546 1-94
+validation-console-vue/src/features/observability/ObservabilityPage.vue
+  h_d81984b2cbd546 1-211
+validation-console-vue/src/features/observability/ResultList.vue
+  h_d81984b2cbd546 1-76
+validation-console-vue/src/features/observability/api.ts
+  h_d81984b2cbd546 1-59
+validation-console-vue/src/features/observability/labels.ts
+  h_d81984b2cbd546 1-49
+validation-console-vue/src/features/observability/observability.css
+  h_d81984b2cbd546 1-128
+validation-console-vue/src/features/observability/state.ts
+  h_d81984b2cbd546 1-256
+validation-console-vue/src/features/observability/types.ts
+  h_d81984b2cbd546 1-140
+validation-console-vue/src/features/onboarding/QuickOnboarding.vue
+  h_d81984b2cbd546 1-132
+validation-console-vue/src/features/onboarding/model.ts
+  h_d81984b2cbd546 1-193
+validation-console-vue/src/features/operations/OperationsPage.vue
+  h_d81984b2cbd546 1-54
+validation-console-vue/src/features/operations/api.ts
+  h_d81984b2cbd546 1-53
+validation-console-vue/src/features/operations/state.ts
+  h_d81984b2cbd546 1-70
+validation-console-vue/src/features/operations/types.ts
+  h_d81984b2cbd546 1-60
+validation-console-vue/src/features/preview/PreviewPage.vue
+  h_d81984b2cbd546 1-168
+validation-console-vue/src/features/rules/ExpressionEditor.vue
+  h_d81984b2cbd546 1-226
+validation-console-vue/src/features/rules/OperatorParams.vue
+  h_d81984b2cbd546 1-52
+validation-console-vue/src/features/rules/RulesEditor.vue
+  h_d81984b2cbd546 1-261
+validation-console-vue/src/features/scene/SceneEditor.vue
+  h_d81984b2cbd546 1-162
+validation-console-vue/src/main.ts
+  h_d81984b2cbd546 1-5
+validation-console-vue/src/main/resources/vue-console-assets/assets/index-CdlXf7q-.css
+  h_d81984b2cbd546 1
+validation-console-vue/src/main/resources/vue-console-assets/assets/index-DECA__4N.js
+  h_d81984b2cbd546 1-2
+validation-console-vue/src/main/resources/vue-console-assets/index.html
+  h_d81984b2cbd546 1-13
+validation-console-vue/src/main/resources/vue-console-assets/public-assets.txt
+  h_d81984b2cbd546 1-3
+validation-console-vue/src/main/resources/vue-console-assets/source-digests.json
+  h_d81984b2cbd546 1-50
+validation-console-vue/src/shared/json.ts
+  h_d81984b2cbd546 1-69
+validation-console-vue/src/shared/labels.ts
+  h_d81984b2cbd546 1-34
+validation-console-vue/src/state/workbench.ts
+  h_d81984b2cbd546 1-392
+validation-console-vue/src/styles.css
+  h_d81984b2cbd546 1-560
+validation-console-vue/src/templates/collection.json
+  h_d81984b2cbd546 1-218
+validation-console-vue/src/templates/limit.json
+  h_d81984b2cbd546 1-204
+validation-console-vue/src/types.ts
+  h_d81984b2cbd546 1-378
+validation-console-vue/tests/components.test.ts
+  h_d81984b2cbd546 1-111
+validation-console-vue/tests/fixtures/quick-pair.json
+  h_d81984b2cbd546 1-168
+validation-console-vue/tests/notifications.test.ts
+  h_d81984b2cbd546 1-17
+validation-console-vue/tests/observability.test.ts
+  h_d81984b2cbd546 1-295
+validation-console-vue/tests/onboarding.test.ts
+  h_d81984b2cbd546 1-123
+validation-console-vue/tests/operations.test.ts
+  h_d81984b2cbd546 1-20
+validation-console-vue/tests/propagation.test.ts
+  h_d81984b2cbd546 1-41
+validation-console-vue/tests/workbench.test.ts
+  h_d81984b2cbd546 1-235
+validation-console-vue/tsconfig.json
+  h_d81984b2cbd546 1-16
+validation-console-vue/vite.config.ts
+  h_d81984b2cbd546 1-38
+validation-console-vue/vitest.config.ts
+  h_d81984b2cbd546 1-6
+validation-console/README.md
+  h_d81984b2cbd546 1-14
+validation-console/package-lock.json
+  h_d81984b2cbd546 1-44
+validation-console/package.json
+  h_d81984b2cbd546 1-13
+validation-console/pom.xml
+  h_d81984b2cbd546 1-10
+validation-console/scripts/check-modules.mjs
+  h_d81984b2cbd546 1-98
+validation-console/scripts/render-doc-diagrams.mjs
+  h_d81984b2cbd546 1-16
+validation-console/scripts/render-mermaid.mjs
+  h_d81984b2cbd546 1-61
+validation-console/src/main/resources/console-assets/docs/architecture.html
+  h_d81984b2cbd546 1-63
+validation-console/src/main/resources/console-assets/docs/business-notifications.html
+  h_d81984b2cbd546 1-116
+validation-console/src/main/resources/console-assets/docs/capacity.html
+  h_d81984b2cbd546 1-17
+validation-console/src/main/resources/console-assets/docs/client-delivery.html
+  h_d81984b2cbd546 1-14
+validation-console/src/main/resources/console-assets/docs/concepts.html
+  h_d81984b2cbd546 1-19
+validation-console/src/main/resources/console-assets/docs/configuration.html
+  h_d81984b2cbd546 1-58
+validation-console/src/main/resources/console-assets/docs/console-development.html
+  h_d81984b2cbd546 1-52
+validation-console/src/main/resources/console-assets/docs/contract.html
+  h_d81984b2cbd546 1-21
+validation-console/src/main/resources/console-assets/docs/correlation.html
+  h_d81984b2cbd546 1-102
+validation-console/src/main/resources/console-assets/docs/cross-language-discovery.html
+  h_d81984b2cbd546 1-129
+validation-console/src/main/resources/console-assets/docs/cross-language-rpc.html
+  h_d81984b2cbd546 1-107
+validation-console/src/main/resources/console-assets/docs/cross-language.html
+  h_d81984b2cbd546 1-48
+validation-console/src/main/resources/console-assets/docs/data-lifecycle.html
+  h_d81984b2cbd546 1-95
+validation-console/src/main/resources/console-assets/docs/deployment.html
+  h_d81984b2cbd546 1-39
+validation-console/src/main/resources/console-assets/docs/diagram-architecture-1-05e4e4e05b8d.svg
+  h_d81984b2cbd546 1-91
+validation-console/src/main/resources/console-assets/docs/diagram-architecture-2-3121dc2837c0.svg
+  h_d81984b2cbd546 1-104
+validation-console/src/main/resources/console-assets/docs/diagram-business-notifications-1-89b74eb869ab.svg
+  h_d81984b2cbd546 1-126
+validation-console/src/main/resources/console-assets/docs/diagram-business-notifications-2-b8aa6aaa3714.svg
+  h_d81984b2cbd546 1-101
+validation-console/src/main/resources/console-assets/docs/diagram-configuration-1-25456ebca2af.svg
+  h_d81984b2cbd546 1-103
+validation-console/src/main/resources/console-assets/docs/diagram-console-development-1-8560fa9ca70d.svg
+  h_d81984b2cbd546 1-73
+validation-console/src/main/resources/console-assets/docs/diagram-correlation-1-163c5b2b75f4.svg
+  h_d81984b2cbd546 1-102
+validation-console/src/main/resources/console-assets/docs/diagram-correlation-2-2167eeb9d922.svg
+  h_d81984b2cbd546 1-131
+validation-console/src/main/resources/console-assets/docs/diagram-cross-language-1-a9c1607ba268.svg
+  h_d81984b2cbd546 1-103
+validation-console/src/main/resources/console-assets/docs/diagram-cross-language-discovery-1-80b74da9994d.svg
+  h_d81984b2cbd546 1-96
+validation-console/src/main/resources/console-assets/docs/diagram-cross-language-rpc-1-61d6f7283ab7.svg
+  h_d81984b2cbd546 1-88
+validation-console/src/main/resources/console-assets/docs/diagram-cross-language-rpc-2-8197d728a051.svg
+  h_d81984b2cbd546 1-90
+validation-console/src/main/resources/console-assets/docs/diagram-data-lifecycle-1-dd5bb597f856.svg
+  h_d81984b2cbd546 1-114
+validation-console/src/main/resources/console-assets/docs/diagram-data-lifecycle-2-1d8dfed39e29.svg
+  h_d81984b2cbd546 1-98
+validation-console/src/main/resources/console-assets/docs/diagram-discovery-1-e4324b150fd2.svg
+  h_d81984b2cbd546 1-98
+validation-console/src/main/resources/console-assets/docs/diagram-execution-1-b80b07fc84ee.svg
+  h_d81984b2cbd546 1-86
+validation-console/src/main/resources/console-assets/docs/diagram-file-buffer-1-aee161d00b38.svg
+  h_d81984b2cbd546 1-190
+validation-console/src/main/resources/console-assets/docs/diagram-file-buffer-2-2b0fb5c7409f.svg
+  h_d81984b2cbd546 1-109
+validation-console/src/main/resources/console-assets/docs/diagram-low-intrusion-1-556e6a43c1c0.svg
+  h_d81984b2cbd546 1-104
+validation-console/src/main/resources/console-assets/docs/diagram-modules-1-5e3bc692138d.svg
+  h_d81984b2cbd546 1-112
+validation-console/src/main/resources/console-assets/docs/diagram-modules-2-2d61ff78a166.svg
+  h_d81984b2cbd546 1-99
+validation-console/src/main/resources/console-assets/docs/diagram-monitoring-1-53c391d06ddb.svg
+  h_d81984b2cbd546 1-109
+validation-console/src/main/resources/console-assets/docs/diagram-monitoring-2-47c46983bf78.svg
+  h_d81984b2cbd546 1-96
+validation-console/src/main/resources/console-assets/docs/diagram-monitoring-3-a621480363ec.svg
+  h_d81984b2cbd546 1-104
+validation-console/src/main/resources/console-assets/docs/diagram-monitoring-4-f200611498f1.svg
+  h_d81984b2cbd546 1-80
+validation-console/src/main/resources/console-assets/docs/diagram-monitoring-5-b9c0599d0482.svg
+  h_d81984b2cbd546 1-155
+validation-console/src/main/resources/console-assets/docs/diagram-monitoring-otlp-1-f1125e3f0cd7.svg
+  h_d81984b2cbd546 1-79
+validation-console/src/main/resources/console-assets/docs/diagram-onboarding-1-d2584f9c46c3.svg
+  h_d81984b2cbd546 1-85
+validation-console/src/main/resources/console-assets/docs/diagram-quick-onboarding-1-06abf2da38f6.svg
+  h_d81984b2cbd546 1-90
+validation-console/src/main/resources/console-assets/docs/diagram-reliability-1-2f19be2f1808.svg
+  h_d81984b2cbd546 1-110
+validation-console/src/main/resources/console-assets/docs/diagram-report-openfeign-1-0a2b36a3bfa0.svg
+  h_d81984b2cbd546 1-103
+validation-console/src/main/resources/console-assets/docs/diagram-reporting-modules-1-d4c811e9bc0c.svg
+  h_d81984b2cbd546 1-78
+validation-console/src/main/resources/console-assets/docs/diagram-results-1-ba0d90b75211.svg
+  h_d81984b2cbd546 1-129
+validation-console/src/main/resources/console-assets/docs/diagram-results-2-f502282d93f6.svg
+  h_d81984b2cbd546 1-92
+validation-console/src/main/resources/console-assets/docs/diagram-rocketmq-1-019196724d09.svg
+  h_d81984b2cbd546 1-99
+validation-console/src/main/resources/console-assets/docs/diagram-rules-1-12cb67ba8414.svg
+  h_d81984b2cbd546 1-78
+validation-console/src/main/resources/console-assets/docs/diagram-scenarios-1-bd7dba65322e.svg
+  h_d81984b2cbd546 1-73
+validation-console/src/main/resources/console-assets/docs/diagram-sdk-1-9c928fce0afe.svg
+  h_d81984b2cbd546 1-137
+validation-console/src/main/resources/console-assets/docs/diagram-server-rocketmq-1-13eac3091f65.svg
+  h_d81984b2cbd546 1-90
+validation-console/src/main/resources/console-assets/docs/diagram-server-rpc-1-44fe389a3efa.svg
+  h_d81984b2cbd546 1-73
+validation-console/src/main/resources/console-assets/docs/diagram-source-rocketmq-1-24a63895982c.svg
+  h_d81984b2cbd546 1-82
+validation-console/src/main/resources/console-assets/docs/diagram-storage-1-a7ab5c8f25b6.svg
+  h_d81984b2cbd546 1-159
+validation-console/src/main/resources/console-assets/docs/diagram-storage-2-b108530ac5ba.svg
+  h_d81984b2cbd546 1-112
+validation-console/src/main/resources/console-assets/docs/diagram-storage-3-966d52e555c3.svg
+  h_d81984b2cbd546 1-175
+validation-console/src/main/resources/console-assets/docs/diagram-storage-4-871d90a805cd.svg
+  h_d81984b2cbd546 1-130
+validation-console/src/main/resources/console-assets/docs/diagram-storage-5-c05501e13295.svg
+  h_d81984b2cbd546 1-165
+validation-console/src/main/resources/console-assets/docs/diagram-transports-tenancy-1-ce25f1a6ee32.svg
+  h_d81984b2cbd546 1-108
+validation-console/src/main/resources/console-assets/docs/diagram-transports-tenancy-2-b0799baee459.svg
+  h_d81984b2cbd546 1-94
+validation-console/src/main/resources/console-assets/docs/diagram-transports-tenancy-3-57c04ea0dbef.svg
+  h_d81984b2cbd546 1-94
+validation-console/src/main/resources/console-assets/docs/diagram-vue-development-1-9701267145d0.svg
+  h_d81984b2cbd546 1-72
+validation-console/src/main/resources/console-assets/docs/diagram-work-operations-1-eef39cd504b1.svg
+  h_d81984b2cbd546 1-105
+validation-console/src/main/resources/console-assets/docs/diagram-work-scheduling-1-282aa59952aa.svg
+  h_d81984b2cbd546 1-148
+validation-console/src/main/resources/console-assets/docs/diagram-workbench-1-8bec639f8a35.svg
+  h_d81984b2cbd546 1-78
+validation-console/src/main/resources/console-assets/docs/discovery.html
+  h_d81984b2cbd546 1-203
+validation-console/src/main/resources/console-assets/docs/docs-maintenance.html
+  h_d81984b2cbd546 1-16
+validation-console/src/main/resources/console-assets/docs/docs.css
+  h_d81984b2cbd546 1-40
+validation-console/src/main/resources/console-assets/docs/docs.js
+  h_d81984b2cbd546 1-76
+validation-console/src/main/resources/console-assets/docs/example-businessingressexamples-java.html
+  h_d81984b2cbd546 1-26
+validation-console/src/main/resources/console-assets/docs/example-collection-http-xml.html
+  h_d81984b2cbd546 1-24
+validation-console/src/main/resources/console-assets/docs/example-evidence-baseline-json.html
+  h_d81984b2cbd546 1-29
+validation-console/src/main/resources/console-assets/docs/example-evidence-candidate-json.html
+  h_d81984b2cbd546 1-29
+validation-console/src/main/resources/console-assets/docs/example-httpcollectionconfiguration-java.html
+  h_d81984b2cbd546 1-22
+validation-console/src/main/resources/console-assets/docs/example-limit-single-json.html
+  h_d81984b2cbd546 1-57
+validation-console/src/main/resources/console-assets/docs/example-limit_capture-py.html
+  h_d81984b2cbd546 1-29
+validation-console/src/main/resources/console-assets/docs/example-limit_go-go.html
+  h_d81984b2cbd546 1-62
+validation-console/src/main/resources/console-assets/docs/example-limit_rpc-py.html
+  h_d81984b2cbd546 1-36
+validation-console/src/main/resources/console-assets/docs/example-limit_rpc_go-go.html
+  h_d81984b2cbd546 1-68
+validation-console/src/main/resources/console-assets/docs/example-plan-json.html
+  h_d81984b2cbd546 1-39
+validation-console/src/main/resources/console-assets/docs/example-reconcile-baseline-json.html
+  h_d81984b2cbd546 1-36
+validation-console/src/main/resources/console-assets/docs/example-reconcile-candidate-json.html
+  h_d81984b2cbd546 1-36
+validation-console/src/main/resources/console-assets/docs/example-reconcile-go-json.html
+  h_d81984b2cbd546 1-27
+validation-console/src/main/resources/console-assets/docs/example-reconcile-json.html
+  h_d81984b2cbd546 1-27
+validation-console/src/main/resources/console-assets/docs/example-registry_rpc-py.html
+  h_d81984b2cbd546 1-32
+validation-console/src/main/resources/console-assets/docs/example-registry_rpc_go-go.html
+  h_d81984b2cbd546 1-70
+validation-console/src/main/resources/console-assets/docs/example-rocketmqcollectionconfiguration-java.html
+  h_d81984b2cbd546 1-45
+validation-console/src/main/resources/console-assets/docs/execution.html
+  h_d81984b2cbd546 1-39
+validation-console/src/main/resources/console-assets/docs/expressions.html
+  h_d81984b2cbd546 1-174
+validation-console/src/main/resources/console-assets/docs/faq.html
+  h_d81984b2cbd546 1-31
+validation-console/src/main/resources/console-assets/docs/file-buffer.html
+  h_d81984b2cbd546 1-227
+validation-console/src/main/resources/console-assets/docs/identity-approval.html
+  h_d81984b2cbd546 1-13
+validation-console/src/main/resources/console-assets/docs/index.html
+  h_d81984b2cbd546 1-19
+validation-console/src/main/resources/console-assets/docs/local-mysql.html
+  h_d81984b2cbd546 1-29
+validation-console/src/main/resources/console-assets/docs/low-intrusion.html
+  h_d81984b2cbd546 1-124
+validation-console/src/main/resources/console-assets/docs/module-boot.html
+  h_d81984b2cbd546 1-37
+validation-console/src/main/resources/console-assets/docs/module-console-vue.html
+  h_d81984b2cbd546 1-16
+validation-console/src/main/resources/console-assets/docs/module-console.html
+  h_d81984b2cbd546 1-8
+validation-console/src/main/resources/console-assets/docs/module-operators.html
+  h_d81984b2cbd546 1-24
+validation-console/src/main/resources/console-assets/docs/module-spring-example-collectionsetup.html
+  h_d81984b2cbd546 1-23
+validation-console/src/main/resources/console-assets/docs/module-spring.html
+  h_d81984b2cbd546 1-78
+validation-console/src/main/resources/console-assets/docs/modules.html
+  h_d81984b2cbd546 1-95
+validation-console/src/main/resources/console-assets/docs/monitoring-api.html
+  h_d81984b2cbd546 1-5
+validation-console/src/main/resources/console-assets/docs/monitoring-deployment.html
+  h_d81984b2cbd546 1-7
+validation-console/src/main/resources/console-assets/docs/monitoring-otlp.html
+  h_d81984b2cbd546 1-52
+validation-console/src/main/resources/console-assets/docs/monitoring-prometheus.html
+  h_d81984b2cbd546 1-6
+validation-console/src/main/resources/console-assets/docs/monitoring-skywalking.html
+  h_d81984b2cbd546 1-11
+validation-console/src/main/resources/console-assets/docs/monitoring.html
+  h_d81984b2cbd546 1-234
+validation-console/src/main/resources/console-assets/docs/onboarding.html
+  h_d81984b2cbd546 1-191
+validation-console/src/main/resources/console-assets/docs/operator-extension.html
+  h_d81984b2cbd546 1-44
+validation-console/src/main/resources/console-assets/docs/packages.html
+  h_d81984b2cbd546 1-27
+validation-console/src/main/resources/console-assets/docs/project-overview.html
+  h_d81984b2cbd546 1-20
+validation-console/src/main/resources/console-assets/docs/quick-onboarding.html
+  h_d81984b2cbd546 1-102
+validation-console/src/main/resources/console-assets/docs/quickstart.html
+  h_d81984b2cbd546 1-43
+validation-console/src/main/resources/console-assets/docs/reliability.html
+  h_d81984b2cbd546 1-47
+validation-console/src/main/resources/console-assets/docs/report-brpc-example-brpcreportingconfiguration.html
+  h_d81984b2cbd546 1-40
+validation-console/src/main/resources/console-assets/docs/report-brpc.html
+  h_d81984b2cbd546 1-151
+validation-console/src/main/resources/console-assets/docs/report-dubbo-example-dubboreportingconfiguration.html
+  h_d81984b2cbd546 1-40
+validation-console/src/main/resources/console-assets/docs/report-dubbo.html
+  h_d81984b2cbd546 1-151
+validation-console/src/main/resources/console-assets/docs/report-grpc-example-grpcreportingconfiguration.html
+  h_d81984b2cbd546 1-40
+validation-console/src/main/resources/console-assets/docs/report-grpc.html
+  h_d81984b2cbd546 1-151
+validation-console/src/main/resources/console-assets/docs/report-http-discovery-example-httpdiscoveryreportingconfiguration.html
+  h_d81984b2cbd546 1-23
+validation-console/src/main/resources/console-assets/docs/report-http-discovery.html
+  h_d81984b2cbd546 1-101
+validation-console/src/main/resources/console-assets/docs/report-http.html
+  h_d81984b2cbd546 1-99
+validation-console/src/main/resources/console-assets/docs/report-openfeign.html
+  h_d81984b2cbd546 1-150
+validation-console/src/main/resources/console-assets/docs/report-rocketmq.html
+  h_d81984b2cbd546 1-108
+validation-console/src/main/resources/console-assets/docs/report-rpc.html
+  h_d81984b2cbd546 1-51
+validation-console/src/main/resources/console-assets/docs/report-sofa-example-sofareportingconfiguration.html
+  h_d81984b2cbd546 1-40
+validation-console/src/main/resources/console-assets/docs/report-sofa.html
+  h_d81984b2cbd546 1-156
+validation-console/src/main/resources/console-assets/docs/report-tars-example-tarsreportingconfiguration.html
+  h_d81984b2cbd546 1-40
+validation-console/src/main/resources/console-assets/docs/report-tars.html
+  h_d81984b2cbd546 1-164
+validation-console/src/main/resources/console-assets/docs/report-thrift-example-thriftreportingconfiguration.html
+  h_d81984b2cbd546 1-40
+validation-console/src/main/resources/console-assets/docs/report-thrift.html
+  h_d81984b2cbd546 1-151
+validation-console/src/main/resources/console-assets/docs/reporting-contract.html
+  h_d81984b2cbd546 1-86
+validation-console/src/main/resources/console-assets/docs/reporting-modules.html
+  h_d81984b2cbd546 1-34
+validation-console/src/main/resources/console-assets/docs/results.html
+  h_d81984b2cbd546 1-83
+validation-console/src/main/resources/console-assets/docs/rocketmq.html
+  h_d81984b2cbd546 1-57
+validation-console/src/main/resources/console-assets/docs/rules.html
+  h_d81984b2cbd546 1-134
+validation-console/src/main/resources/console-assets/docs/scenarios.html
+  h_d81984b2cbd546 1-30
+validation-console/src/main/resources/console-assets/docs/schema.html
+  h_d81984b2cbd546 1-154
+validation-console/src/main/resources/console-assets/docs/sdk-go-rpc.html
+  h_d81984b2cbd546 1-71
+validation-console/src/main/resources/console-assets/docs/sdk-go.html
+  h_d81984b2cbd546 1-84
+validation-console/src/main/resources/console-assets/docs/sdk-python.html
+  h_d81984b2cbd546 1-77
+validation-console/src/main/resources/console-assets/docs/sdk.html
+  h_d81984b2cbd546 1-198
+validation-console/src/main/resources/console-assets/docs/search-index.js
+  h_d81984b2cbd546 1-766
+validation-console/src/main/resources/console-assets/docs/server-brpc.html
+  h_d81984b2cbd546 1-68
+validation-console/src/main/resources/console-assets/docs/server-distribution.html
+  h_d81984b2cbd546 1-28
+validation-console/src/main/resources/console-assets/docs/server-dubbo.html
+  h_d81984b2cbd546 1-68
+validation-console/src/main/resources/console-assets/docs/server-grpc.html
+  h_d81984b2cbd546 1-68
+validation-console/src/main/resources/console-assets/docs/server-http.html
+  h_d81984b2cbd546 1-93
+validation-console/src/main/resources/console-assets/docs/server-rocketmq.html
+  h_d81984b2cbd546 1-61
+validation-console/src/main/resources/console-assets/docs/server-rpc.html
+  h_d81984b2cbd546 1-32
+validation-console/src/main/resources/console-assets/docs/server-sofa.html
+  h_d81984b2cbd546 1-73
+validation-console/src/main/resources/console-assets/docs/server-tars.html
+  h_d81984b2cbd546 1-81
+validation-console/src/main/resources/console-assets/docs/server-thrift.html
+  h_d81984b2cbd546 1-68
+validation-console/src/main/resources/console-assets/docs/source-rocketmq.html
+  h_d81984b2cbd546 1-79
+validation-console/src/main/resources/console-assets/docs/storage.html
+  h_d81984b2cbd546 1-163
+validation-console/src/main/resources/console-assets/docs/transports-tenancy.html
+  h_d81984b2cbd546 1-263
+validation-console/src/main/resources/console-assets/docs/verification-history.html
+  h_d81984b2cbd546 1-55
+validation-console/src/main/resources/console-assets/docs/vue-development.html
+  h_d81984b2cbd546 1-69
+validation-console/src/main/resources/console-assets/docs/work-operations.html
+  h_d81984b2cbd546 1-57
+validation-console/src/main/resources/console-assets/docs/work-scheduling.html
+  h_d81984b2cbd546 1-77
+validation-console/src/main/resources/console-assets/docs/workbench.html
+  h_d81984b2cbd546 1-68
+validation-console/src/main/resources/console-assets/index.html
+  h_d81984b2cbd546 1-61
+validation-console/src/main/resources/console-assets/public-assets.txt
+  h_d81984b2cbd546 1-208
+validation-console/src/main/resources/console-assets/src/api/designer.js
+  h_d81984b2cbd546 1-11
+validation-console/src/main/resources/console-assets/src/api/scenes.js
+  h_d81984b2cbd546 1-29
+validation-console/src/main/resources/console-assets/src/core/auth.js
+  h_d81984b2cbd546 1-23
+validation-console/src/main/resources/console-assets/src/core/defaults.js
+  h_d81984b2cbd546 1-15
+validation-console/src/main/resources/console-assets/src/core/http.js
+  h_d81984b2cbd546 1-18
+validation-console/src/main/resources/console-assets/src/core/labels.js
+  h_d81984b2cbd546 1-40
+validation-console/src/main/resources/console-assets/src/core/render-channel.js
+  h_d81984b2cbd546 1-18
+validation-console/src/main/resources/console-assets/src/core/requests.js
+  h_d81984b2cbd546 1-22
+validation-console/src/main/resources/console-assets/src/core/state.js
+  h_d81984b2cbd546 1-38
+validation-console/src/main/resources/console-assets/src/features/artifacts/actions.js
+  h_d81984b2cbd546 1-39
+validation-console/src/main/resources/console-assets/src/features/artifacts/view.js
+  h_d81984b2cbd546 1-22
+validation-console/src/main/resources/console-assets/src/features/capture/page.js
+  h_d81984b2cbd546 1-344
+validation-console/src/main/resources/console-assets/src/features/history/actions.js
+  h_d81984b2cbd546 1-74
+validation-console/src/main/resources/console-assets/src/features/history/page.js
+  h_d81984b2cbd546 1-87
+validation-console/src/main/resources/console-assets/src/features/management/actions.js
+  h_d81984b2cbd546 1-119
+validation-console/src/main/resources/console-assets/src/features/management/header.js
+  h_d81984b2cbd546 1-81
+validation-console/src/main/resources/console-assets/src/features/management/page.js
+  h_d81984b2cbd546 1-228
+validation-console/src/main/resources/console-assets/src/features/management/state.js
+  h_d81984b2cbd546 1-96
+validation-console/src/main/resources/console-assets/src/features/preview/actions.js
+  h_d81984b2cbd546 1-35
+validation-console/src/main/resources/console-assets/src/features/preview/page.js
+  h_d81984b2cbd546 1-294
+validation-console/src/main/resources/console-assets/src/features/preview/publish.js
+  h_d81984b2cbd546 1-41
+validation-console/src/main/resources/console-assets/src/features/rules/catalog.js
+  h_d81984b2cbd546 1-64
+validation-console/src/main/resources/console-assets/src/features/rules/expression.js
+  h_d81984b2cbd546 1-277
+validation-console/src/main/resources/console-assets/src/features/rules/factories.js
+  h_d81984b2cbd546 1-58
+validation-console/src/main/resources/console-assets/src/features/rules/page.js
+  h_d81984b2cbd546 1-307
+validation-console/src/main/resources/console-assets/src/features/scene/page.js
+  h_d81984b2cbd546 1-212
+validation-console/src/main/resources/console-assets/src/features/templates/limit.js
+  h_d81984b2cbd546 1-196
+validation-console/src/main/resources/console-assets/src/main.js
+  h_d81984b2cbd546 1-86
+validation-console/src/main/resources/console-assets/src/router.js
+  h_d81984b2cbd546 1-68
+validation-console/src/main/resources/console-assets/src/shared/dom.js
+  h_d81984b2cbd546 1-48
+validation-console/src/main/resources/console-assets/src/shared/field-tree.js
+  h_d81984b2cbd546 1-72
+validation-console/src/main/resources/console-assets/src/shared/files.js
+  h_d81984b2cbd546 1-46
+validation-console/src/main/resources/console-assets/src/shared/forms.js
+  h_d81984b2cbd546 1-90
+validation-console/src/main/resources/console-assets/src/shared/json.js
+  h_d81984b2cbd546 1-60
+validation-console/src/main/resources/console-assets/style.css
+  h_d81984b2cbd546 1-7
+validation-console/src/main/resources/console-assets/styles/base.css
+  h_d81984b2cbd546 1-81
+validation-console/src/main/resources/console-assets/styles/feedback.css
+  h_d81984b2cbd546 1-65
+validation-console/src/main/resources/console-assets/styles/forms.css
+  h_d81984b2cbd546 1-112
+validation-console/src/main/resources/console-assets/styles/layout.css
+  h_d81984b2cbd546 1-142
+validation-console/src/main/resources/console-assets/styles/responsive.css
+  h_d81984b2cbd546 1-62
+validation-console/src/main/resources/console-assets/styles/rules.css
+  h_d81984b2cbd546 1-74
+validation-console/tests/console.test.mjs
+  h_d81984b2cbd546 1-165
+validation-console/tests/docs.test.mjs
+  h_d81984b2cbd546 1-28
+validation-contract/README.md
+  h_d81984b2cbd546 1-55
+validation-contract/pom.xml
+  h_d81984b2cbd546 1-7
+validation-contract/src/main/resources/reconcile-contract/conformance-vectors.json
+  h_d81984b2cbd546 1-171
+validation-contract/src/main/resources/reconcile-contract/evidence.schema.json
+  h_d81984b2cbd546 1-101
+validation-contract/src/main/resources/reconcile-contract/openapi.json
+  h_d81984b2cbd546 1-423
+validation-designer/pom.xml
+  h_d81984b2cbd546 1-10
+validation-designer/src/main/java/io/reconcile/designer/DesignService.java
+  h_d81984b2cbd546 1-359
+validation-designer/src/main/java/io/reconcile/designer/RuleDraftValidator.java
+  h_d81984b2cbd546 1-130
+validation-designer/src/main/java/io/reconcile/designer/model/DesignModels.java
+  h_d81984b2cbd546 1-100
+validation-designer/src/main/java/io/reconcile/designer/model/package-info.java
+  h_d81984b2cbd546 1-4
+validation-discovery-consul/pom.xml
+  h_d81984b2cbd546 1-22
+validation-discovery-consul/src/main/java/io/reconcile/discovery/consul/ConsulRegistryProvider.java
+  h_d81984b2cbd546 1-92
+validation-discovery-consul/src/main/resources/META-INF/services/io.reconcile.discovery.RegistryProvider
+  h_d81984b2cbd546 1
+validation-discovery-consul/src/test/java/io/reconcile/discovery/consul/ConsulContractTest.java
+  h_d81984b2cbd546 1-79
+validation-discovery-etcd/pom.xml
+  h_d81984b2cbd546 1-22
+validation-discovery-etcd/src/main/java/io/reconcile/discovery/etcd/EtcdRegistryProvider.java
+  h_d81984b2cbd546 1-118
+validation-discovery-etcd/src/main/resources/META-INF/services/io.reconcile.discovery.RegistryProvider
+  h_d81984b2cbd546 1
+validation-discovery-etcd/src/test/java/io/reconcile/discovery/etcd/EtcdContractTest.java
+  h_d81984b2cbd546 1-88
+validation-discovery-eureka/pom.xml
+  h_d81984b2cbd546 1-22
+validation-discovery-eureka/src/main/java/io/reconcile/discovery/eureka/EurekaRegistryProvider.java
+  h_d81984b2cbd546 1-129
+validation-discovery-eureka/src/main/resources/META-INF/services/io.reconcile.discovery.RegistryProvider
+  h_d81984b2cbd546 1
+validation-discovery-eureka/src/test/java/io/reconcile/discovery/eureka/EurekaContractTest.java
+  h_d81984b2cbd546 1-84
+validation-discovery-nacos/pom.xml
+  h_d81984b2cbd546 1-27
+validation-discovery-nacos/src/main/java/io/reconcile/discovery/nacos/NacosRegistryProvider.java
+  h_d81984b2cbd546 1-100
+validation-discovery-nacos/src/main/resources/META-INF/services/io.reconcile.discovery.RegistryProvider
+  h_d81984b2cbd546 1
+validation-discovery-nacos/src/test/java/io/reconcile/discovery/nacos/NacosRegistryTest.java
+  h_d81984b2cbd546 1-55
+validation-discovery-sofa/pom.xml
+  h_d81984b2cbd546 1-22
+validation-discovery-sofa/src/main/java/io/reconcile/discovery/sofa/package-info.java
+  h_d81984b2cbd546 1-2
+validation-discovery-spring/pom.xml
+  h_d81984b2cbd546 1-32
+validation-discovery-spring/src/main/java/io/reconcile/discovery/spring/DiscoveryBindings.java
+  h_d81984b2cbd546 1-43
+validation-discovery-spring/src/main/java/io/reconcile/discovery/spring/IngressRegistration.java
+  h_d81984b2cbd546 1-39
+validation-discovery-spring/src/test/java/io/reconcile/discovery/spring/RegistrationLifecycleTest.java
+  h_d81984b2cbd546 1-86
+validation-discovery-zookeeper/pom.xml
+  h_d81984b2cbd546 1-33
+validation-discovery-zookeeper/src/main/java/io/reconcile/discovery/zookeeper/ZookeeperRegistryProvider.java
+  h_d81984b2cbd546 1-130
+validation-discovery-zookeeper/src/main/resources/META-INF/services/io.reconcile.discovery.RegistryProvider
+  h_d81984b2cbd546 1
+validation-discovery-zookeeper/src/test/java/io/reconcile/discovery/zookeeper/ZookeeperRegistryTest.java
+  h_d81984b2cbd546 1-33
+validation-discovery/pom.xml
+  h_d81984b2cbd546 1-22
+validation-discovery/src/main/java/io/reconcile/discovery/DiscoveryMode.java
+  h_d81984b2cbd546 1-6
+validation-discovery/src/main/java/io/reconcile/discovery/DiscoveryOptions.java
+  h_d81984b2cbd546 1-239
+validation-discovery/src/main/java/io/reconcile/discovery/DiscoverySupport.java
+  h_d81984b2cbd546 1-114
+validation-discovery/src/main/java/io/reconcile/discovery/InstanceDirectory.java
+  h_d81984b2cbd546 1-129
+validation-discovery/src/main/java/io/reconcile/discovery/Registries.java
+  h_d81984b2cbd546 1-28
+validation-discovery/src/main/java/io/reconcile/discovery/RegistryClient.java
+  h_d81984b2cbd546 1-17
+validation-discovery/src/main/java/io/reconcile/discovery/RegistryHttp.java
+  h_d81984b2cbd546 1-87
+validation-discovery/src/main/java/io/reconcile/discovery/RegistryProvider.java
+  h_d81984b2cbd546 1-8
+validation-discovery/src/main/java/io/reconcile/discovery/RegistryType.java
+  h_d81984b2cbd546 1-11
+validation-discovery/src/main/java/io/reconcile/discovery/ServiceInstance.java
+  h_d81984b2cbd546 1-55
+validation-discovery/src/main/java/io/reconcile/discovery/ServiceRegistration.java
+  h_d81984b2cbd546 1-83
+validation-discovery/src/main/java/io/reconcile/discovery/TransportProtocol.java
+  h_d81984b2cbd546 1-16
+validation-discovery/src/main/java/io/reconcile/discovery/package-info.java
+  h_d81984b2cbd546 1-2
+validation-discovery/src/test/java/io/reconcile/discovery/DiscoveryTest.java
+  h_d81984b2cbd546 1-187
+validation-engine/pom.xml
+  h_d81984b2cbd546 1-27
+validation-engine/src/main/java/io/reconcile/engine/RuleEngine.java
+  h_d81984b2cbd546 1-60
+validation-engine/src/main/java/io/reconcile/engine/RuleEvaluation.java
+  h_d81984b2cbd546 1-44
+validation-engine/src/main/java/io/reconcile/engine/executor/BuiltinRules.java
+  h_d81984b2cbd546 1-207
+validation-engine/src/main/java/io/reconcile/engine/executor/ConfiguredRuleExecutor.java
+  h_d81984b2cbd546 1-51
+validation-engine/src/main/java/io/reconcile/engine/executor/package-info.java
+  h_d81984b2cbd546 1-4
+validation-engine/src/main/java/io/reconcile/engine/mode/AggregateCompareHandler.java
+  h_d81984b2cbd546 1-21
+validation-engine/src/main/java/io/reconcile/engine/mode/AssertionHandler.java
+  h_d81984b2cbd546 1-25
+validation-engine/src/main/java/io/reconcile/engine/mode/CompletenessHandler.java
+  h_d81984b2cbd546 1-24
+validation-engine/src/main/java/io/reconcile/engine/mode/FieldCompareHandler.java
+  h_d81984b2cbd546 1-21
+validation-engine/src/main/java/io/reconcile/engine/mode/RuleModeHandler.java
+  h_d81984b2cbd546 1-12
+validation-engine/src/main/java/io/reconcile/engine/model/ValidationContext.java
+  h_d81984b2cbd546 1-21
+validation-engine/src/main/java/io/reconcile/engine/model/package-info.java
+  h_d81984b2cbd546 1-4
+validation-engine/src/main/java/io/reconcile/engine/script/LuaProcessExecutor.java
+  h_d81984b2cbd546 1-68
+validation-engine/src/main/java/io/reconcile/engine/script/LuaWorkerMain.java
+  h_d81984b2cbd546 1-73
+validation-engine/src/main/java/io/reconcile/engine/script/package-info.java
+  h_d81984b2cbd546 1-4
+validation-engine/src/main/java/io/reconcile/engine/spi/EvidenceProvider.java
+  h_d81984b2cbd546 1-11
+validation-engine/src/main/java/io/reconcile/engine/spi/RuleExecutor.java
+  h_d81984b2cbd546 1-9
+validation-engine/src/main/java/io/reconcile/engine/spi/RuleValidator.java
+  h_d81984b2cbd546 1-14
+validation-engine/src/main/java/io/reconcile/engine/spi/package-info.java
+  h_d81984b2cbd546 1-4
+validation-examples/pom.xml
+  h_d81984b2cbd546 1-81
+validation-examples/src/main/java/io/reconcile/examples/BusinessIngressExamples.java
+  h_d81984b2cbd546 1-24
+validation-examples/src/main/java/io/reconcile/examples/PlatformRulesExample.java
+  h_d81984b2cbd546 1-106
+validation-examples/src/main/java/io/reconcile/examples/PlatformSingleRulesExample.java
+  h_d81984b2cbd546 1-122
+validation-examples/src/main/resources/plans/limit-nested-input.json
+  h_d81984b2cbd546 1-63
+validation-examples/src/main/resources/plans/limit-nested-items.json
+  h_d81984b2cbd546 1-102
+validation-examples/src/main/resources/plans/limit-pair.json
+  h_d81984b2cbd546 1-37
+validation-examples/src/main/resources/plans/limit-single.json
+  h_d81984b2cbd546 1-55
+validation-examples/src/main/resources/reconcile.json
+  h_d81984b2cbd546 1-32
+validation-examples/src/test/java/io/reconcile/BootCollectionTest.java
+  h_d81984b2cbd546 1-104
+validation-examples/src/test/java/io/reconcile/BuiltinRulesTest.java
+  h_d81984b2cbd546 1-87
+validation-examples/src/test/java/io/reconcile/BusinessMetricsTest.java
+  h_d81984b2cbd546 1-367
+validation-examples/src/test/java/io/reconcile/CollectionAndRulesTest.java
+  h_d81984b2cbd546 1-493
+validation-examples/src/test/java/io/reconcile/CollectionIsolationTest.java
+  h_d81984b2cbd546 1-481
+validation-examples/src/test/java/io/reconcile/ComplexCollectionPlatformTest.java
+  h_d81984b2cbd546 1-129
+validation-examples/src/test/java/io/reconcile/ContextPropagationTest.java
+  h_d81984b2cbd546 1-224
+validation-examples/src/test/java/io/reconcile/CrossLanguageContractTest.java
+  h_d81984b2cbd546 1-314
+validation-examples/src/test/java/io/reconcile/CrossLanguageDiscoveryIT.java
+  h_d81984b2cbd546 1-32
+validation-examples/src/test/java/io/reconcile/CrossLanguageRpcIT.java
+  h_d81984b2cbd546 1-27
+validation-examples/src/test/java/io/reconcile/DesignerPlatformTest.java
+  h_d81984b2cbd546 1-385
+validation-examples/src/test/java/io/reconcile/FileBufferTest.java
+  h_d81984b2cbd546 1-649
+validation-examples/src/test/java/io/reconcile/FlatStorageTest.java
+  h_d81984b2cbd546 1-349
+validation-examples/src/test/java/io/reconcile/LifecycleTest.java
+  h_d81984b2cbd546 1-411
+validation-examples/src/test/java/io/reconcile/ManagedConfigTest.java
+  h_d81984b2cbd546 1-577
+validation-examples/src/test/java/io/reconcile/MonitoringBackendTest.java
+  h_d81984b2cbd546 1-213
+validation-examples/src/test/java/io/reconcile/MonitoringHttpTest.java
+  h_d81984b2cbd546 1-85
+validation-examples/src/test/java/io/reconcile/MonitoringPushTest.java
+  h_d81984b2cbd546 1-80
+validation-examples/src/test/java/io/reconcile/NotificationTest.java
+  h_d81984b2cbd546 1-599
+validation-examples/src/test/java/io/reconcile/ObservabilityTest.java
+  h_d81984b2cbd546 1-369
+validation-examples/src/test/java/io/reconcile/OperatorModuleCompatibilityTest.java
+  h_d81984b2cbd546 1-37
+validation-examples/src/test/java/io/reconcile/OtlpPrometheusIntegrationTest.java
+  h_d81984b2cbd546 1-128
+validation-examples/src/test/java/io/reconcile/PlatformMonitoringTest.java
+  h_d81984b2cbd546 1-322
+validation-examples/src/test/java/io/reconcile/PlatformSingleRulesTest.java
+  h_d81984b2cbd546 1-38
+validation-examples/src/test/java/io/reconcile/PlatformTest.java
+  h_d81984b2cbd546 1-597
+validation-examples/src/test/java/io/reconcile/QueryContractTest.java
+  h_d81984b2cbd546 1-97
+validation-examples/src/test/java/io/reconcile/QuickOnboardingTest.java
+  h_d81984b2cbd546 1-81
+validation-examples/src/test/java/io/reconcile/ReconcileClientTest.java
+  h_d81984b2cbd546 1-79
+validation-examples/src/test/java/io/reconcile/RegistryTestIngress.java
+  h_d81984b2cbd546 1-124
+validation-examples/src/test/java/io/reconcile/RpcTestIngress.java
+  h_d81984b2cbd546 1-40
+validation-examples/src/test/java/io/reconcile/RuleOperatorTest.java
+  h_d81984b2cbd546 1-295
+validation-examples/src/test/java/io/reconcile/SourcePlatformTest.java
+  h_d81984b2cbd546 1-88
+validation-examples/src/test/java/io/reconcile/SpringIntegrationTest.java
+  h_d81984b2cbd546 1-155
+validation-examples/src/test/java/io/reconcile/SpringMvcContractTest.java
+  h_d81984b2cbd546 1-82
+validation-examples/src/test/java/io/reconcile/TenantHttpTest.java
+  h_d81984b2cbd546 1-125
+validation-examples/src/test/java/io/reconcile/TenantIsolationTest.java
+  h_d81984b2cbd546 1-170
+validation-examples/src/test/java/io/reconcile/WorkOperationsTest.java
+  h_d81984b2cbd546 1-350
+validation-examples/src/test/java/io/reconcile/WorkSchedulingTest.java
+  h_d81984b2cbd546 1-308
+validation-examples/src/test/java/io/reconcile/remotecompat/LimitAcceptanceService.java
+  h_d81984b2cbd546 1-14
+validation-examples/src/test/java/io/reconcile/remotecompat/LimitDecisionValidator.java
+  h_d81984b2cbd546 1-24
+validation-examples/src/test/java/io/reconcile/remotecompat/LimitExample.java
+  h_d81984b2cbd546 1-163
+validation-examples/src/test/java/io/reconcile/remotecompat/WorkerApplication.java
+  h_d81984b2cbd546 1-17
+validation-examples/src/test/resources/designs/collection.json
+  h_d81984b2cbd546 1-218
+validation-examples/src/test/resources/designs/limit.json
+  h_d81984b2cbd546 1-204
+validation-monitoring-api/README.md
+  h_d81984b2cbd546 1-8
+validation-monitoring-api/pom.xml
+  h_d81984b2cbd546 1-7
+validation-monitoring-api/src/main/java/io/reconcile/monitoring/MonitoringBackends.java
+  h_d81984b2cbd546 1-120
+validation-monitoring-api/src/main/java/io/reconcile/monitoring/package-info.java
+  h_d81984b2cbd546 1-2
+validation-monitoring-api/src/main/java/io/reconcile/monitoring/spi/MonitoringBackend.java
+  h_d81984b2cbd546 1-20
+validation-monitoring-api/src/main/java/io/reconcile/monitoring/spi/MonitoringBackendFactory.java
+  h_d81984b2cbd546 1-15
+validation-monitoring-otlp/README.md
+  h_d81984b2cbd546 1-78
+validation-monitoring-otlp/pom.xml
+  h_d81984b2cbd546 1-14
+validation-monitoring-otlp/src/main/java/io/reconcile/monitoring/otlp/OtlpBackendFactory.java
+  h_d81984b2cbd546 1-189
+validation-monitoring-otlp/src/main/resources/META-INF/services/io.reconcile.monitoring.spi.MonitoringBackendFactory
+  h_d81984b2cbd546 1
+validation-monitoring-otlp/src/test/java/io/reconcile/monitoring/otlp/OtlpBackendTest.java
+  h_d81984b2cbd546 1-255
+validation-monitoring-prometheus/README.md
+  h_d81984b2cbd546 1-10
+validation-monitoring-prometheus/pom.xml
+  h_d81984b2cbd546 1-7
+validation-monitoring-prometheus/src/main/java/io/reconcile/monitoring/prometheus/PrometheusBackendFactory.java
+  h_d81984b2cbd546 1-45
+validation-monitoring-prometheus/src/main/java/io/reconcile/monitoring/prometheus/package-info.java
+  h_d81984b2cbd546 1-2
+validation-monitoring-prometheus/src/main/resources/META-INF/services/io.reconcile.monitoring.spi.MonitoringBackendFactory
+  h_d81984b2cbd546 1
+validation-monitoring-skywalking/README.md
+  h_d81984b2cbd546 1-19
+validation-monitoring-skywalking/pom.xml
+  h_d81984b2cbd546 1-10
+validation-monitoring-skywalking/src/main/java/io/reconcile/monitoring/skywalking/SkyWalkingBackendFactory.java
+  h_d81984b2cbd546 1-58
+validation-monitoring-skywalking/src/main/java/io/reconcile/monitoring/skywalking/package-info.java
+  h_d81984b2cbd546 1-2
+validation-monitoring-skywalking/src/main/resources/META-INF/services/io.reconcile.monitoring.spi.MonitoringBackendFactory
+  h_d81984b2cbd546 1
+validation-monitoring-skywalking/src/test/java/io/reconcile/monitoring/skywalking/SkyWalkingAgentProbe.java
+  h_d81984b2cbd546 1-40
+validation-rule-operators/README.md
+  h_d81984b2cbd546 1-43
+validation-rule-operators/pom.xml
+  h_d81984b2cbd546 1-22
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/AggregateOperator.java
+  h_d81984b2cbd546 1-10
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/BuiltinAggregates.java
+  h_d81984b2cbd546 1-60
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/BuiltinComparisons.java
+  h_d81984b2cbd546 1-29
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/BuiltinExpressions.java
+  h_d81984b2cbd546 1-34
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/BuiltinOperatorCode.java
+  h_d81984b2cbd546 1-49
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/BuiltinOperatorDefinitions.java
+  h_d81984b2cbd546 1-92
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/BuiltinTransformers.java
+  h_d81984b2cbd546 1-42
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/ComparisonOperator.java
+  h_d81984b2cbd546 1-10
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/ExpressionOperator.java
+  h_d81984b2cbd546 1-10
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/MissingRuleInputException.java
+  h_d81984b2cbd546 1-8
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/OperatorDefinition.java
+  h_d81984b2cbd546 1-88
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/OperatorParameter.java
+  h_d81984b2cbd546 1-29
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/RuleOperatorRegistry.java
+  h_d81984b2cbd546 1-138
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/RuleValues.java
+  h_d81984b2cbd546 1-26
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/ScalarKeyDigest.java
+  h_d81984b2cbd546 1-36
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/ValueResolver.java
+  h_d81984b2cbd546 1-219
+validation-rule-operators/src/main/java/io/reconcile/engine/operator/ValueTransformer.java
+  h_d81984b2cbd546 1-10
+validation-rule-operators/src/test/java/io/reconcile/engine/operator/ComplexValueResolverTest.java
+  h_d81984b2cbd546 1-169
+validation-rule-operators/src/test/java/io/reconcile/engine/operator/OperatorCatalogTest.java
+  h_d81984b2cbd546 1-89
+validation-rule-operators/src/test/java/io/reconcile/engine/operator/StandaloneOperatorsTest.java
+  h_d81984b2cbd546 1-46
+validation-sdk-go/README.md
+  h_d81984b2cbd546 1-168
+validation-sdk-go/batch.go
+  h_d81984b2cbd546 1-59
+validation-sdk-go/batch_test.go
+  h_d81984b2cbd546 1-199
+validation-sdk-go/client.go
+  h_d81984b2cbd546 1-133
+validation-sdk-go/client_test.go
+  h_d81984b2cbd546 1-105
+validation-sdk-go/collector.go
+  h_d81984b2cbd546 1-248
+validation-sdk-go/correlation.go
+  h_d81984b2cbd546 1-129
+validation-sdk-go/doc.go
+  h_d81984b2cbd546 1-3
+validation-sdk-go/docs/examples/limit_go.go
+  h_d81984b2cbd546 1-60
+validation-sdk-go/docs/examples/reconcile-go.json
+  h_d81984b2cbd546 1-25
+validation-sdk-go/event.go
+  h_d81984b2cbd546 1-152
+validation-sdk-go/file_buffer.go
+  h_d81984b2cbd546 1-936
+validation-sdk-go/file_buffer_other.go
+  h_d81984b2cbd546 1-16
+validation-sdk-go/file_buffer_test.go
+  h_d81984b2cbd546 1-327
+validation-sdk-go/file_buffer_unix.go
+  h_d81984b2cbd546 1-20
+validation-sdk-go/go.mod
+  h_d81984b2cbd546 1-5
+validation-sdk-go/go.sum
+  h_d81984b2cbd546 1-2
+validation-sdk-go/httpcapture/middleware.go
+  h_d81984b2cbd546 1-168
+validation-sdk-go/httpcapture/middleware_test.go
+  h_d81984b2cbd546 1-126
+validation-sdk-go/internal/javabridge/main.go
+  h_d81984b2cbd546 1-126
+validation-sdk-go/internal/jsonvalue/value.go
+  h_d81984b2cbd546 1-468
+validation-sdk-go/observe.go
+  h_d81984b2cbd546 1-22
+validation-sdk-go/observe_test.go
+  h_d81984b2cbd546 1-26
+validation-sdk-go/publisher.go
+  h_d81984b2cbd546 1-422
+validation-sdk-go/sdk_test.go
+  h_d81984b2cbd546 1-566
+validation-sdk-go/transport.go
+  h_d81984b2cbd546 1-142
+validation-sdk-python/MANIFEST.in
+  h_d81984b2cbd546 1
+validation-sdk-python/README.md
+  h_d81984b2cbd546 1-149
+validation-sdk-python/docs/examples/limit_capture.py
+  h_d81984b2cbd546 1-27
+validation-sdk-python/docs/examples/limit_rpc.py
+  h_d81984b2cbd546 1-34
+validation-sdk-python/docs/examples/reconcile.json
+  h_d81984b2cbd546 1-25
+validation-sdk-python/docs/examples/registry_rpc.py
+  h_d81984b2cbd546 1-30
+validation-sdk-python/pyproject.toml
+  h_d81984b2cbd546 1-21
+validation-sdk-python/src/reconcile_evidence_sdk.egg-info/PKG-INFO
+  h_d81984b2cbd546 1-162
+validation-sdk-python/src/reconcile_evidence_sdk.egg-info/SOURCES.txt
+  h_d81984b2cbd546 1-28
+validation-sdk-python/src/reconcile_evidence_sdk.egg-info/dependency_links.txt
+  h_d81984b2cbd546 1
+validation-sdk-python/src/reconcile_evidence_sdk.egg-info/requires.txt
+  h_d81984b2cbd546 1-19
+validation-sdk-python/src/reconcile_evidence_sdk.egg-info/top_level.txt
+  h_d81984b2cbd546 1
+validation-sdk-python/src/reconcile_sdk/__init__.py
+  h_d81984b2cbd546 1-13
+validation-sdk-python/src/reconcile_sdk/adapters/__init__.py
+  h_d81984b2cbd546 1-5
+validation-sdk-python/src/reconcile_sdk/adapters/asgi.py
+  h_d81984b2cbd546 1-102
+validation-sdk-python/src/reconcile_sdk/adapters/method.py
+  h_d81984b2cbd546 1-42
+validation-sdk-python/src/reconcile_sdk/batch.py
+  h_d81984b2cbd546 1-28
+validation-sdk-python/src/reconcile_sdk/client.py
+  h_d81984b2cbd546 1-138
+validation-sdk-python/src/reconcile_sdk/codec.py
+  h_d81984b2cbd546 1-149
+validation-sdk-python/src/reconcile_sdk/collector.py
+  h_d81984b2cbd546 1-109
+validation-sdk-python/src/reconcile_sdk/correlation.py
+  h_d81984b2cbd546 1-63
+validation-sdk-python/src/reconcile_sdk/errors.py
+  h_d81984b2cbd546 1-13
+validation-sdk-python/src/reconcile_sdk/events.py
+  h_d81984b2cbd546 1-80
+validation-sdk-python/src/reconcile_sdk/file_buffer.py
+  h_d81984b2cbd546 1-625
+validation-sdk-python/src/reconcile_sdk/publisher.py
+  h_d81984b2cbd546 1-277
+validation-sdk-python/src/reconcile_sdk/rpc/__init__.py
+  h_d81984b2cbd546 1-21
+validation-sdk-python/src/reconcile_sdk/rpc/capture.py
+  h_d81984b2cbd546 1-46
+validation-sdk-python/src/reconcile_sdk/rpc/common.py
+  h_d81984b2cbd546 1-79
+validation-sdk-python/src/reconcile_sdk/rpc/discovery.py
+  h_d81984b2cbd546 1-305
+validation-sdk-python/src/reconcile_sdk/rpc/grpc_transport.py
+  h_d81984b2cbd546 1-78
+validation-sdk-python/src/reconcile_sdk/rpc/thrift_transport.py
+  h_d81984b2cbd546 1-138
+validation-sdk-python/src/reconcile_sdk/transport.py
+  h_d81984b2cbd546 1-83
+validation-sdk-python/tests/java_bridge.py
+  h_d81984b2cbd546 1-33
+validation-sdk-python/tests/rpc_java_bridge.py
+  h_d81984b2cbd546 1-62
+validation-sdk-python/tests/test_adapters.py
+  h_d81984b2cbd546 1-108
+validation-sdk-python/tests/test_batch.py
+  h_d81984b2cbd546 1-197
+validation-sdk-python/tests/test_client.py
+  h_d81984b2cbd546 1-114
+validation-sdk-python/tests/test_file_buffer.py
+  h_d81984b2cbd546 1-290
+validation-sdk-python/tests/test_sdk.py
+  h_d81984b2cbd546 1-296
+validation-sdk-python/tests_rpc/test_capture.py
+  h_d81984b2cbd546 1-65
+validation-sdk-python/tests_rpc/test_client_rpc.py
+  h_d81984b2cbd546 1-26
+validation-sdk-python/tests_rpc/test_discovery.py
+  h_d81984b2cbd546 1-126
+validation-sdk-python/tests_rpc/test_rpc.py
+  h_d81984b2cbd546 1-137
+validation-sdk/README.md
+  h_d81984b2cbd546 1-161
+validation-sdk/pom.xml
+  h_d81984b2cbd546 1-22
+validation-sdk/src/main/java/io/reconcile/sdk/buffer/FileBufferOptions.java
+  h_d81984b2cbd546 1-127
+validation-sdk/src/main/java/io/reconcile/sdk/buffer/FileEvidenceBuffer.java
+  h_d81984b2cbd546 1-784
+validation-sdk/src/main/java/io/reconcile/sdk/buffer/package-info.java
+  h_d81984b2cbd546 1-2
+validation-sdk/src/main/java/io/reconcile/sdk/capture/AsyncEvidencePublisher.java
+  h_d81984b2cbd546 1-343
+validation-sdk/src/main/java/io/reconcile/sdk/capture/BoundedSnapshot.java
+  h_d81984b2cbd546 1-74
+validation-sdk/src/main/java/io/reconcile/sdk/capture/CaptureBinding.java
+  h_d81984b2cbd546 1-46
+validation-sdk/src/main/java/io/reconcile/sdk/capture/Collector.java
+  h_d81984b2cbd546 1-145
+validation-sdk/src/main/java/io/reconcile/sdk/capture/DeliveryMetrics.java
+  h_d81984b2cbd546 1-55
+validation-sdk/src/main/java/io/reconcile/sdk/capture/DeliveryOptions.java
+  h_d81984b2cbd546 1-92
+validation-sdk/src/main/java/io/reconcile/sdk/capture/TrafficPolicy.java
+  h_d81984b2cbd546 1-53
+validation-sdk/src/main/java/io/reconcile/sdk/capture/package-info.java
+  h_d81984b2cbd546 1-4
+validation-sdk/src/main/java/io/reconcile/sdk/client/ReconcileClient.java
+  h_d81984b2cbd546 1-119
+validation-sdk/src/main/java/io/reconcile/sdk/context/ContextAwareExecutor.java
+  h_d81984b2cbd546 1-33
+validation-sdk/src/main/java/io/reconcile/sdk/context/ContextCarrier.java
+  h_d81984b2cbd546 1-31
+validation-sdk/src/main/java/io/reconcile/sdk/context/ContextPropagation.java
+  h_d81984b2cbd546 1-208
+validation-sdk/src/main/java/io/reconcile/sdk/context/ContextTransportAdapter.java
+  h_d81984b2cbd546 1-33
+validation-sdk/src/main/java/io/reconcile/sdk/context/CorrelationContext.java
+  h_d81984b2cbd546 1-16
+validation-sdk/src/main/java/io/reconcile/sdk/context/CorrelationScope.java
+  h_d81984b2cbd546 1-54
+validation-sdk/src/main/java/io/reconcile/sdk/context/PropagationMetrics.java
+  h_d81984b2cbd546 1-19
+validation-sdk/src/main/java/io/reconcile/sdk/context/PropagationOptions.java
+  h_d81984b2cbd546 1-64
+validation-sdk/src/main/java/io/reconcile/sdk/context/package-info.java
+  h_d81984b2cbd546 1-4
+validation-sdk/src/main/java/io/reconcile/sdk/key/ReconcileKeyResolver.java
+  h_d81984b2cbd546 1-10
+validation-sdk/src/main/java/io/reconcile/sdk/key/RuleKeyResolver.java
+  h_d81984b2cbd546 1-29
+validation-sdk/src/main/java/io/reconcile/sdk/key/package-info.java
+  h_d81984b2cbd546 1-4
+validation-sdk/src/main/java/io/reconcile/sdk/transport/FallbackEvidenceTransport.java
+  h_d81984b2cbd546 1-64
+validation-sdk/src/main/java/io/reconcile/sdk/transport/GatewayEvidenceTransport.java
+  h_d81984b2cbd546 1-19
+validation-sdk/src/main/java/io/reconcile/sdk/transport/HttpEvidenceTransport.java
+  h_d81984b2cbd546 1-29
+validation-sdk/src/main/java/io/reconcile/sdk/transport/RoutingEvidenceTransport.java
+  h_d81984b2cbd546 1-22
+validation-sdk/src/main/java/io/reconcile/sdk/transport/package-info.java
+  h_d81984b2cbd546 1-4
+validation-server-distribution/README.md
+  h_d81984b2cbd546 1-56
+validation-server-distribution/pom.xml
+  h_d81984b2cbd546 1-152
+validation-server-distribution/src/main/java/io/reconcile/distribution/NativeDiscoveryDefaults.java
+  h_d81984b2cbd546 1-37
+validation-server-distribution/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-server-distribution/src/test/java/io/reconcile/distribution/DistributionTest.java
+  h_d81984b2cbd546 1-175
+validation-server-distribution/src/test/java/io/reconcile/distribution/SpringCloudRegistrationTest.java
+  h_d81984b2cbd546 1-164
+validation-server/README.md
+  h_d81984b2cbd546 1-141
+validation-server/pom.xml
+  h_d81984b2cbd546 1-113
+validation-server/src/main/java/io/reconcile/server/ServerApplication.java
+  h_d81984b2cbd546 1-37
+validation-server/src/main/java/io/reconcile/server/ServerMain.java
+  h_d81984b2cbd546 1-8
+validation-server/src/main/java/io/reconcile/server/config/HttpDiscoveryConfiguration.java
+  h_d81984b2cbd546 1-75
+validation-server/src/main/java/io/reconcile/server/config/RuleOperatorConfiguration.java
+  h_d81984b2cbd546 1-26
+validation-server/src/main/java/io/reconcile/server/config/SpringCloudHttpRegistrationConfiguration.java
+  h_d81984b2cbd546 1-62
+validation-server/src/main/java/io/reconcile/server/config/ValidationServerConfiguration.java
+  h_d81984b2cbd546 1-154
+validation-server/src/main/java/io/reconcile/server/config/ValidationServerProperties.java
+  h_d81984b2cbd546 1-174
+validation-server/src/main/java/io/reconcile/server/config/package-info.java
+  h_d81984b2cbd546 1-4
+validation-server/src/main/java/io/reconcile/server/controller/ConsoleController.java
+  h_d81984b2cbd546 1-73
+validation-server/src/main/java/io/reconcile/server/controller/ContractController.java
+  h_d81984b2cbd546 1-49
+validation-server/src/main/java/io/reconcile/server/controller/DesignerController.java
+  h_d81984b2cbd546 1-191
+validation-server/src/main/java/io/reconcile/server/controller/NotificationController.java
+  h_d81984b2cbd546 1-50
+validation-server/src/main/java/io/reconcile/server/controller/ObservabilityController.java
+  h_d81984b2cbd546 1-40
+validation-server/src/main/java/io/reconcile/server/controller/OperatorCatalogController.java
+  h_d81984b2cbd546 1-26
+validation-server/src/main/java/io/reconcile/server/controller/ValidationController.java
+  h_d81984b2cbd546 1-100
+validation-server/src/main/java/io/reconcile/server/controller/VueConsoleController.java
+  h_d81984b2cbd546 1-67
+validation-server/src/main/java/io/reconcile/server/controller/WorkOperationsController.java
+  h_d81984b2cbd546 1-45
+validation-server/src/main/java/io/reconcile/server/controller/package-info.java
+  h_d81984b2cbd546 1-4
+validation-server/src/main/java/io/reconcile/server/gateway/PlatformGateway.java
+  h_d81984b2cbd546 1-38
+validation-server/src/main/java/io/reconcile/server/gateway/PlatformHttpServer.java
+  h_d81984b2cbd546 1-74
+validation-server/src/main/java/io/reconcile/server/gateway/package-info.java
+  h_d81984b2cbd546 1-4
+validation-server/src/main/java/io/reconcile/server/lifecycle/DeadlineCompensator.java
+  h_d81984b2cbd546 1-84
+validation-server/src/main/java/io/reconcile/server/lifecycle/LifecycleConfiguration.java
+  h_d81984b2cbd546 1-147
+validation-server/src/main/java/io/reconcile/server/lifecycle/LifecycleProperties.java
+  h_d81984b2cbd546 1-170
+validation-server/src/main/java/io/reconcile/server/lifecycle/LifecycleService.java
+  h_d81984b2cbd546 1-185
+validation-server/src/main/java/io/reconcile/server/model/ManagedDesignModels.java
+  h_d81984b2cbd546 1-110
+validation-server/src/main/java/io/reconcile/server/model/package-info.java
+  h_d81984b2cbd546 1-4
+validation-server/src/main/java/io/reconcile/server/monitoring/BusinessMetrics.java
+  h_d81984b2cbd546 1-258
+validation-server/src/main/java/io/reconcile/server/monitoring/MonitoringProperties.java
+  h_d81984b2cbd546 1-49
+validation-server/src/main/java/io/reconcile/server/monitoring/MonitoringPushProperties.java
+  h_d81984b2cbd546 1-80
+validation-server/src/main/java/io/reconcile/server/monitoring/PlatformMetrics.java
+  h_d81984b2cbd546 1-326
+validation-server/src/main/java/io/reconcile/server/monitoring/PlatformMonitoringConfiguration.java
+  h_d81984b2cbd546 1-39
+validation-server/src/main/java/io/reconcile/server/monitoring/PrometheusMetricsFilter.java
+  h_d81984b2cbd546 1-59
+validation-server/src/main/java/io/reconcile/server/monitoring/package-info.java
+  h_d81984b2cbd546 1-2
+validation-server/src/main/java/io/reconcile/server/notification/NotificationChannel.java
+  h_d81984b2cbd546 1-13
+validation-server/src/main/java/io/reconcile/server/notification/NotificationConfiguration.java
+  h_d81984b2cbd546 1-114
+validation-server/src/main/java/io/reconcile/server/notification/NotificationDeliveryException.java
+  h_d81984b2cbd546 1-29
+validation-server/src/main/java/io/reconcile/server/notification/NotificationProperties.java
+  h_d81984b2cbd546 1-82
+validation-server/src/main/java/io/reconcile/server/notification/NotificationRegistry.java
+  h_d81984b2cbd546 1-109
+validation-server/src/main/java/io/reconcile/server/notification/NotificationService.java
+  h_d81984b2cbd546 1-212
+validation-server/src/main/java/io/reconcile/server/notification/NotificationWorker.java
+  h_d81984b2cbd546 1-149
+validation-server/src/main/java/io/reconcile/server/notification/WebhookNotificationChannel.java
+  h_d81984b2cbd546 1-55
+validation-server/src/main/java/io/reconcile/server/schedule/BoundedWorkLane.java
+  h_d81984b2cbd546 1-118
+validation-server/src/main/java/io/reconcile/server/schedule/PlatformScheduleTransport.java
+  h_d81984b2cbd546 1-11
+validation-server/src/main/java/io/reconcile/server/schedule/PlatformWorker.java
+  h_d81984b2cbd546 1-453
+validation-server/src/main/java/io/reconcile/server/schedule/RpcTaskDispatcher.java
+  h_d81984b2cbd546 1-32
+validation-server/src/main/java/io/reconcile/server/schedule/ScheduledWork.java
+  h_d81984b2cbd546 1-41
+validation-server/src/main/java/io/reconcile/server/schedule/SchedulingMode.java
+  h_d81984b2cbd546 1-9
+validation-server/src/main/java/io/reconcile/server/schedule/TaskDispatcher.java
+  h_d81984b2cbd546 1-10
+validation-server/src/main/java/io/reconcile/server/schedule/WorkRetryPolicy.java
+  h_d81984b2cbd546 1-33
+validation-server/src/main/java/io/reconcile/server/schedule/WorkSchedulingOptions.java
+  h_d81984b2cbd546 1-168
+validation-server/src/main/java/io/reconcile/server/schedule/package-info.java
+  h_d81984b2cbd546 1-4
+validation-server/src/main/java/io/reconcile/server/service/ManagedDesignService.java
+  h_d81984b2cbd546 1-499
+validation-server/src/main/java/io/reconcile/server/service/ManagedDesignStore.java
+  h_d81984b2cbd546 1-259
+validation-server/src/main/java/io/reconcile/server/service/ObservabilityService.java
+  h_d81984b2cbd546 1-238
+validation-server/src/main/java/io/reconcile/server/service/ValidationService.java
+  h_d81984b2cbd546 1-833
+validation-server/src/main/java/io/reconcile/server/service/WorkOperationsService.java
+  h_d81984b2cbd546 1-203
+validation-server/src/main/java/io/reconcile/server/service/package-info.java
+  h_d81984b2cbd546 1-4
+validation-server/src/main/java/io/reconcile/server/tenant/TenantAuthenticationFilter.java
+  h_d81984b2cbd546 1-44
+validation-server/src/main/java/io/reconcile/server/tenant/TenantDefinition.java
+  h_d81984b2cbd546 1-114
+validation-server/src/main/java/io/reconcile/server/tenant/TenantProperties.java
+  h_d81984b2cbd546 1-29
+validation-server/src/main/java/io/reconcile/server/tenant/TenantRegistry.java
+  h_d81984b2cbd546 1-138
+validation-server/src/main/java/io/reconcile/server/tenant/TenantResources.java
+  h_d81984b2cbd546 1-166
+validation-server/src/main/java/io/reconcile/server/tenant/TenantServerConfiguration.java
+  h_d81984b2cbd546 1-87
+validation-server/src/main/resources/application-example.yml
+  h_d81984b2cbd546 1-14
+validation-server/src/main/resources/application.yml
+  h_d81984b2cbd546 1-67
+validation-source-rocketmq/README.md
+  h_d81984b2cbd546 1-135
+validation-source-rocketmq/examples/cdc-source.json
+  h_d81984b2cbd546 1-36
+validation-source-rocketmq/examples/message-source.json
+  h_d81984b2cbd546 1-32
+validation-source-rocketmq/pom.xml
+  h_d81984b2cbd546 1-12
+validation-source-rocketmq/src/main/java/io/reconcile/source/SourceApplication.java
+  h_d81984b2cbd546 1-16
+validation-source-rocketmq/src/main/java/io/reconcile/source/config/SourceConfiguration.java
+  h_d81984b2cbd546 1-66
+validation-source-rocketmq/src/main/java/io/reconcile/source/config/SourceOptions.java
+  h_d81984b2cbd546 1-90
+validation-source-rocketmq/src/main/java/io/reconcile/source/mapping/SourceProcessor.java
+  h_d81984b2cbd546 1-218
+validation-source-rocketmq/src/main/java/io/reconcile/source/rocketmq/SourceListener.java
+  h_d81984b2cbd546 1-31
+validation-source-rocketmq/src/test/java/io/reconcile/source/CommonComponentTest.java
+  h_d81984b2cbd546 1-78
+validation-source-rocketmq/src/test/java/io/reconcile/source/SourceProcessorTest.java
+  h_d81984b2cbd546 1-228
+validation-spring-boot-starter/README.md
+  h_d81984b2cbd546 1-69
+validation-spring-boot-starter/pom.xml
+  h_d81984b2cbd546 1-21
+validation-spring-boot-starter/src/main/java/io/reconcile/boot/CollectionAutoConfiguration.java
+  h_d81984b2cbd546 1-85
+validation-spring-boot-starter/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-spring-boot-starter/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+  h_d81984b2cbd546 1
+validation-spring-compat-tests/pom.xml
+  h_d81984b2cbd546 1-26
+validation-spring-compat-tests/src/test/java/io/reconcile/compat/ClassicSpringTest.java
+  h_d81984b2cbd546 1-296
+validation-spring/README.md
+  h_d81984b2cbd546 1-113
+validation-spring/docs/examples/CollectionSetup.java
+  h_d81984b2cbd546 1-21
+validation-spring/pom.xml
+  h_d81984b2cbd546 1-36
+validation-spring/src/main/java/io/reconcile/spring/annotation/ReconcileCapture.java
+  h_d81984b2cbd546 1-14
+validation-spring/src/main/java/io/reconcile/spring/annotation/ReconcileScope.java
+  h_d81984b2cbd546 1-11
+validation-spring/src/main/java/io/reconcile/spring/annotation/package-info.java
+  h_d81984b2cbd546 1-4
+validation-spring/src/main/java/io/reconcile/spring/aop/CaptureAdvisor.java
+  h_d81984b2cbd546 1-139
+validation-spring/src/main/java/io/reconcile/spring/aop/CaptureTiming.java
+  h_d81984b2cbd546 1-9
+validation-spring/src/main/java/io/reconcile/spring/aop/MethodCapture.java
+  h_d81984b2cbd546 1-16
+validation-spring/src/main/java/io/reconcile/spring/aop/package-info.java
+  h_d81984b2cbd546 1-4
+validation-spring/src/main/java/io/reconcile/spring/config/CollectionConfiguration.java
+  h_d81984b2cbd546 1-57
+validation-spring/src/main/java/io/reconcile/spring/config/CollectionOptions.java
+  h_d81984b2cbd546 1-25
+validation-spring/src/main/java/io/reconcile/spring/config/CollectionOptionsLoader.java
+  h_d81984b2cbd546 1-29
+validation-spring/src/main/java/io/reconcile/spring/config/ContextPropagationFactory.java
+  h_d81984b2cbd546 1-44
+validation-spring/src/main/java/io/reconcile/spring/config/package-info.java
+  h_d81984b2cbd546 1-4
+validation-spring/src/main/resources/META-INF/reconcile/collection.xml
+  h_d81984b2cbd546 1-24
+validation-store/pom.xml
+  h_d81984b2cbd546 1-35
+validation-store/src/main/java/io/reconcile/store/Database.java
+  h_d81984b2cbd546 1-283
+validation-store/src/main/java/io/reconcile/store/archive/ArchivePayload.java
+  h_d81984b2cbd546 1-18
+validation-store/src/main/java/io/reconcile/store/archive/ArchivePointer.java
+  h_d81984b2cbd546 1-12
+validation-store/src/main/java/io/reconcile/store/archive/ArchiveReader.java
+  h_d81984b2cbd546 1-33
+validation-store/src/main/java/io/reconcile/store/archive/ArchiveStorage.java
+  h_d81984b2cbd546 1-11
+validation-store/src/main/java/io/reconcile/store/archive/FileArchiveStorage.java
+  h_d81984b2cbd546 1-112
+validation-store/src/main/java/io/reconcile/store/entity/CaseRecord.java
+  h_d81984b2cbd546 1-199
+validation-store/src/main/java/io/reconcile/store/entity/ManagedRows.java
+  h_d81984b2cbd546 1-210
+validation-store/src/main/java/io/reconcile/store/entity/StorageRows.java
+  h_d81984b2cbd546 1-443
+validation-store/src/main/java/io/reconcile/store/mapper/CaseMapper.java
+  h_d81984b2cbd546 1-13
+validation-store/src/main/java/io/reconcile/store/mapper/LifecycleMapper.java
+  h_d81984b2cbd546 1-48
+validation-store/src/main/java/io/reconcile/store/mapper/ManagedMapper.java
+  h_d81984b2cbd546 1-44
+validation-store/src/main/java/io/reconcile/store/mapper/NotificationMapper.java
+  h_d81984b2cbd546 1-40
+validation-store/src/main/java/io/reconcile/store/mapper/ObservabilityMapper.java
+  h_d81984b2cbd546 1-18
+validation-store/src/main/java/io/reconcile/store/mapper/PlatformSqlMapper.java
+  h_d81984b2cbd546 1-102
+validation-store/src/main/java/io/reconcile/store/mapper/WorkMapper.java
+  h_d81984b2cbd546 1-71
+validation-store/src/main/java/io/reconcile/store/mapper/WorkOperationsMapper.java
+  h_d81984b2cbd546 1-27
+validation-store/src/main/java/io/reconcile/store/queue/DurableQueue.java
+  h_d81984b2cbd546 1-159
+validation-store/src/main/java/io/reconcile/store/queue/QueueClaimOptions.java
+  h_d81984b2cbd546 1-32
+validation-store/src/main/java/io/reconcile/store/queue/package-info.java
+  h_d81984b2cbd546 1-4
+validation-store/src/main/java/io/reconcile/store/repository/RelationalStore.java
+  h_d81984b2cbd546 1-638
+validation-store/src/main/java/io/reconcile/store/repository/package-info.java
+  h_d81984b2cbd546 1-4
+validation-store/src/main/java/io/reconcile/store/routing/SingleStorageRouter.java
+  h_d81984b2cbd546 1-10
+validation-store/src/main/java/io/reconcile/store/routing/StorageRoute.java
+  h_d81984b2cbd546 1-13
+validation-store/src/main/java/io/reconcile/store/routing/StorageRouter.java
+  h_d81984b2cbd546 1-6
+validation-store/src/main/java/io/reconcile/store/routing/package-info.java
+  h_d81984b2cbd546 1-4
+validation-store/src/main/resources/mapper/reconcile/CaseMapper.xml
+  h_d81984b2cbd546 1-9
+validation-store/src/main/resources/mapper/reconcile/LifecycleMapper.xml
+  h_d81984b2cbd546 1-51
+validation-store/src/main/resources/mapper/reconcile/ManagedMapper.xml
+  h_d81984b2cbd546 1-21
+validation-store/src/main/resources/mapper/reconcile/NotificationMapper.xml
+  h_d81984b2cbd546 1-24
+validation-store/src/main/resources/mapper/reconcile/ObservabilityMapper.xml
+  h_d81984b2cbd546 1-52
+validation-store/src/main/resources/mapper/reconcile/PlatformSqlMapper.xml
+  h_d81984b2cbd546 1-48
+validation-store/src/main/resources/mapper/reconcile/WorkMapper.xml
+  h_d81984b2cbd546 1-48
+validation-store/src/main/resources/mapper/reconcile/WorkOperationsMapper.xml
+  h_d81984b2cbd546 1-20
+validation-store/src/main/resources/migration-config-management-h2.sql
+  h_d81984b2cbd546 1-112
+validation-store/src/main/resources/migration-config-management-mysql.sql
+  h_d81984b2cbd546 1-111
+validation-store/src/main/resources/migrations/business-notifications-mysql.sql
+  h_d81984b2cbd546 1-47
+validation-store/src/main/resources/migrations/context-propagation-mysql.sql
+  h_d81984b2cbd546 1-5
+validation-store/src/main/resources/migrations/data-lifecycle-mysql.sql
+  h_d81984b2cbd546 1-12
+validation-store/src/main/resources/migrations/mysql-table-comments.sql
+  h_d81984b2cbd546 1-397
+validation-store/src/main/resources/migrations/observability-index-mysql.sql
+  h_d81984b2cbd546 1-4
+validation-store/src/main/resources/migrations/work-operations-mysql.sql
+  h_d81984b2cbd546 1-17
+validation-store/src/main/resources/migrations/work-scheduling-mysql.sql
+  h_d81984b2cbd546 1-36
+validation-store/src/main/resources/schema-mysql.sql
+  h_d81984b2cbd546 1-485
+validation-store/src/main/resources/schema.sql
+  h_d81984b2cbd546 1-541
+validation-transport-brpc-server/README.md
+  h_d81984b2cbd546 1-114
+validation-transport-brpc-server/pom.xml
+  h_d81984b2cbd546 1-27
+validation-transport-brpc-server/src/main/java/io/reconcile/brpc/BrpcEvidenceServer.java
+  h_d81984b2cbd546 1-49
+validation-transport-brpc-server/src/main/java/io/reconcile/brpc/server/BrpcEvidenceServerConfiguration.java
+  h_d81984b2cbd546 1-49
+validation-transport-brpc-server/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-transport-brpc-server/src/test/java/io/reconcile/brpc/NativeRoundTripTest.java
+  h_d81984b2cbd546 1-122
+validation-transport-brpc-server/src/test/java/io/reconcile/brpc/server/DisabledIngressTest.java
+  h_d81984b2cbd546 1-19
+validation-transport-brpc/README.md
+  h_d81984b2cbd546 1-220
+validation-transport-brpc/docs/examples/BrpcReportingConfiguration.java
+  h_d81984b2cbd546 1-38
+validation-transport-brpc/pom.xml
+  h_d81984b2cbd546 1-37
+validation-transport-brpc/src/main/java/io/reconcile/brpc/BrpcClientProvider.java
+  h_d81984b2cbd546 1-25
+validation-transport-brpc/src/main/java/io/reconcile/brpc/BrpcEvidenceClient.java
+  h_d81984b2cbd546 1-34
+validation-transport-brpc/src/main/java/io/reconcile/brpc/BrpcEvidenceService.java
+  h_d81984b2cbd546 1-11
+validation-transport-brpc/src/main/resources/META-INF/services/io.reconcile.rpc.discovery.RpcClientProvider
+  h_d81984b2cbd546 1
+validation-transport-dubbo-server/README.md
+  h_d81984b2cbd546 1-114
+validation-transport-dubbo-server/pom.xml
+  h_d81984b2cbd546 1-27
+validation-transport-dubbo-server/src/main/java/io/reconcile/dubbo/DubboEvidenceServer.java
+  h_d81984b2cbd546 1-45
+validation-transport-dubbo-server/src/main/java/io/reconcile/dubbo/server/DubboEvidenceServerConfiguration.java
+  h_d81984b2cbd546 1-49
+validation-transport-dubbo-server/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-transport-dubbo-server/src/test/java/io/reconcile/dubbo/NativeRoundTripTest.java
+  h_d81984b2cbd546 1-136
+validation-transport-dubbo-server/src/test/java/io/reconcile/dubbo/server/DisabledIngressTest.java
+  h_d81984b2cbd546 1-19
+validation-transport-dubbo/README.md
+  h_d81984b2cbd546 1-220
+validation-transport-dubbo/docs/examples/DubboReportingConfiguration.java
+  h_d81984b2cbd546 1-38
+validation-transport-dubbo/pom.xml
+  h_d81984b2cbd546 1-27
+validation-transport-dubbo/src/main/java/io/reconcile/dubbo/DubboClientProvider.java
+  h_d81984b2cbd546 1-25
+validation-transport-dubbo/src/main/java/io/reconcile/dubbo/DubboEvidenceClient.java
+  h_d81984b2cbd546 1-55
+validation-transport-dubbo/src/main/resources/META-INF/services/io.reconcile.rpc.discovery.RpcClientProvider
+  h_d81984b2cbd546 1
+validation-transport-go-rpc/README.md
+  h_d81984b2cbd546 1-121
+validation-transport-go-rpc/capture.go
+  h_d81984b2cbd546 1-43
+validation-transport-go-rpc/capture_test.go
+  h_d81984b2cbd546 1-93
+validation-transport-go-rpc/client.go
+  h_d81984b2cbd546 1-13
+validation-transport-go-rpc/discovery.go
+  h_d81984b2cbd546 1-388
+validation-transport-go-rpc/discovery_test.go
+  h_d81984b2cbd546 1-263
+validation-transport-go-rpc/docs/examples/limit_rpc_go.go
+  h_d81984b2cbd546 1-66
+validation-transport-go-rpc/docs/examples/registry/registry_rpc_go.go
+  h_d81984b2cbd546 1-68
+validation-transport-go-rpc/go.mod
+  h_d81984b2cbd546 1-21
+validation-transport-go-rpc/go.sum
+  h_d81984b2cbd546 1-38
+validation-transport-go-rpc/grpc.go
+  h_d81984b2cbd546 1-80
+validation-transport-go-rpc/internal/javabridge/main.go
+  h_d81984b2cbd546 1-182
+validation-transport-go-rpc/registry_http.go
+  h_d81984b2cbd546 1-260
+validation-transport-go-rpc/registry_zookeeper.go
+  h_d81984b2cbd546 1-136
+validation-transport-go-rpc/thrift.go
+  h_d81984b2cbd546 1-187
+validation-transport-go-rpc/transport.go
+  h_d81984b2cbd546 1-153
+validation-transport-go-rpc/transport_test.go
+  h_d81984b2cbd546 1-304
+validation-transport-grpc-server/README.md
+  h_d81984b2cbd546 1-114
+validation-transport-grpc-server/pom.xml
+  h_d81984b2cbd546 1-27
+validation-transport-grpc-server/src/main/java/io/reconcile/grpc/GrpcEvidenceServer.java
+  h_d81984b2cbd546 1-55
+validation-transport-grpc-server/src/main/java/io/reconcile/grpc/server/GrpcEvidenceServerConfiguration.java
+  h_d81984b2cbd546 1-65
+validation-transport-grpc-server/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-transport-grpc-server/src/test/java/io/reconcile/grpc/NativeRoundTripTest.java
+  h_d81984b2cbd546 1-130
+validation-transport-grpc-server/src/test/java/io/reconcile/grpc/server/DisabledIngressTest.java
+  h_d81984b2cbd546 1-19
+validation-transport-grpc/README.md
+  h_d81984b2cbd546 1-220
+validation-transport-grpc/docs/examples/GrpcReportingConfiguration.java
+  h_d81984b2cbd546 1-38
+validation-transport-grpc/pom.xml
+  h_d81984b2cbd546 1-42
+validation-transport-grpc/src/main/java/io/reconcile/grpc/GrpcClientProvider.java
+  h_d81984b2cbd546 1-29
+validation-transport-grpc/src/main/java/io/reconcile/grpc/GrpcEvidenceClient.java
+  h_d81984b2cbd546 1-34
+validation-transport-grpc/src/main/java/io/reconcile/grpc/GrpcEvidenceProtocol.java
+  h_d81984b2cbd546 1-19
+validation-transport-grpc/src/main/resources/META-INF/services/io.reconcile.rpc.discovery.RpcClientProvider
+  h_d81984b2cbd546 1
+validation-transport-grpc/src/main/resources/protocol/evidence.proto
+  h_d81984b2cbd546 1-5
+validation-transport-http-discovery/README.md
+  h_d81984b2cbd546 1-154
+validation-transport-http-discovery/docs/examples/HttpDiscoveryReportingConfiguration.java
+  h_d81984b2cbd546 1-21
+validation-transport-http-discovery/pom.xml
+  h_d81984b2cbd546 1-33
+validation-transport-http-discovery/src/main/java/io/reconcile/http/discovery/DiscoveryHttpEvidenceTransport.java
+  h_d81984b2cbd546 1-49
+validation-transport-http-discovery/src/test/java/io/reconcile/http/discovery/DiscoveryHttpTest.java
+  h_d81984b2cbd546 1-62
+validation-transport-openfeign/README.md
+  h_d81984b2cbd546 1-237
+validation-transport-openfeign/pom.xml
+  h_d81984b2cbd546 1-40
+validation-transport-openfeign/src/main/java/io/reconcile/openfeign/DiscoveryFeignClient.java
+  h_d81984b2cbd546 1-43
+validation-transport-openfeign/src/main/java/io/reconcile/openfeign/EvidenceFeignConfiguration.java
+  h_d81984b2cbd546 1-103
+validation-transport-openfeign/src/main/java/io/reconcile/openfeign/FeignDiscoveryMode.java
+  h_d81984b2cbd546 1-73
+validation-transport-openfeign/src/main/java/io/reconcile/openfeign/OpenFeignEvidenceTransport.java
+  h_d81984b2cbd546 1-27
+validation-transport-openfeign/src/main/java/io/reconcile/openfeign/OpenFeignTransportAutoConfiguration.java
+  h_d81984b2cbd546 1-22
+validation-transport-openfeign/src/main/java/io/reconcile/openfeign/PlatformEvidenceClient.java
+  h_d81984b2cbd546 1-18
+validation-transport-openfeign/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-transport-openfeign/src/test/java/io/reconcile/openfeign/OpenFeignConfigurationTest.java
+  h_d81984b2cbd546 1-146
+validation-transport-openfeign/src/test/java/io/reconcile/openfeign/OpenFeignTransportTest.java
+  h_d81984b2cbd546 1-50
+validation-transport-openfeign/src/test/java/io/reconcile/openfeign/SpringCloudDiscoveryTest.java
+  h_d81984b2cbd546 1-223
+validation-transport-rocketmq-server/README.md
+  h_d81984b2cbd546 1-100
+validation-transport-rocketmq-server/pom.xml
+  h_d81984b2cbd546 1-39
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/RocketMqServerApplication.java
+  h_d81984b2cbd546 1-25
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/config/RocketMqServerAutoConfiguration.java
+  h_d81984b2cbd546 1-28
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/config/RocketMqServerConfiguration.java
+  h_d81984b2cbd546 1-102
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/config/RocketMqServerOptions.java
+  h_d81984b2cbd546 1-180
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/config/package-info.java
+  h_d81984b2cbd546 1-4
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/consumer/RocketMqPlatformListener.java
+  h_d81984b2cbd546 1-51
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/consumer/RocketMqWorkerListener.java
+  h_d81984b2cbd546 1-43
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/consumer/package-info.java
+  h_d81984b2cbd546 1-4
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/schedule/DefaultRocketMqScheduledMessageSender.java
+  h_d81984b2cbd546 1-49
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/schedule/RocketMqDeadlineListener.java
+  h_d81984b2cbd546 1-51
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/schedule/RocketMqScheduleListener.java
+  h_d81984b2cbd546 1-52
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/schedule/RocketMqScheduleTransport.java
+  h_d81984b2cbd546 1-51
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/schedule/RocketMqScheduledMessageSender.java
+  h_d81984b2cbd546 1-13
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/schedule/package-info.java
+  h_d81984b2cbd546 1-4
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/tenant/TenantEvidenceListener.java
+  h_d81984b2cbd546 1-60
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/tenant/TenantRocketMqConfiguration.java
+  h_d81984b2cbd546 1-33
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/tenant/TenantRocketMqProperties.java
+  h_d81984b2cbd546 1-20
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/tenant/TenantRocketMqRuntime.java
+  h_d81984b2cbd546 1-136
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/transport/RocketMqReportTransport.java
+  h_d81984b2cbd546 1-25
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/transport/RocketMqTaskDispatcher.java
+  h_d81984b2cbd546 1-21
+validation-transport-rocketmq-server/src/main/java/io/reconcile/rocketmq/server/transport/package-info.java
+  h_d81984b2cbd546 1-4
+validation-transport-rocketmq-server/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-transport-rocketmq-server/src/test/java/io/reconcile/rocketmq/RocketMqSchedulingTest.java
+  h_d81984b2cbd546 1-326
+validation-transport-rocketmq-server/src/test/java/io/reconcile/rocketmq/RocketMqTransportTest.java
+  h_d81984b2cbd546 1-162
+validation-transport-rocketmq-server/src/test/java/io/reconcile/rocketmq/TenantRocketMqTest.java
+  h_d81984b2cbd546 1-104
+validation-transport-rocketmq/README.md
+  h_d81984b2cbd546 1-172
+validation-transport-rocketmq/pom.xml
+  h_d81984b2cbd546 1-22
+validation-transport-rocketmq/src/main/java/io/reconcile/rocketmq/consumer/RocketMqBatchListener.java
+  h_d81984b2cbd546 1-27
+validation-transport-rocketmq/src/main/java/io/reconcile/rocketmq/consumer/package-info.java
+  h_d81984b2cbd546 1-4
+validation-transport-rocketmq/src/main/java/io/reconcile/rocketmq/context/RocketMqContextAdapter.java
+  h_d81984b2cbd546 1-47
+validation-transport-rocketmq/src/main/java/io/reconcile/rocketmq/context/package-info.java
+  h_d81984b2cbd546 1-4
+validation-transport-rocketmq/src/main/java/io/reconcile/rocketmq/producer/RocketMqSender.java
+  h_d81984b2cbd546 1-54
+validation-transport-rocketmq/src/main/java/io/reconcile/rocketmq/producer/package-info.java
+  h_d81984b2cbd546 1-4
+validation-transport-rocketmq/src/main/java/io/reconcile/rocketmq/transport/RocketMqEvidenceTransport.java
+  h_d81984b2cbd546 1-25
+validation-transport-rocketmq/src/main/java/io/reconcile/rocketmq/transport/package-info.java
+  h_d81984b2cbd546 1-4
+validation-transport-rpc-server/README.md
+  h_d81984b2cbd546 1-50
+validation-transport-rpc-server/pom.xml
+  h_d81984b2cbd546 1-27
+validation-transport-rpc-server/src/main/java/io/reconcile/rpc/server/RpcEndpointConfiguration.java
+  h_d81984b2cbd546 1-50
+validation-transport-rpc-server/src/test/java/io/reconcile/rpc/server/RpcTenantTest.java
+  h_d81984b2cbd546 1-103
+validation-transport-rpc/README.md
+  h_d81984b2cbd546 1-82
+validation-transport-rpc/pom.xml
+  h_d81984b2cbd546 1-22
+validation-transport-rpc/src/main/java/io/reconcile/rpc/AuthenticatedEvidenceEndpoint.java
+  h_d81984b2cbd546 1-54
+validation-transport-rpc/src/main/java/io/reconcile/rpc/EvidenceRpc.java
+  h_d81984b2cbd546 1-6
+validation-transport-rpc/src/main/java/io/reconcile/rpc/RpcEvidenceTransport.java
+  h_d81984b2cbd546 1-44
+validation-transport-rpc/src/main/java/io/reconcile/rpc/RpcReply.java
+  h_d81984b2cbd546 1-13
+validation-transport-rpc/src/main/java/io/reconcile/rpc/discovery/DiscoveryRpcClient.java
+  h_d81984b2cbd546 1-106
+validation-transport-rpc/src/main/java/io/reconcile/rpc/discovery/ManagedEvidenceRpc.java
+  h_d81984b2cbd546 1-8
+validation-transport-rpc/src/main/java/io/reconcile/rpc/discovery/RpcClientOptions.java
+  h_d81984b2cbd546 1-70
+validation-transport-rpc/src/main/java/io/reconcile/rpc/discovery/RpcClientProvider.java
+  h_d81984b2cbd546 1-18
+validation-transport-rpc/src/main/java/io/reconcile/rpc/discovery/RpcClients.java
+  h_d81984b2cbd546 1-64
+validation-transport-rpc/src/test/java/io/reconcile/rpc/EndpointContractTest.java
+  h_d81984b2cbd546 1-34
+validation-transport-rpc/src/test/java/io/reconcile/rpc/discovery/DiscoveryRpcClientTest.java
+  h_d81984b2cbd546 1-124
+validation-transport-sofa-server/README.md
+  h_d81984b2cbd546 1-124
+validation-transport-sofa-server/pom.xml
+  h_d81984b2cbd546 1-27
+validation-transport-sofa-server/src/main/java/io/reconcile/sofa/SofaEvidenceServer.java
+  h_d81984b2cbd546 1-53
+validation-transport-sofa-server/src/main/java/io/reconcile/sofa/server/SofaEvidenceServerConfiguration.java
+  h_d81984b2cbd546 1-49
+validation-transport-sofa-server/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-transport-sofa-server/src/test/java/io/reconcile/sofa/NativeRoundTripTest.java
+  h_d81984b2cbd546 1-123
+validation-transport-sofa-server/src/test/java/io/reconcile/sofa/server/DisabledIngressTest.java
+  h_d81984b2cbd546 1-19
+validation-transport-sofa/README.md
+  h_d81984b2cbd546 1-230
+validation-transport-sofa/docs/examples/SofaReportingConfiguration.java
+  h_d81984b2cbd546 1-38
+validation-transport-sofa/pom.xml
+  h_d81984b2cbd546 1-27
+validation-transport-sofa/src/main/java/io/reconcile/sofa/SofaClientProvider.java
+  h_d81984b2cbd546 1-45
+validation-transport-sofa/src/main/java/io/reconcile/sofa/SofaEvidenceClient.java
+  h_d81984b2cbd546 1-42
+validation-transport-sofa/src/main/resources/META-INF/services/io.reconcile.rpc.discovery.RpcClientProvider
+  h_d81984b2cbd546 1
+validation-transport-tars-server/README.md
+  h_d81984b2cbd546 1-135
+validation-transport-tars-server/pom.xml
+  h_d81984b2cbd546 1-32
+validation-transport-tars-server/src/main/java/io/reconcile/tars/TarsEvidenceServer.java
+  h_d81984b2cbd546 1-145
+validation-transport-tars-server/src/main/java/io/reconcile/tars/TarsNodeRegistration.java
+  h_d81984b2cbd546 1-88
+validation-transport-tars-server/src/main/java/io/reconcile/tars/server/TarsEvidenceServerConfiguration.java
+  h_d81984b2cbd546 1-49
+validation-transport-tars-server/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-transport-tars-server/src/test/java/io/reconcile/tars/NativeRoundTripTest.java
+  h_d81984b2cbd546 1-133
+validation-transport-tars-server/src/test/java/io/reconcile/tars/server/DisabledIngressTest.java
+  h_d81984b2cbd546 1-19
+validation-transport-tars/README.md
+  h_d81984b2cbd546 1-241
+validation-transport-tars/docs/examples/TarsReportingConfiguration.java
+  h_d81984b2cbd546 1-38
+validation-transport-tars/pom.xml
+  h_d81984b2cbd546 1-27
+validation-transport-tars/src/main/java/io/reconcile/tars/TarsClientProvider.java
+  h_d81984b2cbd546 1-49
+validation-transport-tars/src/main/java/io/reconcile/tars/TarsEvidenceClient.java
+  h_d81984b2cbd546 1-33
+validation-transport-tars/src/main/java/io/reconcile/tars/TarsEvidenceService.java
+  h_d81984b2cbd546 1-10
+validation-transport-tars/src/main/resources/META-INF/services/io.reconcile.rpc.discovery.RpcClientProvider
+  h_d81984b2cbd546 1
+validation-transport-tars/src/main/resources/protocol/evidence.tars
+  h_d81984b2cbd546 1
+validation-transport-thrift-server/README.md
+  h_d81984b2cbd546 1-114
+validation-transport-thrift-server/pom.xml
+  h_d81984b2cbd546 1-27
+validation-transport-thrift-server/src/main/java/io/reconcile/thrift/ThriftEvidenceServer.java
+  h_d81984b2cbd546 1-86
+validation-transport-thrift-server/src/main/java/io/reconcile/thrift/server/ThriftEvidenceServerConfiguration.java
+  h_d81984b2cbd546 1-49
+validation-transport-thrift-server/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1
+validation-transport-thrift-server/src/test/java/io/reconcile/thrift/NativeRoundTripTest.java
+  h_d81984b2cbd546 1-121
+validation-transport-thrift-server/src/test/java/io/reconcile/thrift/server/DisabledIngressTest.java
+  h_d81984b2cbd546 1-19
+validation-transport-thrift/README.md
+  h_d81984b2cbd546 1-220
+validation-transport-thrift/docs/examples/ThriftReportingConfiguration.java
+  h_d81984b2cbd546 1-38
+validation-transport-thrift/pom.xml
+  h_d81984b2cbd546 1-31
+validation-transport-thrift/src/main/java/io/reconcile/thrift/ThriftClientProvider.java
+  h_d81984b2cbd546 1-26
+validation-transport-thrift/src/main/java/io/reconcile/thrift/ThriftEvidenceClient.java
+  h_d81984b2cbd546 1-57
+validation-transport-thrift/src/main/resources/META-INF/services/io.reconcile.rpc.discovery.RpcClientProvider
+  h_d81984b2cbd546 1
+validation-transport-thrift/src/main/resources/protocol/evidence.thrift
+  h_d81984b2cbd546 1-2
+validation-web/pom.xml
+  h_d81984b2cbd546 1-22
+validation-web/src/main/java/io/reconcile/web/config/ValidationJsonConfiguration.java
+  h_d81984b2cbd546 1-21
+validation-web/src/main/java/io/reconcile/web/config/package-info.java
+  h_d81984b2cbd546 1-4
+validation-web/src/main/java/io/reconcile/web/exception/ValidationExceptionHandler.java
+  h_d81984b2cbd546 1-42
+validation-web/src/main/java/io/reconcile/web/exception/package-info.java
+  h_d81984b2cbd546 1-4
+validation-web/src/main/java/io/reconcile/web/security/BearerAuthenticationFilter.java
+  h_d81984b2cbd546 1-127
+validation-web/src/main/java/io/reconcile/web/security/package-info.java
+  h_d81984b2cbd546 1-4
+validation-worker/pom.xml
+  h_d81984b2cbd546 1-40
+validation-worker/src/main/java/io/reconcile/worker/SceneValidationService.java
+  h_d81984b2cbd546 1-164
+validation-worker/src/main/java/io/reconcile/worker/TrafficPolicy.java
+  h_d81984b2cbd546 1-53
+validation-worker/src/main/java/io/reconcile/worker/ValidatorRegistry.java
+  h_d81984b2cbd546 1-53
+validation-worker/src/main/java/io/reconcile/worker/spring/SpringRuleRegistrar.java
+  h_d81984b2cbd546 1-43
+validation-worker/src/main/java/io/reconcile/worker/spring/ValidationRule.java
+  h_d81984b2cbd546 1-20
+validation-worker/src/main/java/io/reconcile/worker/spring/ValidationSdkConfiguration.java
+  h_d81984b2cbd546 1-80
+validation-worker/src/main/java/io/reconcile/worker/spring/ValidationSdkProperties.java
+  h_d81984b2cbd546 1-164
+validation-worker/src/main/java/io/reconcile/worker/spring/ValidationSdkWebConfiguration.java
+  h_d81984b2cbd546 1-35
+validation-worker/src/main/java/io/reconcile/worker/spring/ValidationWorkerController.java
+  h_d81984b2cbd546 1-30
+validation-worker/src/main/java/io/reconcile/worker/transport/ReportTransport.java
+  h_d81984b2cbd546 1-10
+validation-worker/src/main/java/io/reconcile/worker/transport/RpcValidationClient.java
+  h_d81984b2cbd546 1-45
+validation-worker/src/main/java/io/reconcile/worker/transport/RpcWorkerServer.java
+  h_d81984b2cbd546 1-51
+validation-worker/src/main/java/io/reconcile/worker/transport/ValidationReportClient.java
+  h_d81984b2cbd546 1-55
+validation-worker/src/main/java/io/reconcile/worker/transport/package-info.java
+  h_d81984b2cbd546 1-4
+validation-worker/src/main/resources/META-INF/spring.factories
+  h_d81984b2cbd546 1-3
+validation-worker/src/main/resources/worker-schema-mysql.sql
+  h_d81984b2cbd546 1-81
+validation-worker/src/main/resources/worker-schema.sql
+  h_d81984b2cbd546 1-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2d6a265a692cbe78e3841bc7b93ecacfc38e1d57",
+  "prompts": {},
+  "humans": {
+    "h_d81984b2cbd546": {
+      "author": "linzixiang.6 <linzixiang.6@jd.com>"
+    }
+  }
+}
